@@ -1,0 +1,73 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  EB-327: View an indicative obligation (30 November 2026).
+  Address: /regulator/indicative-obligation/choose
+  The page a regulator lands on after signing in (Marie, 30 November).
+
+  Why: the dev ticket has a list of schemes for a year, then a page for each
+  scheme. Marie made it one question page instead, so changing the year
+  doesn't reload a list:
+  - Compliance year: radios, stacked, none selected (Marie, 30 November:
+    GOV.UK only puts 2 short options side by side, and nothing is
+    pre-selected). Radios, not a select: only 3 years, and GOV.UK advises
+    avoiding selects. If the years grow past about 6, think again
+  - Compliance scheme: radios, none selected, so a regulator chooses on
+    purpose
+  Each has an error message if it's not answered
+  - One button, named after what it does
+  Then the indicative obligation page (version 3, Jen's content).
+  Your answers are remembered, so Back on that page brings you here with
+  them still selected.
+
+  The route: app/routes/indicative-obligation.js
+  The words: app/content/regulator/indicative-obligation-choose.md
+  The years and schemes: dummy data, in the route, which also marks
+  which radios are selected
+#}
+
+{% set wordsFile = "regulator/indicative-obligation-choose" %}
+{% set words = content(wordsFile) %}
+
+{% set hasErrors = errorList.length > 0 %}
+{% set pageName = ("Error: " if hasErrors else "") + words.heading %}
+
+{# Prototype only, not part of the design: a link back to the Regulators page, in the footer #}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if hasErrors %}
+      {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.intro | paragraphs }}
+
+    <form method="post" novalidate>
+
+      {{ govukRadios({
+        name: "year",
+        idPrefix: "year",
+        fieldset: { legend: { text: words.yearLegend, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.errorYear } if err.year else undefined,
+        items: yearItems
+      }) }}
+
+      {{ govukRadios({
+        name: "scheme",
+        idPrefix: "scheme",
+        fieldset: { legend: { text: words.schemeLegend, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.errorScheme } if err.scheme else undefined,
+        items: schemeItems
+      }) }}
+
+      {{ govukButton({ text: words.button }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+{
+  "title": "Add a page to choose a year and scheme, before the indicative obligation (EB-327)",
+  "type": "new",
+  "date": "2026-11-30",
+  "why": "EB-327: a regulator signs in, chooses a compliance scheme and a year, and sees that scheme's indicative obligation, to compare with NPWD. The dev ticket describes a list of schemes for a year, with a link to each. Instead, this is one question page, so changing the year doesn't reload a list.\n\n**What changed**\n\n- A new page, View an indicative obligation, where a regulator lands after signing in\n- Compliance year: radios, one under the other, with none selected. GOV.UK only puts 2 short options side by side. Radios, not a dropdown: there are only 3 years, and GOV.UK advises avoiding dropdowns\n- Compliance scheme: radios, with none selected, so the regulator chooses on purpose\n- If either isn't answered, the page shows an error: \"Select a compliance year\" or \"Select a compliance scheme\"\n- One button, View indicative obligation, goes to the indicative obligation page (version 3, Jen's content)\n- On that page, the caption is now the scheme you chose, the heading has the year you chose, and a Back link returns to the choice, with your answers still selected\n\n**Also**\n\n- The words on the new page are a first draft, for Jen to review\n- Only 3 years for now (Marie, 30 November): how many years regulators can view is still to confirm\n- The indicative obligation page shows the same dummy figures, and the same year in the sentence under the figure, whichever year and scheme you choose\n- The dev ticket's addresses (/obligations/[year] and /obligations/[year]/[bcs-id]) still work with this design: the button just goes to the second one. To agree with Phil and Mak",
+  "pages": [
+    {
+      "label": "View an indicative obligation",
+      "url": "/regulator/indicative-obligation/choose"
+    },
+    {
+      "label": "Indicative obligation, Jen's content (version 3)",
+      "url": "/regulator/indicative-obligation/jens-content"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "View an indicative obligation, desktop (1020 pixels wide)",
+      "after": "changes/add-view-an-indicative-obligation/after--1020-pixels.png"
+    },
+    {
+      "label": "View an indicative obligation, 320 pixels wide",
+      "after": "changes/add-view-an-indicative-obligation/after--320-pixels.png"
+    },
+    {
+      "label": "Indicative obligation, with the scheme chosen and a Back link, desktop (1020 pixels wide)",
+      "after": "changes/add-view-an-indicative-obligation/obligation-after--1020-pixels.png"
+    },
+    {
+      "label": "Indicative obligation, 320 pixels wide",
+      "after": "changes/add-view-an-indicative-obligation/obligation-after--320-pixels.png"
+    }
+  ]
+}

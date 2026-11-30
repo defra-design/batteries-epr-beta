@@ -219,6 +219,11 @@ require('./routes/v4-decision')(router)
 require('./routes/v5')(router)
 require('./routes/v5-decision')(router)
 
+// EB-327 (30 November 2026): choose a year and a scheme, then see its
+// indicative obligation (version 3, Jen's content).
+// In its own file: app/routes/indicative-obligation.js
+require('./routes/indicative-obligation')(router)
+
 // A holding page for links to pages we haven't built yet
 router.get('/regulator/not-built', (req, res) => {
   const back = String(req.query.back || '')

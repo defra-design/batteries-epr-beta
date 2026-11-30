@@ -6,22 +6,31 @@
   It has its own words file, so versions 1 and 2 don't change:
   app/content/regulator/indicative-obligation-v3.md
   The calculation is a summary list, not a table row.
+
+  EB-327 (30 November 2026): you get here from View an indicative
+  obligation (/regulator/indicative-obligation/choose). The scheme you chose
+  is in the caption, the year you chose is in the heading, and Back goes to that page, with your answers still
+  selected. The route: app/routes/indicative-obligation.js
 #}
 
 {% set wordsFile = "regulator/indicative-obligation-v3" %}
 {% set words = content(wordsFile) %}
 
-{% set pageName = words.heading + " (version 3)" %}
+{% set pageName = (chosenHeading or words.heading) + " (version 3)" %}
 
 {# Prototype only, not part of the design: a link back to the Regulators page, in the footer #}
 {% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: content("regulator/indicative-obligation-choose").backLink, href: backHref or "/regulator/indicative-obligation/choose" }) }}
+{% endblock %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    <span class="govuk-caption-l">{{ words.caption }}</span>
-    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    <span class="govuk-caption-l">{{ chosenScheme or words.caption }}</span>
+    <h1 class="govuk-heading-l">{{ chosenHeading or words.heading }}</h1>
 
     <p class="govuk-body-l"><strong>{{ words.headline }}</strong></p>
 
