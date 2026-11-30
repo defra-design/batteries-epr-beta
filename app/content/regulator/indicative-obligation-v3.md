@@ -12,13 +12,13 @@ Done? Select Commit changes. It's live in about 5 minutes.
 Compliance Scheme Ltd
 
 ## Heading
-2027 indicative obligation
+2026 indicative obligation
 
 ## Headline
 4,290 tonnes
 
 ## Explanation (paragraphs welcome)
-The compliance scheme must use battery evidence notes to show it has collected, treated and recycled this amount of waste portable batteries in 2027.
+The compliance scheme must use battery evidence notes to show it has collected, treated and recycled this amount of waste portable batteries in 2026.
 
 ## Calculation heading
 How this was calculated
