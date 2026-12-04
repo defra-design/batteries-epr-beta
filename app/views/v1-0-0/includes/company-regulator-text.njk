@@ -1,0 +1,7 @@
+<p class="govuk-body-l">
+  {% if data['reg-is-cso'] %}
+    Compliance scheme: {{ data['reg-org-name'] }} (EA)<br>Regulator: Environment Agency (England)
+  {% else %}
+    Organisation: {{ data['reg-org-name'] }}<br>Regulator: Environment Agency (England)
+  {% endif %}
+</p>

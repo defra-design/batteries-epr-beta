@@ -1,0 +1,236 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+{% set yearNum = obYear | int %}
+{% set deadlineYear = yearNum + 1 %}
+{% set isCso = data['reg-is-cso'] %}
+{% set complianceDoc = "statement of compliance" if isCso else "certificate of compliance" %}
+{% set complianceDocCap = "Statement of compliance" if isCso else "Certificate of compliance" %}
+{% set complianceUrl = "/v1-0-0/obligations/statement/about" if isCso else "/v1-0-0/obligations/certificate/about" %}
+{% set complianceViewUrl = "/v1-0-0/obligations/statement/view" if isCso else "/v1-0-0/obligations/certificate/view" %}
+{% set submitText = "Submit statement" if isCso else "Submit certificate" %}
+
+{% macro statusTag(s) %}
+  {%- if s == "Met" -%}{{ govukTag({ text: "Met", classes: "govuk-tag--green" }) }}
+  {%- elif s == "Not met" -%}{{ govukTag({ text: "Not met", classes: "govuk-tag--red" }) }}
+  {%- else -%}{{ govukTag({ text: "No data yet", classes: "govuk-tag--grey" }) }}{%- endif -%}
+{% endmacro %}
+
+{% block pageTitle %}
+  {% if yearNum < 2026 %}Your {{ complianceDoc }} record for {{ obYear }}{% else %}Manage your {{ obYear }} recycling obligations{% endif %} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+{% if yearNum < 2026 %}
+{# ---------- PAST YEAR ---------- #}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Your {{ complianceDoc }} record for {{ obYear }}</h1>
+
+    <p class="govuk-body">We can only show {{ complianceDoc }} records for {{ complianceDoc }}s that were processed by the 'Report packaging data' service.</p>
+    <p class="govuk-body">We cannot show {{ complianceDoc }}s for {{ obYear }}, because they were processed outside the service.</p>
+    <p class="govuk-body">If you have any queries, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</p>
+    <p class="govuk-body">You can view your PRNs and PERNs for {{ obYear }} below.</p>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">Your PRNs and PERNs for {{ obYear }}</h2></div>
+      <div class="govuk-summary-card__content">
+        <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/obligations/search">View your PRNs and PERNs for {{ obYear }}</a></p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#">Download a list of your PRNs and PERNs for {{ obYear }} (CSV)</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% else %}
+{# ---------- CURRENT (2026) & FUTURE (2027) ---------- #}
+{% if yearNum > 2026 %}
+  {% set prnCount = 1 %}
+  {% set progressRows = [
+    { m: "Aluminium", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Glass", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Paper, board or fibre-based composite material", obl: "0", awaiting: "170", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Plastic", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Steel", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Wood", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" }
+  ] %}
+  {% set totals = { obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" } %}
+  {% set glassRows = [
+    { m: "Glass remelt", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" },
+    { m: "Remaining glass", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" }
+  ] %}
+  {% set glassTotals = { obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "No data yet" } %}
+{% else %}
+  {% set prnCount = 3 %}
+  {% set progressRows = [
+    { m: "Aluminium", obl: "292", awaiting: "0", accepted: "292", outstanding: "0", status: "Met" },
+    { m: "Glass", obl: "30", awaiting: "20", accepted: "0", outstanding: "30", status: "Not met" },
+    { m: "Paper, board or fibre-based composite material", obl: "9,860", awaiting: "170", accepted: "5,860", outstanding: "4,000", status: "Not met" },
+    { m: "Plastic", obl: "4,131", awaiting: "3,920", accepted: "811", outstanding: "3,320", status: "Not met" },
+    { m: "Steel", obl: "687", awaiting: "50", accepted: "657", outstanding: "50", status: "Not met" },
+    { m: "Wood", obl: "0", awaiting: "0", accepted: "0", outstanding: "0", status: "Met" }
+  ] %}
+  {% set totals = { obl: "11,860", awaiting: "4,160", accepted: "8,250", outstanding: "4,650", status: "Not met" } %}
+  {% set glassRows = [
+    { m: "Glass remelt", obl: "20", awaiting: "20", accepted: "0", outstanding: "20", status: "Not met" },
+    { m: "Remaining glass", obl: "10", awaiting: "0", accepted: "0", outstanding: "10", status: "Not met" }
+  ] %}
+  {% set glassTotals = { obl: "30", awaiting: "20", accepted: "0", outstanding: "30", status: "Not met" } %}
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Manage your {{ obYear }} recycling obligations</h1>
+
+    {% if isCso %}
+      <p class="govuk-body govuk-!-margin-bottom-1">Compliance scheme: Hanley Compliance</p>
+    {% else %}
+      <p class="govuk-body govuk-!-margin-bottom-1">Producer: Best Foods Ltd</p>
+    {% endif %}
+    <p class="govuk-body">Regulator: Environment Agency (England)</p>
+
+    <p class="govuk-body">You have until <strong>31 January {{ deadlineYear }}</strong> to meet your recycling obligations for {{ obYear }}.</p>
+    {{ govukWarningText({ text: "You may face enforcement action if you miss this deadline.", iconFallbackText: "Warning" }) }}
+
+    <div class="govuk-inset-text">
+      <p class="govuk-body govuk-!-margin-bottom-1">Number of PRNs and PERNs awaiting acceptance.</p>
+      <p class="govuk-heading-l govuk-!-margin-bottom-2">{{ prnCount }}</p>
+      <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/obligations/accept-prns">Accept or reject PRNs and PERNs</a></p>
+    </div>
+
+    <h2 class="govuk-heading-l">How to meet your recycling obligations</h2>
+    {% if yearNum > 2026 %}
+      <p class="govuk-body">Your {{ obYear }} recycling obligations have not been calculated yet. They will be calculated after:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>you submit your packaging data for {{ yearNum - 1 }}</li>
+        <li>your environmental regulator accepts your H1 and H2 packaging data submissions</li>
+      </ul>
+      <p class="govuk-body">Until then, you can:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>acquire packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs)</li>
+        <li>accept your PRNs and PERNs towards your recycling obligations</li>
+      </ul>
+      <p class="govuk-body">You will see data for PRNs and PERNs you have acquired in the table below. But you will only see progress against your actual recycling obligations once they have been calculated.</p>
+      {% set whyHtml %}
+        <p class="govuk-body">Tonnage awaiting acceptance is for PRNs or PERNs that have been issued to you but have not yet been accepted.</p>
+        <p class="govuk-body">You have been issued at least one December waste PRN or PERN. These:</p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>are for packaging waste received for recycling at UK or overseas reprocessing sites in December</li>
+          <li>can be accepted towards either your {{ yearNum - 1 }} or {{ obYear }} recycling obligations</li>
+          <li>have a blue tag to show which years you can accept them towards</li>
+        </ul>
+        <p class="govuk-body">A December waste PRN or PERN will appear under 'Tonnage awaiting acceptance' for both {{ yearNum - 1 }} and {{ obYear }} until you accept it towards a specific year's recycling obligations.</p>
+        <p class="govuk-body govuk-!-margin-bottom-0">Once you accept the PRN or PERN towards a specific year, it is assigned to that year only and the blue tag is removed.</p>
+      {% endset %}
+      {{ govukDetails({ summaryText: "Why does the recycling obligations table already have tonnage awaiting acceptance?", html: whyHtml }) }}
+    {% else %}
+      <p class="govuk-body">Acquire and accept packaging waste recycling notes (PRNs) and packaging waste export recycling notes (PERNs) until your recycling obligations are fully met. Select a material for information on how the data was calculated and view your progress towards meeting your {{ obYear }} recycling obligations.</p>
+    {% endif %}
+
+    <h3 class="govuk-heading-m">Your recycling obligations progress</h3>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Material</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for r in progressRows %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">{{ r.m }}</a></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.obl }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.awaiting }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.accepted }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.outstanding }}</td>
+          <td class="govuk-table__cell">{{ statusTag(r.status) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Totals</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ totals.obl }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ totals.awaiting }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ totals.accepted }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ totals.outstanding }}</strong></td>
+          <td class="govuk-table__cell">{{ statusTag(totals.status) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="govuk-heading-l">How to meet the glass recycling obligation</h2>
+    <p class="govuk-body">A minimum of 76% of your glass recycling obligation must be made up of glass re-melt PRNs or PERNs. This will make up a proportion of your overall glass recycling obligation. The remaining glass recycling obligation can be met by either glass re-melt, glass other or a mix of both.</p>
+    <h3 class="govuk-heading-m">Glass recycling obligation breakdown</h3>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Material</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for r in glassRows %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">{{ r.m }}</a></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.obl }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.awaiting }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.accepted }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.outstanding }}</td>
+          <td class="govuk-table__cell">{{ statusTag(r.status) }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Totals</th>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ glassTotals.obl }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ glassTotals.awaiting }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ glassTotals.accepted }}</strong></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ glassTotals.outstanding }}</strong></td>
+          <td class="govuk-table__cell">{{ statusTag(glassTotals.status) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="govuk-heading-l">What to do next</h2>
+    <div class="govuk-grid-row cards-equal-height-row">
+      <div class="govuk-grid-column-one-half">
+        <div class="govuk-summary-card" style="width: 100%;">
+          <div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">Review your PRNs and PERNs for {{ obYear }}</h2></div>
+          <div class="govuk-summary-card__content">
+            <p class="govuk-body">View and accept any issued PRNs and PERNs to meet your recycling obligations.</p>
+            <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/obligations/accept-prns">Accept or reject PRNs and PERNs for {{ obYear }}</a></p>
+            <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/obligations/search">Search PRNs and PERNs</a></p>
+            <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#">Download a list of your PRNs and PERNs for {{ obYear }} (CSV)</a></p>
+          </div>
+        </div>
+      </div>
+      {% if yearNum == 2026 %}
+      <div class="govuk-grid-column-one-half">
+        <div class="govuk-summary-card" style="width: 100%;">
+          <div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">Submit your {{ complianceDoc }}</h2></div>
+          <div class="govuk-summary-card__content">
+            <p class="govuk-body">An approved or delegated person must submit your {{ obYear }} {{ complianceDoc }} before or on <strong>31 January {{ deadlineYear }}</strong>.</p>
+            {{ govukButton({ text: submitText, classes: "govuk-button--secondary govuk-!-margin-bottom-0", href: complianceUrl }) }}
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

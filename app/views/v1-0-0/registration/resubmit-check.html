@@ -1,0 +1,66 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload-partner" %}
+{% set heading = "Check and submit" %}
+{% set formAction = "resubmit-declaration" %}
+{% set buttonText = "Confirm" %}
+
+{% block pageTitle %}
+  Check and submit – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+
+<div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">Files uploaded</h2>
+        <ul class="govuk-summary-card__actions">
+          <li class="govuk-summary-card__action"><a class="govuk-link" href="resubmit-upload">Change<span class="govuk-visually-hidden"> files uploaded</span></a></li>
+        </ul>
+      </div>
+      <div class="govuk-summary-card__content">
+        <table class="govuk-table">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">File name</th>
+              <th scope="col" class="govuk-table__header">Date uploaded</th>
+              <th scope="col" class="govuk-table__header">Uploaded by</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">organisationdetails1.csv</td>
+              <td class="govuk-table__cell">23 January 2025</td>
+              <td class="govuk-table__cell">John Smith</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">branddetails1.csv</td>
+              <td class="govuk-table__cell">23 January 2025</td>
+              <td class="govuk-table__cell">John Smith</td>
+            </tr>
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">partnerdetails1.csv</td>
+              <td class="govuk-table__cell">23 January 2025</td>
+              <td class="govuk-table__cell">John Smith</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {{ govukRadios({
+        name: "resubmit-confirm",
+        fieldset: {
+          legend: {
+            text: "Are you sure you want to submit your organisation details?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          { value: "yes", text: "Yes, I’d like to submit" },
+          { value: "no", text: "No, I’ll do it later" }
+        ]
+      }) }}
+
+{% endblock %}

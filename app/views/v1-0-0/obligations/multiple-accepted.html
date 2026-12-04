@@ -1,0 +1,43 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+
+{% block pageTitle %}
+  PRNs and PERNs accepted – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({ titleText: "You've accepted 5 PRNs and PERNs towards your " + obYear + " recycling obligations" }) }}
+
+    <div class="govuk-grid-row govuk-!-margin-top-6">
+      <div class="govuk-grid-column-one-third">
+        <div class="govuk-inset-text govuk-!-margin-top-0">
+          <p class="govuk-heading-l govuk-!-margin-bottom-1">220 tonnes</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">accepted towards your recycling obligation for paper, board or fibre-based composite material</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <div class="govuk-inset-text govuk-!-margin-top-0">
+          <p class="govuk-heading-l govuk-!-margin-bottom-1">50 tonnes</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">accepted towards your recycling obligation for steel</p>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <div class="govuk-inset-text govuk-!-margin-top-0">
+          <p class="govuk-heading-l govuk-!-margin-bottom-1">220 tonnes</p>
+          <p class="govuk-body govuk-!-margin-bottom-0">accepted towards your recycling obligation for wood</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="govuk-body govuk-!-margin-top-4">Download PRNs and PERNs as a PDF from the <a class="govuk-link" href="/v1-0-0/obligations/search">Search PRNs and PERNs</a> page.</p>
+
+    {{ govukButton({ text: "View your " + obYear + " recycling obligations progress", classes: "govuk-button--secondary", href: "/v1-0-0/obligations/view" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,8 +1,10 @@
 {% extends "layouts/areas.html" %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
 
 {#
-  The Producers area. Nothing in the beta yet. When work starts, copy the
-  table from app/views/regulators.html.
+  The Producers area. Version cards mirror the Replatforming list on the
+  producer-responsibility-prototype home page (version tag, status tag,
+  start link). "View journey" is not linked yet.
 #}
 
 {% set pageName = "Producers" %}
@@ -18,7 +20,24 @@
 
     <p class="govuk-body">Businesses that place batteries on the UK market. Small producers register directly. Large producers join a compliance scheme, which reports for them.</p>
 
-    <p class="govuk-body">Nothing in the beta yet.</p>
+    <h2 class="govuk-heading-l govuk-!-margin-top-8">Packaging data submission</h2>
+
+    <h3 class="govuk-heading-m govuk-!-margin-bottom-2">CDP migration - baseline design</h3>
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      {{ govukTag({
+        text: "v1.0.0",
+        classes: "govuk-tag--green"
+      }) }}
+      {{ govukTag({
+        text: "Being tested",
+        classes: "govuk-tag--yellow"
+      }) }}
+      <span class="govuk-hint govuk-!-margin-left-2">Last updated: November 2026</span>
+    </p>
+    <p class="govuk-body govuk-!-margin-bottom-2">
+      <a class="govuk-link" href="/v1-0-0">Start the prototype</a>
+    </p>
+    <p class="govuk-body">Producer packaging data submission. Starts with a setup screen to choose organisation type and role, then the account home and report packaging journey. Ported from the producer-responsibility-prototype v1.0.1 journey and labelled 1.0.0 here.</p>
 
     <p class="govuk-body govuk-!-margin-top-6"><a href="https://batteries-epr-prototype-d620a1dd9fba.herokuapp.com/prototype#persona-producer" class="govuk-link" rel="noreferrer noopener" target="_blank">Alpha prototype: producer (opens in new tab)</a></p>
 

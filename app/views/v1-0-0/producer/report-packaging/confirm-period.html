@@ -1,0 +1,56 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/start" %}
+{% set headingMode = "legend" %}
+{% set caption = data['pom-caption'] %}
+{% set formAction = "/v1-0-0/producer/report-packaging/confirm-period-answer" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set periodLabel = data['pom-period-label'] %}
+{% set membersPrefix = "your members’ " if data['reg-is-cso'] else "" %}
+{% set question = "Do you want to report " + membersPrefix + "packaging data for " + periodLabel + "?" %}
+
+{% block pageTitle %}
+  {% if data['error-confirm-report-period'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data['error-confirm-report-period'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you want to report packaging data for this period",
+            href: "#confirm-report-period"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    {{ govukRadios({
+        name: "confirm-report-period",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        errorMessage: { text: "Select yes if you want to report packaging data for this period" } if data['error-confirm-report-period'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['confirm-report-period'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['confirm-report-period'] === "no"
+          }
+        ]
+      }) }}
+{% endblock %}

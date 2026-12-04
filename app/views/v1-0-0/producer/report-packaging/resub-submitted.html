@@ -1,0 +1,26 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{% block pageTitle %}
+  Resubmission submitted – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({
+      titleText: "Resubmission submitted",
+      html: "Payment reference<br><strong>RSB/011025/1</strong>"
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">What happens next</h2>
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+    <p class="govuk-body">The environment regulator will review your resubmitted packaging data. They will contact you if they need more information.</p>
+    <p class="govuk-body">Your resubmission fee will be updated to show as paid once the regulator has received your payment.</p>
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

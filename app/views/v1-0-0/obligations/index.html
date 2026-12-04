@@ -1,0 +1,35 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Choose a year – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <form method="post" action="/v1-0-0/obligations/year">
+      {{ govukRadios({
+        name: "ob-year",
+        fieldset: {
+          legend: {
+            text: "Choose a year",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--xl"
+          }
+        },
+        items: [
+          { value: "2027", text: "2027", checked: true if data['ob-year'] === "2027" },
+          { value: "2026", text: "2026", checked: true if data['ob-year'] === "2026" },
+          { value: "2025", text: "2025", checked: true if data['ob-year'] === "2025" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

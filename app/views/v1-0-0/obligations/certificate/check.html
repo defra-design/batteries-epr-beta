@@ -1,0 +1,81 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/certificate/about" %}
+{% set heading %}Check and submit your {{ obYear }} certificate of compliance{% endset %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-0/obligations/certificate/confirmation" %}
+{% set buttonText = "Confirm and submit" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+
+{% block pageTitle %}
+  Check and submit your {{ obYear }} certificate of compliance – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set met = govukTag({ text: "Met", classes: "govuk-tag--green" }) %}
+<div class="govuk-inset-text">If anything on this page is incorrect, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</div>
+
+    {{ govukSummaryList({ rows: [
+      { key: { text: "Organisation name" }, value: { text: "Petrie and Tew Limited" } },
+      { key: { text: "Organisation ID" }, value: { text: "123 456" } },
+      { key: { text: "Address" }, value: { text: "Pixash Lane, Keynsham, Bristol, BS31 1TP" } },
+      { key: { text: "Name on account" }, value: { text: "Your Name" } },
+      { key: { text: "Regulator" }, value: { text: "Environment Agency" } }
+    ] }) }}
+
+    <h2 class="govuk-heading-l">Recycling obligations</h2>
+    <p class="govuk-body">All values are shown in whole tonnes.</p>
+    <table class="govuk-table">
+      <thead class="govuk-table__head"><tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header">Status</th>
+      </tr></thead>
+      <tbody class="govuk-table__body">
+        {% for r in [
+          ["Aluminium","292","292","0"],["Glass","30","30","0"],
+          ["Paper, board or fibre-based composite material","9,860","9,860","0"],
+          ["Plastic","4,131","4,131","0"],["Steel","687","687","0"],["Wood","0","0","0"]
+        ] %}
+        <tr class="govuk-table__row"><td class="govuk-table__cell">{{ r[0] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[1] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[2] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[3] }}</td><td class="govuk-table__cell">{{ met }}</td></tr>
+        {% endfor %}
+        <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Totals</th><td class="govuk-table__cell govuk-table__cell--numeric"><strong>11,860</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>11,860</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>0</strong></td><td class="govuk-table__cell">{{ met }}</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="govuk-heading-m">Glass recycling obligation breakdown</h3>
+    <table class="govuk-table">
+      <thead class="govuk-table__head"><tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header">Status</th>
+      </tr></thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row"><td class="govuk-table__cell">Glass remelt</td><td class="govuk-table__cell govuk-table__cell--numeric">20</td><td class="govuk-table__cell govuk-table__cell--numeric">20</td><td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell">{{ met }}</td></tr>
+        <tr class="govuk-table__row"><td class="govuk-table__cell">Remaining glass</td><td class="govuk-table__cell govuk-table__cell--numeric">10</td><td class="govuk-table__cell govuk-table__cell--numeric">10</td><td class="govuk-table__cell govuk-table__cell--numeric">0</td><td class="govuk-table__cell">{{ met }}</td></tr>
+        <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Totals</th><td class="govuk-table__cell govuk-table__cell--numeric"><strong>30</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>30</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>0</strong></td><td class="govuk-table__cell">{{ met }}</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="govuk-heading-l">Declaration</h2>
+    <p class="govuk-body">By entering your name and submitting this certificate of compliance, you are verifying:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you are an approved or delegated person who is eligible to submit this certificate of compliance on behalf of Petrie and Tew Limited</li>
+      <li>the information you are submitting is accurate</li>
+      <li>you understand that you may face enforcement action if you submit false or misleading information</li>
+    </ul>
+
+    {{ govukInput({ label: { text: "Your full name", classes: "govuk-label--s" }, id: "full-name", name: "full-name" }) }}
+      <div class="govuk-button-group">
+        <a class="govuk-link" href="/v1-0-0/obligations/view">Cancel</a>
+      </div>
+{% endblock %}

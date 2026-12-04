@@ -1,0 +1,36 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% block pageTitle %}
+  Registration details updated – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({
+      titleText: "Registration details updated"
+    }) }}
+
+    <p class="govuk-body govuk-!-margin-top-6">Updated by {{ data['reg-updated-by'] or 'John Smith' }} at 2:00pm on 10 October 2026.</p>
+
+    {{ govukInsetText({ text: "It may take an hour for our systems to update." }) }}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">You still need to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>view your registration fee</li>
+      <li>submit to the environmental regulator</li>
+    </ul>
+
+    {{ govukButton({
+      text: "Update your registration",
+      href: "resubmit-task-list?updated=1"
+    }) }}
+
+    <p class="govuk-body">You can <a class="govuk-link" href="javascript:window.print()">print or save this page as a PDF</a></p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+organisation_id,subsidiary_id,organisation_size,submission_period,packaging_activity,packaging_type,packaging_class,packaging_material,packaging_material_subtype,from_country,to_country,packaging_material_weight,packaging_material_units,transitional_packaging_units,ram_rag_rating,Row Number,Issue,Message
+472388,,L,2026-H1,SO,HH,P1,PL,Rigid,,,120000,,,G,2,Error,Submission period must be the same for all of this organisation's packaging data
+472388,,L,2026-H1,SO,HH,P1,PL,Rigid,,,120000,,,G,2,Error,"Organisation Size for Org ID must be consistent: all ""L"" or all ""S""."
+472388,,L,2026-H1,OM,HH,P6,AL,,,,7000,,,,10,Error,A valid recyclability code (RAM rating) must be provided for all packaging rows for each producer providing this information. Add a recyclability code to each row and resubmit.
+472388,,L,2026-H1,XX,NH,P1,PC,,,,1000,,,,13,Error,"When packaging activity is entered, it must be one of the codes SO, PF, IM, SE, HL or OM"
+472388,,L,2026-H1,SO,ZZ,P1,PC,,,,1000,,,,14,Error,"Packaging type must be one of the codes HH, NH, CW, OW, PB, RU, HDC, NDC, SP or CLR"
+472388,,L,2026-H1,SO,NH,P9,PC,,,,1000,,,,15,Error,"When packaging class is entered, it must be one of the codes P1, P2, P3, P4, P5, P6, O1, O2 or B1"
+472388,,L,2026-H1,SO,NH,P1,XY,,,,1000,,,,16,Error,"Packaging material must be one of the codes AL, FC, GL, PC, PL, ST, WD or OT"
+472388,,L,2026-H1,,CW,O1,PL,,FR,,2000,,,,17,Error,"When packaging type is self-managed waste (CW or OW), from country must be one of England (EN), Northern Ireland (NI), Scotland (SC) or Wales (WS)"
+472388,,L,2026-H1,,CW,O1,PL,,EN,XX,1000,,,,18,Error,"When packaging type is self-managed waste (CW or OW), and you send it to another country, the to country must be one of England (EN), Northern Ireland (NI), Scotland (SC) or Wales (WS)"
+472388,,L,2026-H1,SO,NH,P3,PC,,,,12.5,,,,19,Error,"Packaging material weight must be a whole number in kilograms. For example, 50000. Do not include the words 'kilograms' or 'kgs'."
+472388,,L,2026-H1,SO,HDC,,AL,,,,500,abc,,,20,Error,Packaging material units must be a whole number
+472388,,L,2026-H1,,OW,O2,PL,,EN,EN,1000,,,,21,Error,Cannot be going from and to the same country in the UK
+472388,,L,2026-H1,SO,NH,P1,PC,,,SC,1000,,,,22,Error,To country is not needed for this packaging type
+472388,,L,2026-H1,SO,HH,P1,PL,Rigid,EN,,1000,,,G,23,Error,From country is not needed for this packaging type
+472388,,L,2026-H1,OM,RU,P1,WD,,,,1000,,,,24,Error,"For large organisations (L), when packaging activity is supplied through an online marketplace that you own (OM), packaging type must be household packaging (HH) or non-household packaging (NH)"
+472388,,L,2026-H1,OM,HH,P1,AL,,,,1000,,,R,25,Error,"When packaging activity is supplied through an online marketplace that you own (OM), and packaging type is household packaging (HH), packaging class must be online marketplace total (P6)"
+472388,,L,2026-H1,OM,NH,P2,PC,,,,1000,,,,26,Error,"When packaging activity is supplied through an online marketplace that you own (OM), and packaging type is non-household packaging (NH), packaging class must be online marketplace total (P6)"
+472388,,L,2026-H1,SO,NH,P6,PC,,,,1000,,,,27,Error,"When packaging type is non-household waste (NH), packaging class must be one of the codes P1, P2, P3 or P4"
+472388,,L,2026-H1,,CW,O2,PL,,EN,,1000,,,,28,Error,Packaging type is self-managed consumer waste (CW) so packaging class can only be self-managed consumer waste - all (O1)
+472388,,L,2026-H1,,OW,O1,PL,,SC,,1000,,,,29,Error,Packaging type is self-managed organisation waste (OW) so packaging class can only be organisation waste - origin (O2)
+472388,,L,2026-H1,SO,HH,P2,PL,,,,1000,,,,30,Error,"Packaging type is household packaging (HH) so packaging class can only be one of primary packaging (P1), shipment packaging (P3) or online marketplace total (P6)"
+472388,,L,2026-H1,SO,HH,P2,PL,,,,1000,,,,30,Error,A valid recyclability code (RAM rating) must be provided for all packaging rows for each producer providing this information. Add a recyclability code to each row and resubmit.
+472388,,L,2026-H1,IM,PB,P1,GL,,,,1000,,,A,31,Error,Packaging type is commonly ends up in public bins (PB) so packaging class can only be public bin (B1)
+472388,,L,2026-H1,SO,HDC,P1,GL,,,,1000,5000,,G,32,Error,Packaging type is household drinks containers (HDC) or non-household drinks containers (NDC) so do not enter a packaging class
+472388,,L,2026-H1,SO,RU,P2,WD,,,,1000,,,,33,Error,Packaging type is reusable packaging (RU) so packaging class can only be primary packaging (P1) or non-primary reusable packaging (P5)
+472388,,L,2026-H1,SO,HDC,,PC,,,,1000,5000,,,34,Error,"Packaging material for household drinks containers (HDC) and non-household drinks containers (NDC) must be one of aluminium (AL), glass (GL), plastic (PL) or steel (ST)"
+472388,,L,2026-H1,SO,NH,P4,PC,,,,1000,50,,,35,Error,Packaging material units not needed for this packaging type
+472388,,L,2026-H1,SO,HDC,,ST,,,,1000,,,,36,Error,Packaging type is household drinks containers (HDC) or non-household drinks containers (NDC) so packaging material quantity must be a whole number
+472388,,L,2026-H1,PF,NH,P3,ST,,,,2500,,,,37,Error,Duplicate information submitted
+472388,,L,2026-H1,PF,NH,P3,ST,,,,3100,,,,38,Error,Duplicate information submitted
+472388,,L,2026-H1,SO,CW,O1,PL,,EN,,1000,,,,39,Error,"When packaging activity is entered, packaging type cannot be self-managed waste (CW and OW)"
+472388,,L,2026-H1,,NH,P1,PC,,,,1000,,,,40,Error,"When packaging activity is not entered, packaging type can only be self-managed waste (CW and OW)"
+472388,,L,2026-Q1,SO,NH,P2,ST,,,,1000,,,,41,Error,Enter the time period for submission
+472388,,L,2026-H2,SO,NH,P2,AL,,,,1000,,,,42,Error,Submission period for January to June 2026 will be 2026-H1
+472388,,L,2026-H2,SO,NH,P2,AL,,,,1000,,,,42,Error,Submission period must be the same for all of this organisation's packaging data
+472388,,L,2026-P0,SO,NH,P4,AL,,,,1000,,,,43,Error,Large producers must upload packaging data for 1 January to 30 June 2024 and 1 July to 31 December 2024.
+472388,,L,2026-P0,SO,NH,P4,AL,,,,1000,,,,43,Error,Submission period for January to June 2026 will be 2026-H1
+472388,,L,2026-H1,SO,NH,P1,OT,,,,1000,,,,44,Error,"When packaging material is other (OT), you must enter the name of the material in packaging material subtype. It must not include numbers or commas."
+472388,,L,2026-H1,SO,NH,P1,OT,PET,,,1000,,,,45,Error,"Packaging material subtype cannot be plastic, HDPE or PET"
+472388,,L,2026-H1,SO,NH,P1,PC,Corrugated,,,1000,,,,46,Error,Packaging material subtype not needed for this packaging material
+472388,SUB_01!,L,2026-H1,SO,NH,P1,WD,,,,1000,,,,47,Error,"Subsidiary ID must only include letters a to z, and numbers. It must be 32 characters or less."
+472388,SUB_01!,L,2026-H1,SO,NH,P1,WD,,,,1000,,,,47,Error,Subsidiary ID does not exist. Check file and try again.
+472388,SUB_01!,L,2026-H1,SO,NH,P1,WD,,,,1000,,,,47,Warning,Only one packaging material reported for this organisation. Check you have entered all packaging materials. All must be reported separately.
+472388,,L,2026-H1,,CW,O1,PL,,WS,EN,3000,,,,48,Error,"Total weight of a single packaging material transferred to any country must not be more than the total collected. For example, you cannot transfer more plastic than you collect. Check the weight of this packaging material transferred to another country for all rows for this organisation."
+472388,,L,2026-H1,,CW,O1,PL,,,,1000,,,,49,Error,"When packaging type is self-managed waste (CW and OW), you must enter the from country"
+472388,,L,2026-H1,SO,SP,P1,PL,,,,1000,,,,50,Error,"When organisation size is large (L), packaging type cannot be small organisation packaging - all (SP)"
+472388,,S,2026-H1,SO,SP,P2,PL,,,,1000,,,,51,Error,Small producers can only upload packaging data for period P0.
+472388,,S,2026-H1,SO,SP,P2,PL,,,,1000,,,,51,Error,"Organisation Size for Org ID must be consistent: all ""L"" or all ""S""."
+472388,,M,2026-H1,SO,NH,P4,ST,,,,1000,,,,52,Error,Organisation size must be S (Small) or L (Large). Check file and try again.
+472388,,L,2026-H1,SO,NH,P1,GL,,,,1000,,500,,53,Error,Do not submit transitional packaging units for this period.
+472388,,L,2026-H1,SO,HH,P3,PL,Rigid,,,1000,,,,54,Error,A valid recyclability code (RAM rating) must be provided for all packaging rows for each producer providing this information. Add a recyclability code to each row and resubmit.
+472388,,L,2026-H1,SO,HH,P1,GL,,,,1000,,,Z,55,Error,"Large organisations (L) submitting HH, HDC-Glass and PB packaging types must enter a recyclability code (RAM rating) in this column. Enter one of the following: R for Red, A for Amber, G for Green, R-M for Red-Medical, A-M for Amber-Medical or G-M for Green-Medical. Check there are no leading or trailing spaces in the ram_rag_rating column."
+472388,,L,2026-H1,SO,HH,P3,PL,,,,1000,,,G,56,Error,Large organisations (L) submitting HH and PB packaging type for plastic (PL) packaging material must enter the material subtype breakdown as Flexible or Rigid for 2025 submission periods onwards
+472388,,L,2026-H1,SO,HH,P1,PL,Soft,,,1000,,,G,57,Error,Large organisations (L) submitting HH and PB packaging type for plastic (PL) packaging material and entering the material subtype breakdown must only enter Flexible or Rigid for 2025 submission periods onwards
+472388,,L,2026-H1,SO,NH,P1,AL,,,,1000,,,G,58,Error,"Recyclability codes are applicable only for HH, PB and HDC-GL packaging material types for 2025 onwards submissions for large organisations (L)"
+472388,,L,2026-H1,,CLR,O1,GL,,,,1000,,,,59,Error,Packaging type CLR (closed-loop packaging data) can only be used with material type PL (plastic).
+472388,,L,2026-H1,SO,CLR,O1,PL,,,,1000,,,,60,Error,Packaging activity is not needed for this packaging type.
+472388,,L,2026-H1,,CLR,P1,PL,,,,1000,,,,61,Error,Only packaging class O1 can be provided for closed loop packaging data.
+472388,,L,2026-H1,,CLR,O1,PL,,EN,,1000,,,,62,Error,From country information is not required for closed-loop packaging data.
+472388,,L,2026-H1,,CLR,O1,PL,,,SC,1000,,,,63,Error,To country information is not required for closed-loop packaging data.
+472388,,L,2026-H1,,CLR,O1,PL,,,,1000,,,G,64,Error,Recyclability assessment rating is not required for closed-loop packaging data.
+472388,,L,2026-H1,PF,NH,P1,WD,,,,45,,,,65,Warning,Packaging material weight is less than 100. Check all packaging weights are in kg and not tonnes.
+472388,,L,2026-H1,,CW,O1,AL,,EN,,2000,,,,66,Warning,"For self-managed consumer waste (CW), you may not be able to offset your own packaging against aluminium (AL), glass (GL), paper or card (PC), or steel (ST). To check what packaging materials you can offset, you'll need to contact your nation's environmental regulator."

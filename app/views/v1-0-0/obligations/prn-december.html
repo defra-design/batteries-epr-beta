@@ -1,0 +1,56 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/accept-prns" %}
+{% set heading = "Packaging recycling note" %}
+{% set headingSize = "xl" %}
+{% set buttonText = "Accept this PRN" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% block pageTitle %}
+  Packaging recycling note – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-caption-m">Environment Agency · NIEA · SEPA · Natural Resources Wales</p>
+    <div class="govuk-inset-text">
+      <p class="govuk-body"><strong>PRN number: DWPRN202612</strong></p>
+      <p class="govuk-body"><strong>Year of issue: 2026</strong></p>
+      <p class="govuk-body govuk-!-margin-bottom-0">{{ govukTag({ text: "Can be accepted towards 2026 or 2027", classes: "govuk-tag--blue" }) }}</p>
+    </div>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Status" }, value: { html: govukTag({ text: "Awaiting acceptance", classes: "govuk-tag--grey" }) } },
+        { key: { text: "Status meaning" }, value: { text: "The reprocessor issued the PRN to the producer or compliance scheme. The producer or compliance scheme has not yet accepted the PRN." } },
+        { key: { text: "Issued by" }, value: { text: "Recycling Ltd" } },
+        { key: { text: "Reprocessing site" }, value: { text: "23 Ruby Street, London, NW N32" } },
+        { key: { text: "Authorised by" }, value: { text: "Joan Petrie" } },
+        { key: { text: "Position" }, value: { text: "Director" } },
+        { key: { text: "Accreditation number" }, value: { text: "ER123456789" } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">PRN details</h2>
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Date issued" }, value: { text: "28 December 2026" } },
+        { key: { text: "December waste?" }, value: { text: "Yes" } },
+        { key: { text: "Material" }, value: { text: "Paper and board" } },
+        { key: { text: "Recycling process" }, value: { text: "R3" } },
+        { key: { text: "Tonnage" }, value: { text: "170" } },
+        { key: { text: "Packaging producer or compliance scheme" }, value: { text: "Petrie and Tew Limited" } },
+        { key: { text: "Issuer note" }, value: { text: "Purchase order number 12354" } }
+      ]
+    }) }}
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Accept this PRN", href: "/v1-0-0/obligations/december-year" }) }}
+      {{ govukButton({ text: "Reject this PRN", classes: "govuk-button--warning", href: "#" }) }}
+    </div>
+    <p class="govuk-body"><a class="govuk-link" href="#">Download this awaiting acceptance PRN as a PDF</a></p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,0 +1,110 @@
+{% extends "layouts/minimal.html" %}
+
+{% block pageTitle %}Notice of Liability (Invoice) – PackUK{% endblock %}
+
+{% block head %}
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; margin: 0; background: #fff; font-size: 13px; line-height: 1.4; }
+  .doc { max-width: 820px; margin: 32px auto; padding: 0 24px 48px; }
+  .doc .brand { font-weight: 700; color: #2b2b7a; font-size: 18px; }
+  .doc .brand span { color: #1d9bd1; }
+  .top { display: flex; justify-content: space-between; margin: 16px 0 8px; }
+  .top .right { text-align: right; }
+  .epr-title { text-align: right; font-weight: 700; font-size: 16px; margin-bottom: 20px; }
+  .parties { display: flex; justify-content: space-between; margin: 16px 0 24px; }
+  .parties .right { text-align: right; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #444; margin: 0 0 16px; }
+  .box { border: 1px solid #c8c8c8; padding: 16px 20px; margin-bottom: 24px; }
+  .box h3 { margin: 0 0 12px; font-size: 14px; }
+  table { width: 100%; border-collapse: collapse; }
+  .sum td { padding: 4px 0; }
+  .sum td.amt, table.mat td.n, table.mat th.n { text-align: right; }
+  .sum tr.total td { font-weight: 700; border-top: 1px solid #c8c8c8; padding-top: 10px; font-size: 15px; }
+  table.mat { margin-top: 8px; font-size: 12px; }
+  table.mat th { text-align: left; border-bottom: 1px solid #c8c8c8; padding: 6px 8px 6px 0; vertical-align: bottom; }
+  table.mat td { padding: 6px 8px 6px 0; border-bottom: 1px solid #eee; }
+  table.mat tr.ft td { font-weight: 700; border-bottom: none; }
+  .balance { display: flex; justify-content: space-between; padding: 10px 20px; background: #f3f3f3; }
+  .balance.big { font-weight: 700; font-size: 16px; }
+  .foot { color: #666; font-size: 11px; margin-top: 16px; }
+  h2.how { font-size: 16px; margin-top: 32px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="doc">
+  <div class="top">
+    <div class="brand">PACK<span>UK</span> <span style="color:#888;font-size:10px;">Making material change</span></div>
+    <div class="right" style="color:#888;">Environment Agency · NIEA · SEPA · Natural Resources Wales</div>
+  </div>
+  <div class="epr-title">Extended Producer Responsibility<br>for packaging</div>
+
+  <div class="parties">
+    <div>
+      Jayne Bloggs<br>Acme Tools Ltd.<br>Building 24,<br>Collisham Industrial Estate,<br>London SW3F 2EZ<br><br>
+      Your organisation ID: <strong>1002209</strong><br>Invoice no. <strong>011025/1</strong>
+    </div>
+    <div class="right">
+      1 October 2025<br><br>PackUK<br>Seacole Building,<br>2 Marsham St,<br>London SW1P 4DF
+    </div>
+  </div>
+
+  <h1>Notice of Liability (Invoice)</h1>
+  <p class="sub">
+    For assessment year <strong>1 April 2025 to 31 March 2026</strong><br>
+    Based on total tonnage submitted for the reporting year <strong>1 January 2024 to 31 December 2024</strong><br>
+    Issued under the Producer Responsibility Obligations (Packaging and Waste) Regulations 2024
+  </p>
+
+  <div class="box">
+    <h3>Summary of total liability for Acme Tools Ltd.</h3>
+    <table class="sum">
+      <tr><td>EPR waste disposal fee</td><td class="amt">£1,140,660.00</td></tr>
+      <tr><td>6% impairment charge*</td><td class="amt">£68,439.60</td></tr>
+      <tr><td>Total scheme overhead costs**</td><td class="amt">£57,033.00</td></tr>
+      <tr><td>6% impairment charge</td><td class="amt">£3,421.98</td></tr>
+      <tr class="total"><td>Total liability</td><td class="amt">£1,269,554.58</td></tr>
+    </table>
+
+    <h3 style="margin-top:20px;">Material breakdown for Acme Tools Ltd.</h3>
+    <table class="mat">
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th class="n">Placed on market (tonnes) (A)</th>
+          <th class="n">Offset by self-managed disposal (tonnes) (B)</th>
+          <th class="n">Total tonnage liable for disposal fees (A-B)</th>
+          <th class="n">Material fee (£/tonne) (C)</th>
+          <th class="n">Totals (A-B) × C</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in [
+          ["Plastics","0","0","0","£485.00","£0.00"],
+          ["Paper/board","5,200","0","5,200","£275.00","£1,198,000.00"],
+          ["Fibre based composites","0","0","0","£455.00","£0.00"],
+          ["Glass","0","0","0","£240.00","£0.00"],
+          ["Aluminium","0","0","0","£435.00","£0.00"],
+          ["Steel","68","0","68","£305.00","£20,740.00"],
+          ["Wood","40","34","6","£320.00","£1,920.00"],
+          ["Other","0","0","0","£280.00","£0.00"]
+        ] %}
+        <tr><td>{{ r[0] }}</td><td class="n">{{ r[1] }}</td><td class="n">{{ r[2] }}</td><td class="n">{{ r[3] }}</td><td class="n">{{ r[4] }}</td><td class="n">{{ r[5] }}</td></tr>
+        {% endfor %}
+        <tr class="ft"><td colspan="5">EPR waste disposal fee total</td><td class="n">£1,140,660.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="balance"><span>Amount already paid</span><span>£0.00</span></div>
+  <div class="balance big"><span>Balance payable</span><span>£1,269,554.58</span></div>
+
+  <p style="margin-top:16px;"><strong>Payment is due by 20 November 2025</strong></p>
+  <p class="foot">* The impairment provision for bad debt is an estimate of the expected level of unpaid fees for year one. It will be adjusted each year based on real debt accrued.<br>** The scheme overhead costs include scheme set-up, running costs for the year and communications costs.</p>
+
+  <h2 class="how">How to pay</h2>
+  <p><strong>Bank transfer</strong><br>Reference: 011025/105527/1<br>Account name: PackUK<br>Account number: 33505707<br>Sort code: 10-88-00</p>
+  <p>If you prefer to pay in instalments, you can set up a Direct Debit with Stripe. You can pay by payment card at <a href="#">www.stripe.com/epr</a>.</p>
+</div>
+{% endblock %}

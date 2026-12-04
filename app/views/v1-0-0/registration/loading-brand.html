@@ -1,0 +1,24 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Uploading brand details" %}
+
+{% block pageTitle %}
+  Uploading organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="/public/javascripts/v1-0-0-loading.js"></script>
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">This may take a few minutes - we'll refresh the page automatically until it is done.</p>
+    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
+    <p>
+      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
+    </p>
+    <span id="loading-redirect" data-next="./partner-details.html" data-delay="700" hidden></span>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

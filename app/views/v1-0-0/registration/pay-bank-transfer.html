@@ -1,0 +1,36 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Pay by bank transfer" %}
+{% set formAction = "task-list-4" %}
+
+{% block pageTitle %}
+  Pay by bank transfer – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Pay the registration fee of <strong>£8,290.00 </strong> by bank transfer.</p>
+
+    <h2 class="govuk-heading-m">Payment details</h2>
+
+    <div class="govuk-inset-text">
+      <ul class="govuk-list govuk-list">
+        <li>Use the application payment reference: <strong>222019EFGF</strong></li>
+        <li>Account name: EA Receipts</li>
+        <li>Account number: 10014411</li>
+        <li>Sort code: 60-70-80</li>
+        <li>Bank name: Royal Bank of Scotland, London Corporate Service Centre, CPB Services, 2nd floor, 280 Bishopsgate, London EC2M 4RB</li>
+      </ul>
+    </div>
+           
+    <h2 class="govuk-heading-m">After you've paid</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>
+        Send BACS remittance to <a href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>
+      </li>
+      <li>
+        Continue registration application
+      </li>
+    </ol>
+<p class="govuk-body govuk-!-padding-bottom-6">You can <a href="#" onclick="window.print();">print or save this page as a PDF</a>.</p>
+{% endblock %}

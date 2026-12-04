@@ -1,0 +1,50 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "brand-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Upload your partner details file" %}
+{% set formAction = "loading-partner" %}
+{% set formId = "partner-details-form" %}
+{% set buttonText = "Upload file" %}
+
+{% block pageTitle %}
+  {% if data.partnerDetailsError %}Error: {% endif %}Report {{ data['reg-data-owner'] }} organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data.partnerDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#partner-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <div class="govuk-form-group {% if data.partnerDetailsError %}govuk-form-group--error{% endif %}">
+        <div id="partner-details-hint" class="govuk-hint">
+          File must be a CSV.
+        </div>
+        {% if data.partnerDetailsError %}
+          <p id="partner-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.partnerDetailsError %}govuk-file-upload--error{% endif %}" id="partner-details" name="organisation-details-file" type="file" aria-describedby="partner-details-hint {% if data.partnerDetailsError %}partner-details-error{% endif %}">
+      </div>
+      <script>
+      document.getElementById('partner-details-form').addEventListener('submit', function(e) {
+        var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+        if (!validationEnabled) return;
+        
+        var fileInput = document.getElementById('partner-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?partnerDetailsError=true';
+        }
+      });
+    </script>
+{% endblock %}

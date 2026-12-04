@@ -1,0 +1,33 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload-brand" %}
+{% set headingMode = "none" %}
+
+{% block pageTitle %}
+  Brand details uploaded – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+
+{{ govukNotificationBanner({
+      type: "success",
+      html: '<h3 class="govuk-notification-banner__heading">Brand details uploaded</h3><p class="govuk-body">branddetails1.csv</p>'
+    }) }}
+
+    <p class="govuk-body">If you think this is incorrect, <a class="govuk-link" href="resubmit-upload-brand">you can upload again</a>.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">You need to upload partner details.</p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "resubmit-upload-partner"
+    }) }}
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

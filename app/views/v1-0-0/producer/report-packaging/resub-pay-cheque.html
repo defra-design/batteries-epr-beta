@@ -1,0 +1,28 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/resub-how-to-pay" %}
+{% set heading = "Pay by cheque" %}
+{% set formAction = "/v1-0-0/producer/report-packaging/resub-fee-done" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+
+{% block pageTitle %}
+  Pay by cheque – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Make your cheque for <strong>{{ feeAmount }}</strong> payable to <strong>Environment Agency</strong>.</p>
+    <p class="govuk-body">Write your payment reference <strong>RSB/011025/1</strong> on the back of the cheque.</p>
+    <p class="govuk-body">Post the cheque to:</p>
+    <p class="govuk-body">
+      Environment Agency<br>
+      EPR Payments<br>
+      PO Box 544<br>
+      Rotherham<br>
+      S60 1BY
+    </p>
+    <p class="govuk-body">Payments can take up to 10 working days to process. We will update your account when the payment is received.</p>
+{% endblock %}

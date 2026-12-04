@@ -1,0 +1,40 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/view" %}
+{% set heading %}About your {{ obYear }} certificate of compliance{% endset %}
+{% set headingSize = "xl" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+
+{% block pageTitle %}
+  About your {{ obYear }} certificate of compliance – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Your certificate of compliance tells the Environment Agency whether you have met your recycling obligations for {{ obYear }}.</p>
+    <p class="govuk-body">You must:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>be an approved or delegated person to submit the certificate of compliance</li>
+      <li>submit the certificate even if you have not met your recycling obligations</li>
+      <li>submit on or before 31 January every year</li>
+    </ul>
+    {{ govukWarningText({ text: "You may face enforcement action if you miss the deadline.", iconFallbackText: "Warning" }) }}
+
+    <h2 class="govuk-heading-m">How to submit your certificate</h2>
+    <p class="govuk-body">On the next screen you can check and submit your {{ obYear }} certificate of compliance.</p>
+    <p class="govuk-body">Before submitting, you must:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>check your organisation details</li>
+      <li>check your recycling obligations</li>
+      <li>enter your full name underneath the legal declaration</li>
+    </ul>
+    <p class="govuk-body">If anything on your certificate is incorrect, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</p>
+    <p class="govuk-body">Your final certificate shows your recycling obligations status. To get a 'met' status, you must have met all of your recycling obligations.</p>
+
+    {{ govukButton({ text: "Continue", href: "/v1-0-0/obligations/certificate/check" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

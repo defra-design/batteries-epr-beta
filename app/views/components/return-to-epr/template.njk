@@ -1,0 +1,11 @@
+{#-
+  Return link. Label is "Return to " plus the destination page's h1.
+  Pass pageTitle (macros cannot see layout variables such as homePageTitle).
+  Pass text to replace the whole label.
+-#}
+{% set text = params.text | default("Return to " + params.pageTitle) %}
+{% set classes = params.classes | default("govuk-body govuk-!-margin-top-8") %}
+
+<p class="{{ classes }}">
+  <a class="govuk-link" href="{{ params.href }}">{{ text }}</a>
+</p>

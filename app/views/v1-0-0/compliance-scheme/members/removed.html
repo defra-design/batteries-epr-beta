@@ -1,0 +1,27 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
+{% block pageTitle %}
+  Member removed – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({
+      titleText: "Member removed",
+      html: member.name + " has been removed"
+    }) }}
+
+    <p class="govuk-body govuk-!-margin-top-6">You no longer report on behalf of {{ member.name }} for {{ schemeName }}.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-0/compliance-scheme/members">Return to Scheme members for {{ schemeDisplay }}</a>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a>
+    </p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

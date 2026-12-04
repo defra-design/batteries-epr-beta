@@ -1,0 +1,75 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/statement/about" %}
+{% set heading %}Check and submit your {{ obYear }} statement of compliance{% endset %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-0/obligations/statement/confirmation" %}
+{% set buttonText = "Confirm and submit" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+
+{% block pageTitle %}
+  Check and submit your {{ obYear }} statement of compliance – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set met = govukTag({ text: "Met", classes: "govuk-tag--green" }) %}
+<div class="govuk-inset-text">If anything on this page is incorrect, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</div>
+
+    {{ govukSummaryList({ rows: [
+      { key: { text: "Compliance scheme" }, value: { text: "Hanley Compliance" } },
+      { key: { text: "Compliance scheme operator" }, value: { text: "Hanley Analytics South West Ltd" } },
+      { key: { text: "Organisation ID" }, value: { text: "123 456" } },
+      { key: { text: "Address" }, value: { text: "Pixash Lane, Keynsham, Bristol, BS31 1TP" } },
+      { key: { text: "Name on account" }, value: { text: "Your Name" } },
+      { key: { text: "Regulator" }, value: { text: "Environment Agency" } }
+    ] }) }}
+
+    <h2 class="govuk-heading-l">Recycling obligations</h2>
+    <p class="govuk-body">All values are in tonnes.</p>
+    <table class="govuk-table">
+      <thead class="govuk-table__head"><tr class="govuk-table__row">
+        <th scope="col" class="govuk-table__header">Material</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Recycling obligations to meet</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage awaiting acceptance</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage accepted</th>
+        <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage outstanding</th>
+        <th scope="col" class="govuk-table__header">Status</th>
+      </tr></thead>
+      <tbody class="govuk-table__body">
+        {% for r in [
+          ["Aluminium","292","0","292","0"],["Glass","0","0","0","0"],
+          ["Paper, board or fibre-based composite material","9,860","0","9,860","0"],
+          ["Plastic","211","0","211","0"],["Steel","687","0","687","0"],["Wood","0","0","0","0"]
+        ] %}
+        <tr class="govuk-table__row"><td class="govuk-table__cell">{{ r[0] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[1] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[2] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[3] }}</td><td class="govuk-table__cell govuk-table__cell--numeric">{{ r[4] }}</td><td class="govuk-table__cell">{{ met }}</td></tr>
+        {% endfor %}
+        <tr class="govuk-table__row"><th scope="row" class="govuk-table__header">Totals</th><td class="govuk-table__cell govuk-table__cell--numeric"><strong>11,234</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>0</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>11,234</strong></td><td class="govuk-table__cell govuk-table__cell--numeric"><strong>0</strong></td><td class="govuk-table__cell">{{ met }}</td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="govuk-heading-l">Regulation 43</h2>
+    {{ govukRadios({
+        name: "reg43-complied",
+        fieldset: { legend: { text: "In addition to the recycling obligations above, have you complied with all other requirements in regulation 43 of the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024?", classes: "govuk-fieldset__legend--s" } },
+        items: [ { value: "yes", text: "Yes" }, { value: "no", text: "No" } ]
+      }) }}
+
+      <h2 class="govuk-heading-l">Declaration</h2>
+      <p class="govuk-body">By entering your name and submitting this statement of compliance, you are verifying:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>you are an approved or delegated person who is eligible to submit this statement of compliance on behalf of Hanley Compliance</li>
+        <li>the information you are submitting is accurate</li>
+        <li>you understand that you may face enforcement action if you submit false or misleading information</li>
+      </ul>
+
+      {{ govukInput({ label: { text: "Enter your full name", classes: "govuk-label--s" }, id: "full-name", name: "full-name" }) }}
+      <div class="govuk-button-group">
+        <a class="govuk-link" href="/v1-0-0/obligations/view">Cancel</a>
+      </div>
+{% endblock %}

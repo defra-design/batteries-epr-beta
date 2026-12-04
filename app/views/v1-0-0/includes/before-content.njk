@@ -1,0 +1,31 @@
+{#
+  Legacy include — prefer the chrome in layouts/v1-0-0.html (phase banner,
+  breadcrumbs, back link). Kept for any residual callers;
+  prefer setting showBackLink / backLinkHref / showBreadcrumbs on the page instead.
+#}
+{{ govukPhaseBanner({
+  tag: { text: "Prototype" },
+  html: versionDisplay
+}) }}
+
+{% if data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
+  {% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+  {% if data['pom-landing-breadcrumb'] %}
+    {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
+  {% else %}
+    {% set crumbSecond = data['reg-hub-title'] %}
+  {% endif %}
+  {{ govukBreadcrumbs({
+    items: [
+      { text: "Packaging EPR", href: "/v1-0-0/compliance-scheme/dashboard" if data['reg-is-cso'] else "/v1-0-0/producer/dashboard" },
+      { text: crumbSecond }
+    ]
+  }) }}
+{% endif %}
+
+{% if showBackLink %}
+  {{ govukBackLink({
+    text: backLinkText if backLinkText else "Back",
+    href: backLinkHref if backLinkHref else "javascript:history.back()"
+  }) }}
+{% endif %}

@@ -1,0 +1,28 @@
+{% extends "layouts/form.html" %}
+{% set headingMode = "none" %}
+{% set formAction = "task-list-3" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Registration data submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({
+      titleText: "Registration data submitted",
+      html: data['reg-org-name'] or data['reg-caption']
+    }) }}
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">You still need to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>pay your registration fee</li>
+      <li>apply for registration</li>
+    </ul>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

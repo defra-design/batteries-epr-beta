@@ -1,0 +1,139 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "partner-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Check your uploads" %}
+{% set formAction = "/v1-0-0/submit-org-files" %}
+{% set buttonText = "Confirm and continue to view fees" %}
+
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+
+{% set userRole = data['user-role'] %}
+{% set isBasicTeamMember = userRole === "basic-team-member" %}
+{% set canSubmit = userRole === "approved-person" or userRole === "delegated-person" %}
+{% set roleSet = isBasicTeamMember or canSubmit %}
+
+{% set summaryRows = [
+  {
+    key: { text: "Organisation details" },
+    value: { html: '<a class="govuk-link" href="#">orgdetails1.csv (<abbr title="comma-separated values">CSV</abbr>, 1.9<abbr title="Kilobyte">KB</abbr>)</a>' },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-0/registration/org-details",
+          text: "Change",
+          visuallyHiddenText: "organisation details file"
+        }
+      ]
+    }
+  },
+  {
+    key: { text: "Brand details" },
+    value: { html: '<a class="govuk-link" href="#">branddetails1.csv (<abbr title="comma-separated values">CSV</abbr>, 59<abbr title="bytes">B</abbr>)</a>' },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-0/registration/brand-details",
+          text: "Change",
+          visuallyHiddenText: "brand details file"
+        }
+      ]
+    }
+  },
+  {
+    key: { text: "Partner details" },
+    value: { html: '<a class="govuk-link" href="#">partnerdetails1.csv (<abbr title="comma-separated values">CSV</abbr>, 104<abbr title="bytes">B</abbr>)</a>' },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-0/registration/partner-details",
+          text: "Change",
+          visuallyHiddenText: "partner details file"
+        }
+      ]
+    }
+  },
+  {
+    key: { text: "Date uploaded" },
+    value: { text: "10 October 2023, 2:00pm" }
+  }
+] %}
+{% if not canSubmit %}
+  {% set summaryRows = summaryRows.concat([{
+    key: { text: "Uploaded by" },
+    value: { text: "John Smith" }
+  }]) %}
+{% endif %}
+{% if canSubmit %}
+  {% set summaryRows = summaryRows.concat([{
+    key: { text: "Submitted by" },
+    value: { text: "John Smith" }
+  }]) %}
+{% endif %}
+
+{% block pageTitle %}
+  {% if canSubmit and data['error-organisation-details-confirmation'] %}Error: {% endif %}Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if canSubmit and data['error-organisation-details-confirmation'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Confirm that the data you are submitting is accurate",
+            href: "#organisation-details-confirmation"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    {{ govukSummaryList({ rows: summaryRows }) }}
+
+    {% if not roleSet %}
+      {{ govukInsetText({
+        html: 'You need to set a role before you can submit organisation details in this prototype. Go to <a class="govuk-link" href="/v1-0-0">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
+      }) }}
+    {% elif isBasicTeamMember %}
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">You need to get an Approved or Delegated person from your organisation to sign in and submit the organisation details you've uploaded.</p>
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a>
+      </p>
+    {% else %}
+      {{ govukWarningText({
+          text: "Your organisation may face enforcement action if the data you upload is inaccurate",
+          iconFallbackText: "Warning"
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "organisation-details-confirmation",
+          idPrefix: "organisation-details-confirmation",
+          errorMessage: {
+            text: "Confirm that the data you are uploading is accurate"
+          } if data['error-organisation-details-confirmation'] else false,
+          items: [
+            {
+              value: "confirmed",
+              text: "The data I am uploading is accurate to the best of my knowledge.",
+              checked: data['organisation-details-confirmation'] === "confirmed"
+            }
+          ]
+        }) }}
+
+    {% endif %}
+{% endblock %}
+
+{% block formButton %}
+  {% if roleSet and not isBasicTeamMember %}
+    {{ govukButton({
+      text: buttonText,
+      preventDoubleClick: true
+    }) }}
+  {% endif %}
+{% endblock %}

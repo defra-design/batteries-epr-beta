@@ -1,0 +1,39 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/resub-how-to-pay" %}
+{% set heading = "Enter card details" %}
+{% set formAction = "/v1-0-0/producer/report-packaging/resub-pay-card-answer" %}
+{% set buttonText = "Pay " %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/date-input/macro.njk" import govukDateInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+
+{% block pageTitle %}
+  Pay by card – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<span class="govuk-caption-l">GOV.UK Pay</span>
+    <p class="govuk-body">Paying <strong>{{ feeAmount }}</strong> — packaging data resubmission fee (reference RSB/011025/1).</p>
+
+    {{ govukInput({ label: { text: "Card number" }, id: "card-number", name: "card-number", classes: "govuk-input--width-20", autocomplete: "cc-number" }) }}
+      {{ govukDateInput({
+        id: "expiry",
+        fieldset: { legend: { text: "Expiry date", classes: "govuk-fieldset__legend--s" } },
+        items: [
+          { name: "expiry-month", label: "Month", classes: "govuk-input--width-2" },
+          { name: "expiry-year", label: "Year", classes: "govuk-input--width-2" }
+        ]
+      }) }}
+      {{ govukInput({ label: { text: "Security code" }, id: "cvc", name: "cvc", classes: "govuk-input--width-3" }) }}
+      {{ govukInput({ label: { text: "Name on card" }, id: "name-on-card", name: "name-on-card", autocomplete: "cc-name" }) }}
+
+{% endblock %}
+
+{% block formButton %}
+  {{ govukButton({ text: "Pay " + feeAmount, type: "submit" }) }}
+{% endblock %}

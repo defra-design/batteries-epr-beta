@@ -1,0 +1,40 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/start" %}
+{% set headingMode = "none" %}
+{% set formAction = "packaging-report-upload-answer" %}
+{% set formId = "packaging-report-upload-form" %}
+
+{% block pageTitle %}
+  Report your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% include version ~ "/includes/report-period-caption.njk" %}
+    <h1 class="govuk-heading-l" id="packaging-report-heading">Upload {% if data['reg-is-cso'] %}members’ {% endif %}packaging data</h1>
+
+    <p class="govuk-body">
+      Your file must be in <a class="govuk-link" id="csv-template-link" href="https://www.gov.uk/guidance/report-packaging-data-create-your-reporting-file">CSV (comma-separated values) format (opens in a new tab)
+      </a>.
+    </p>
+    {{ govukFileUpload({
+        id: "packaging-report-file",
+        name: "packaging-report-file",
+        label: {
+          text: "Choose packaging data file"
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: { text: "Select a CSV file to upload" } if data.packagingReportUploadError
+      }) }}
+
+      {{ govukButton({
+        text: "Upload"
+      }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

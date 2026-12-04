@@ -1,0 +1,38 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% block pageTitle %}
+  Application complete – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<div class="govuk-panel govuk-panel--confirmation">
+          <h1 class="govuk-panel__title">
+            {{ data['reg-year'] }} {{ (data['organisation-subtype'] or 'small') }} producer registration application submitted
+          </h1>
+          <div class="govuk-panel__body">
+            Application reference:<br><strong>[REF]</strong>
+          </div>
+        </div>
+        <p class="govuk-body">
+          Submitted [##] [Month], [YYYY]
+        </p>
+
+        <p class="govuk-body">You have submitted your {{ (data['organisation-subtype'] or 'small') }} producer {{ data['reg-year'] }} registration to the Environment Agency, the environmental regulator
+          for England.</p>
+        <p class="govuk-body">Use your application reference in any communication with the environmental regulator.</p>
+
+        <p class="govuk-body">
+          You can <a href="#" onclick="window.print();">print or save this page as a PDF</a>.
+        </p>
+
+        <h2 class="govuk-heading-m">What happens next</h2>
+        <p class="govuk-body">
+          You'll be notified about the outcome of your application within 12 weeks of submission.
+        </p>
+        <p class="govuk-body"><!-- This link takes user to homepage displaying new tile state--><a href="index-complete#" class="govuk-link">{{ data['reg-return-text'] }}</a> to check the status of your application.
+        </p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

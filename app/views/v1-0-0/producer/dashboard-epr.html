@@ -1,0 +1,160 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set dashboardBreadcrumb = "report-packaging" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Report packaging data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+{% set packagingJourneyStart = "/v1-0-0/producer/report-packaging/start" %}
+{% set awaitingSubmissionPeriods = data['awaiting-submission-periods'] or [] %}
+{% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set pomStatus = data['pom-status'] %}
+{% set pomStatusPeriod = data['pom-status-period'] %}
+{% set years = [
+  {
+    year: "2025",
+    status: "incomplete",
+    tasks: [
+      {
+        todo: "Submit Jan to June 2025 packaging data to PackUK",
+        deadline: "31 Oct 2025",
+        period: "2026-H1",
+        status: "deadline-passed",
+        action: { text: "Report now", href: packagingJourneyStart + "?period=2026-H1" }
+      }
+    ]
+  },
+  {
+    year: "2026",
+    status: "compliant",
+    links: [
+      { text: "View registrations", href: "/v1-0-0/registration/scheme-reg-details?role=producer" },
+      { text: "View data submissions", href: "/v1-0-0/producer/dashboard-epr-submissions" },
+      { text: "View recycling obligations", href: "/v1-0-0/obligations" },
+      { text: "View waste disposal fees", href: "/v1-0-0/fees" }
+    ]
+  },
+  {
+    year: "2027",
+    status: null,
+    tasks: [
+      {
+        todo: "Submit July to Dec 2026 packaging data (H2)",
+        deadline: "1 April 2027",
+        period: "2027-H2",
+        status: "cannot-start-yet"
+      },
+      {
+        todo: "Register for 2028",
+        deadline: "31 Oct 2027",
+        status: "cannot-start-yet"
+      },
+      {
+        todo: "Pay registration fee",
+        deadline: "31 Oct 2027",
+        status: "cannot-start-yet"
+      },
+      {
+        todo: "Submit Jan to June 2027 packaging data (H1)",
+        deadline: "31 Oct 2027",
+        status: "cannot-start-yet"
+      }
+    ]
+  }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h1 class="govuk-heading-xl">Report packaging data</h1>
+
+    {% for y in years %}
+    <h2 class="govuk-heading-l govuk-!-margin-top-6">
+      {{ y.year }}
+      {% if y.status == "incomplete" %}
+        {{ govukTag({ text: "Action required", classes: "govuk-tag--red govuk-!-margin-left-2" }) }}
+      {% elif y.status == "compliant" %}
+        {{ govukTag({ text: "Up to date", classes: "govuk-tag--green govuk-!-margin-left-2" }) }}
+      {% endif %}
+    </h2>
+
+    {% if y.links %}
+    <ul class="govuk-list">
+      {% for link in y.links %}
+      <li>
+        <a class="govuk-link" href="{{ link.href }}">{{ link.text }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% elif y.tasks %}
+    <table class="govuk-table app-dashboard-tasks app-dashboard-tasks--by-year">
+      <colgroup>
+        <col class="app-dashboard-tasks__todo">
+        <col class="app-dashboard-tasks__deadline">
+        <col class="app-dashboard-tasks__status">
+        <col class="app-dashboard-tasks__action">
+      </colgroup>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Outstanding task</th>
+          <th scope="col" class="govuk-table__header">Deadline</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header govuk-!-text-align-right">Action</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for t in y.tasks %}
+        {% set awaitingSubmission = t.period and (t.period in awaitingSubmissionPeriods) %}
+        {% set awaitingRegulator = t.period and (t.period in submittedPeriods) and not awaitingSubmission and not (t.period == pomStatusPeriod and (pomStatus == "accepted" or pomStatus == "rejected")) %}
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">{{ t.todo }}</th>
+          <td class="govuk-table__cell">{{ t.deadline }}</td>
+          <td class="govuk-table__cell">
+            {% if awaitingSubmission %}
+              {{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}
+            {% elif awaitingRegulator %}
+              {{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}
+            {% elif t.status == "complete" %}
+              {{ govukTag({ text: "Complete", classes: "govuk-tag--green" }) }}
+            {% elif t.status == "deadline-passed" %}
+              {{ govukTag({ text: "Deadline passed", classes: "govuk-tag--red" }) }}
+            {% elif t.status == "cannot-start-yet" %}
+              {{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}
+            {% elif t.status == "not-started" %}
+              {{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}
+            {% endif %}
+          </td>
+          <td class="govuk-table__cell govuk-!-text-align-right">
+            {% if awaitingSubmission %}
+              <a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-your-answers?period={{ t.period }}">View details</a>
+            {% elif awaitingRegulator %}
+              <a class="govuk-link" href="/v1-0-0/producer/report-packaging/start?period={{ t.period }}&resubmit=1">Resubmit data</a>
+            {% elif t.action %}
+              <a class="govuk-link" href="{{ t.action.href }}">{{ t.action.text }}</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    {% endfor %}
+
+    <p class="govuk-body govuk-!-margin-top-6">
+      <a class="govuk-link" href="/v1-0-0/registration/resubmit-start?role=producer">Resubmit registration data</a>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="#">View registration history</a>
+    </p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-0/producer/report-packaging/history">View all packaging data reports</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/registration/have-partners" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-0/registration/more-than-one-brand-answer" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% set question = "Does any of your filled packaging show a brand?" %}
+
+{% block pageTitle %}
+  {% if data['error-more-than-one-brand'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data['error-more-than-one-brand'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if any of your filled packaging shows a brand",
+            href: "#more-than-one-brand"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    {{ govukRadios({
+        name: "more-than-one-brand",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: "A brand is any brand name, trade mark or other distinctive mark on filled packaging. For example, a product name or logo."
+        },
+        errorMessage: { text: "Select yes if any of your filled packaging shows a brand" } if data['error-more-than-one-brand'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['more-than-one-brand'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['more-than-one-brand'] === "no"
+          }
+        ]
+      }) }}
+
+      {% call govukDetails({
+        summaryText: "What filled packaging means"
+      }) %}
+        Filled packaging is packaging that contains goods when you supply it, for example a bottle of shampoo or a box of cereal.
+      {% endcall %}
+{% endblock %}

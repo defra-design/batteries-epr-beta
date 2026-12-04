@@ -1,0 +1,32 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "brand-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = data['reg-org-name'] %}
+{% set formAction = "partner-details" %}
+
+{% block pageTitle %}
+  Brand details uploaded – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Brand details uploaded
+        </h3>
+        <p>branddetails1.csv</p>
+      </div>
+    </div>
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">You need to upload partner details.</p>
+    <div class="govuk-form-group govuk-!-margin-top-8">
+      <button class="govuk-button ">Continue</button>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

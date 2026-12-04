@@ -1,0 +1,62 @@
+{% extends "layouts/fss.html" %}
+
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/fees" %}
+
+{% block pageTitle %}
+  Payment History – Extended producer responsibilities for packaging – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Payment History</h1>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Reference number</th>
+          <th scope="col" class="govuk-table__header">Date paid</th>
+          <th scope="col" class="govuk-table__header">Payment method</th>
+          <th scope="col" class="govuk-table__header">Receipt (opens in a new tab)</th>
+          <th scope="col" class="govuk-table__header">Amount paid</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for r in [
+          { ref: "011024/1/001", date: "20 November 2024", rc: "011024/001" },
+          { ref: "011024/1/002", date: "1 January 2025", rc: "011024/002" },
+          { ref: "011024/1/003", date: "1 April 2025", rc: "011024/003" },
+          { ref: "011024/1/004", date: "1 July 2025", rc: "011024/004" }
+        ] %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><strong>{{ r.ref }}</strong></td>
+          <td class="govuk-table__cell">{{ r.date }}</td>
+          <td class="govuk-table__cell">Direct Debit</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/v1-0-0/fees/receipt" target="_blank" rel="noreferrer noopener">Receipt - {{ r.rc }} (PDF)</a></td>
+          <td class="govuk-table__cell">£278,091.36</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <nav class="govuk-pagination" role="navigation" aria-label="Pagination">
+      <div class="govuk-pagination__prev">
+        <a class="govuk-link govuk-pagination__link" href="#"><span class="govuk-pagination__link-title">Previous</span></a>
+      </div>
+      <ul class="govuk-pagination__list">
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">1</a></li>
+        <li class="govuk-pagination__item govuk-pagination__item--ellipsis">⋯</li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">6</a></li>
+        <li class="govuk-pagination__item govuk-pagination__item--current"><a class="govuk-link govuk-pagination__link" href="#" aria-current="page">7</a></li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">8</a></li>
+        <li class="govuk-pagination__item govuk-pagination__item--ellipsis">⋯</li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">42</a></li>
+      </ul>
+      <div class="govuk-pagination__next">
+        <a class="govuk-link govuk-pagination__link" href="#"><span class="govuk-pagination__link-title">Next</span></a>
+      </div>
+    </nav>
+  </div>
+</div>
+{% endblock %}

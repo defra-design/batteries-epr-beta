@@ -1,0 +1,25 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Members' organisation details" %}
+{% set formAction = "application-confirmation" %}
+{% set buttonText = "Submit registration application" %}
+
+{% block pageTitle %}
+  Members' organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% include version ~ "/includes/company-regulator-text.njk" %}
+
+{% include version ~ "/includes/packaging-data-advisory.njk" %}
+
+<p class="govuk-body">You must be an approved or delegated person to submit your data and complete the application.</p>
+<h2 class="govuk-heading-m">Additional information</h2>
+<p class="govuk-body">Use the comment box to enter additional information which may assist the regulator. For example, an agreement over a part-payment.</p>
+<fieldset id="textarea-fieldset" class="govuk-fieldset">
+  <div class="govuk-form-group">
+    <textarea class="govuk-textarea" id="more-detail" name="moreDetail" rows="5" aria-describedby="more-detail-hint" style="margin-bottom: 0px !important;"></textarea>
+  </div>
+</fieldset>
+{% endblock %}

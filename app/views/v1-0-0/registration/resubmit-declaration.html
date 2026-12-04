@@ -1,0 +1,33 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-check" %}
+{% set heading = "Declaration" %}
+{% set formAction = "resubmit-updated" %}
+{% set buttonText = "Update files" %}
+
+{% block pageTitle %}
+  Declaration – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+<p class="govuk-body">By entering your name, you are confirming that:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you can act on behalf of {{ data['reg-org-name'] }}</li>
+      <li>this data is accurate</li>
+    </ul>
+
+    {{ govukInput({
+        label: { text: "Enter your full name", classes: "govuk-label--s" },
+        id: "declaration-name",
+        name: "declaration-name"
+      }) }}
+
+      {{ govukWarningText({
+        text: data['reg-org-name'] + " may face enforcement action if the data is inaccurate.",
+        iconFallbackText: "Warning"
+      }) }}
+
+{% endblock %}

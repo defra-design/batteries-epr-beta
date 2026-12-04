@@ -1,0 +1,30 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/prn-december" %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-0/obligations/confirm" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Which year's recycling obligations do you want to accept this PRN towards? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<input type="hidden" name="accept-tonnage" value="170">
+      {{ govukRadios({
+        name: "accept-year",
+        fieldset: {
+          legend: {
+            text: "Which year's recycling obligations do you want to accept this PRN towards?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        items: [
+          { value: "2026", text: "2026" },
+          { value: "2027", text: "2027" }
+        ]
+      }) }}
+{% endblock %}

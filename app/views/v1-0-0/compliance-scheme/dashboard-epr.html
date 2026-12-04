@@ -1,0 +1,81 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = false %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+  <h1 class="govuk-heading-xl">COMPLIANCE LTD</h1>
+
+  <div class="govuk-tabs" data-module="govuk-tabs">
+    <h2 class="govuk-tabs__title">Contents</h2>
+    <ul class="govuk-tabs__list" role="tablist">
+      <li class="govuk-tabs__list-item govuk-tabs__list-item--selected govuk-tabs__list-item--selected-blue" style="border-top: 3px solid #1d70b8" role="presentation">
+        <a class="govuk-tabs__tab" href="#" id="tab_" role="tab" aria-controls="" aria-selected="false" tabindex="-1">COMPLIANCE LTD (EA)</a>
+      </li>
+      <li class="govuk-tabs__list-item" role="presentation">
+        <a class="govuk-tabs__tab" href="#">COMPLIANCE LTD (NIEA)</a>
+      </li>
+    </ul>
+    <h2 class="govuk-heading-l govuk-!-padding-top-7">
+      Data for the Environment Agency
+    </h2>
+  </div>
+
+  <div class="govuk-inset-text">
+    <p class="govuk-body govuk-!-margin-bottom-1">Your account is linked to 3 members.</p>
+    <div class="govuk-hint govuk-!-margin-bottom-2">Last updated: 27 February 2025</div>
+    <p class="govuk-body"><a href="/v1-0-0/compliance-scheme/members" class="govuk-link govuk-link--no-visited-state">View and remove members</a></p>
+  </div>
+
+  <div class="card govuk-!-margin-bottom-7">
+    <h2 class="govuk-heading-m">
+      <a href="/v1-0-0/registration/index?role=cso" class="govuk-link--no-visited-state">Register your members</a>
+    </h2>
+    <p class="govuk-body">Large and small producers must be registered separately.</p>
+    <p class="govuk-body">You can also resubmit registration details.</p>
+  </div>
+
+  <div class="card govuk-!-margin-bottom-7">
+    <h2 class="govuk-heading-m"><a href="/v1-0-0/registration/resubmit-start?role=cso" class="govuk-link--no-visited-state">Members’ organisation details</a></h2>
+    <p class="govuk-body">Previously reported organisation details.
+    <br>You can also:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>resubmit your organisation details for 2024 and earlier</li>
+      <li>view your submission history</li>
+    </ul>
+  </div>
+
+  <div class="card govuk-!-margin-bottom-7">
+    <h2 class="govuk-heading-m"><a href="/v1-0-0/producer/report-packaging?role=cso" class="govuk-link--no-visited-state">Members’ packaging data</a></h2>
+    <p class="govuk-body">You must report packaging data for January to June 2025 and July to December 2025.<br>
+      You can also:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>resubmit your packaging data</li>
+      <li>view your history</li>
+    </ul>
+  </div>
+
+  <div class="card govuk-!-margin-bottom-7">
+    <h2 class="govuk-heading-m"><a href="/v1-0-0/obligations" class="govuk-link--no-visited-state">Manage your recycling obligations</a></h2>
+    <p class="govuk-body">Review your recycling
+      obligations calculations and accept PRNs
+      or PERNs to meet them.<br> You can also:
+    </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>view recycling obligations by material</li>
+      <li>check your recycling obligations progress</li>
+      <li>submit your Certificate of Compliance</li>
+    </ul>
+  </div>
+
+  <div class="card govuk-!-margin-bottom-7">
+    <h2 class="govuk-heading-m"><a href="/v1-0-0/subsidiaries" class="govuk-link--no-visited-state">Subsidiaries</a></h2>
+    <p class="govuk-body">Add and manage your subsidiary companies.</p>
+  </div>
+
+  <p class="govuk-body govuk-!-margin-top-4">
+    <a class="govuk-link" href="/v1-0-0">Change user type</a>
+  </p>
+{% endblock %}

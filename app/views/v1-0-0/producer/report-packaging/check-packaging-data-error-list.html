@@ -1,0 +1,165 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/check-packaging-data-error" %}
+{% set headingMode = "none" %}
+{% set contentColumn = "full" %}
+
+{% set packagingErrorsGrouped = [
+  { message: 'Organisation ID is required', column: 'organisation_id', rowCount: 2, rows: '234, 8765', summary: 'Add an organisation ID', answer: 'Enter the 6-digit organisation ID for your producer organisation.' },
+  { message: 'Organisation size is required', column: 'organisation_size', rowCount: 1, rows: '1203', summary: 'Add an organisation size code', answer: 'Use one of: L (Large) or S (Small).' },
+  { message: 'Submission period is required', column: 'submission_period', rowCount: 24, rows: '56, 3421, 11098', summary: 'Add a submission period', answer: 'Use the correct period code for this report, for example 2025-H2.' },
+  { message: 'Packaging activity is required', column: 'packaging_activity', rowCount: 42, rows: '89, 1240, 2891, 4567, 6234, 9012, 11560', summary: 'Add a packaging activity code', answer: 'Use one of: SO (Supplied under your brand), PF (Packed or filled as unbranded), IM (Imported), SE (Supplied as empty), HL (Hired or loaned), OM (Supplied through an online marketplace that you own).' },
+  { message: 'Packaging type is required', column: 'packaging_type', rowCount: 2, rows: '445, 7890', summary: 'Add a packaging type code', answer: 'Enter a valid packaging type code from the CSV guidance.' },
+  { message: 'Packaging class is required', column: 'packaging_class', rowCount: 1, rows: '2100', summary: 'Add a packaging class code', answer: 'Enter a valid packaging class code from the CSV guidance.' },
+  { message: 'Packaging material is required', column: 'packaging_material', rowCount: 127, rows: '78, 456, 1203, 2345, 3120, 4890, 5678, 6543, 7891, 8902, 10234, 11876', summary: 'Add a packaging material code', answer: 'Use one of: AL (Aluminium), FC (Fibre composite), GL (Glass), PC (Paper or card), PL (Plastic), ST (Steel), WD (Wood), OT (Other).' },
+  { message: 'Packaging material subtype is required', column: 'packaging_material_subtype', rowCount: 2, rows: '1567, 9234', summary: 'Add a packaging material subtype', answer: 'Enter a valid subtype code for the material, or leave blank if not required.' },
+  { message: 'From country is required', column: 'from_country', rowCount: 3, rows: '334, 4567, 9876', summary: 'Add a from country code', answer: 'Enter a valid ISO country code for where the packaging came from.' },
+  { message: 'To country is required', column: 'to_country', rowCount: 1, rows: '5432', summary: 'Add a to country code', answer: 'Enter a valid ISO country code for where the packaging was supplied.' },
+  { message: 'Packaging weight must be a number', column: 'packaging_material_weight', rowCount: 8, rows: '112, 890, 2456, 3789, 5123, 6789, 8456, 11234', summary: 'Enter weight as a whole number', answer: 'Enter kilograms without units, commas or letters – for example, 1000 for 1,000 kg.' },
+  { message: 'Packaging units must be a number', column: 'packaging_material_units', rowCount: 1, rows: '4012', summary: 'Enter units as a whole number', answer: 'Enter the number of units without commas or letters.' },
+  { message: 'RAM RAG rating is required', column: 'ram_rag_rating', rowCount: 2, rows: '2789, 10456', summary: 'Add a RAM RAG rating', answer: 'Use one of: G (Green), A (Amber) or R (Red).' },
+  { message: 'England nation weight must be a number', column: 'england_nation_weight', rowCount: 23, rows: '201, 1890, 3456, 5234, 7123, 9567, 11789', summary: 'Enter England weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { message: 'Northern Ireland nation weight must be a number', column: 'northern_ireland_nation_weight', rowCount: 3, rows: '567, 4890, 10123', summary: 'Enter Northern Ireland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { message: 'Scotland nation weight must be a number', column: 'scotland_nation_weight', rowCount: 2, rows: '1234, 8765', summary: 'Enter Scotland weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' },
+  { message: 'Wales nation weight must be a number', column: 'wales_nation_weight', rowCount: 2, rows: '2567, 10987', summary: 'Enter Wales weight as a whole number', answer: 'Enter kilograms without units, commas or letters.' }
+] %}
+
+{% block pageTitle %}
+  Error: Check your packaging data – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script type="application/json" id="chatbot-fix-responses">
+    {{ groupedErrors | dump | safe }}
+  </script>
+{% endblock %}
+
+{% block formContent %}
+{% from "3r/includes/ai-alert.njk" import aiAlert %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% set filterColumn = filterColumn or "" %}
+{# Number of distinct errors matches the summary page (?errors=N), capped at the error types we have. #}
+{% set maxErrorTypes = packagingErrorsGrouped | length %}
+{% set simC = (data['sim-error-types'] or 0) | int %}
+{% set rawErrors = 8 if simC <= 0 else simC %}
+{% set totalErrors = rawErrors if rawErrors < maxErrorTypes else maxErrorTypes %}
+{# Pre-grouped: one row per distinct error. Filter by column, otherwise show the first N distinct errors. #}
+{% set groupedErrors = [] %}
+{% for e in packagingErrorsGrouped %}
+  {% if filterColumn %}
+    {% if e.column == filterColumn %}{% set _ = groupedErrors.push(e) %}{% endif %}
+  {% elif loop.index <= totalErrors %}
+    {% set _ = groupedErrors.push(e) %}
+  {% endif %}
+{% endfor %}
+{% set groupedCount = groupedErrors | length %}
+
+{# Total affected rows across the shown errors (sum of each error's row count). #}
+{% set rcList = [] %}
+{% for g in groupedErrors %}{% set _ = rcList.push(g.rowCount) %}{% endfor %}
+{% set errorCount = rcList | sum %}
+
+{% set pageSize = pageSize or 20 %}
+{% set currentPage = currentPage or 1 %}
+{% set totalPages = ((groupedCount + pageSize - 1) / pageSize) | round(0, 'floor') %}
+{% if totalPages < 1 %}{% set totalPages = 1 %}{% endif %}
+{% if currentPage > totalPages %}{% set currentPage = totalPages %}{% endif %}
+{% if currentPage < 1 %}{% set currentPage = 1 %}{% endif %}
+{% set startIndex = (currentPage - 1) * pageSize %}
+{% set endIndex = startIndex + pageSize %}
+{% if endIndex > groupedCount %}{% set endIndex = groupedCount %}{% endif %}
+{% set pageBase = pageBase or "/v1-0-0/producer/report-packaging/check-packaging-data-error-list" %}
+{% set pageQueryJoin = pageQueryJoin or "?" %}
+{% set csvFilename = '2026-packaging-data.csv' %}
+
+{% set paginationItems = [] %}
+{% for pageNumber in range(1, totalPages + 1) %}
+  {% set paginationItems = (paginationItems.push({
+    number: pageNumber,
+    href: pageBase + pageQueryJoin + "page=" + pageNumber,
+    current: pageNumber == currentPage
+  }), paginationItems) %}
+{% endfor %}
+
+{% set paginationConfig = { items: paginationItems } %}
+{% if currentPage > 1 and currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) },
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% elif currentPage > 1 %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) }
+  } %}
+{% elif currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% endif %}
+
+{% include version ~ "/includes/report-period-caption.njk" %}
+    <h1 class="govuk-heading-l" id="check-packaging-data-heading">{% if filterColumn %}Errors in the {{ filterColumn }} column{% else %}Packaging data errors{% endif %}</h1>
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+
+    <p class="govuk-body">You can download the error file below for the full details of every error, including all the rows affected. This single file covers both errors and advisories.</p>
+
+    {% if groupedCount > pageSize %}
+      <p class="govuk-body">Showing {{ startIndex + 1 }} to {{ endIndex }} of {{ groupedCount }} errors</p>
+    {% endif %}
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Error details</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Error</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">Rows</th>
+          <th scope="col" class="govuk-table__header">How to fix</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for group in groupedErrors %}
+          {% if loop.index0 >= startIndex and loop.index0 < endIndex %}
+          <tr class="govuk-table__row" id="error-{{ loop.index }}">
+            <td class="govuk-table__cell">{{ group.message }}</td>
+            <td class="govuk-table__cell">{{ group.column }}</td>
+            <td class="govuk-table__cell">{% if group.rowCount > 15 %}{{ group.rowCount }} rows{% else %}{{ group.rows }}{% endif %}</td>
+            <td class="govuk-table__cell">
+              {{ aiAlert(group.summary, group.answer, "ai-fix-" ~ loop.index) }}
+            </td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if totalPages > 1 %}
+      {{ govukPagination(paginationConfig) }}
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/public/downloads/pom_submission_error_report.csv" download>Download error file (<abbr title="comma-separated values">CSV</abbr>, 0.3<abbr title="Kilobyte">KB</abbr>)</a></p>
+
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error">Back to error summary</a></p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

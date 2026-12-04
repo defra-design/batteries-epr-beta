@@ -1,0 +1,30 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/subsidiaries/add/companies-house-number" %}
+{% set heading = "Confirm subsidiary details" %}
+{% set headingSize = "xl" %}
+{% set formAction = "nation" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% block pageTitle %}
+  Confirm subsidiary details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<div class="govuk-inset-text">
+      <p class="govuk-body"><strong>ZOOMKIND LTD</strong></p>
+      <p class="govuk-body">Company number:<br>09922615</p>
+      <p class="govuk-body govuk-!-margin-bottom-0">Registered address:<br>22 King Street<br>Leeds<br>West Yorkshire<br>LS27 9ER</p>
+    </div>
+
+    {% set wrongHtml %}
+      <p class="govuk-body">If these details are wrong, you should:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>check the Companies House number and make sure it's accurate - if you entered it incorrectly, you can <a class="govuk-link" href="/v1-0-0/subsidiaries/add/companies-house-number">change your number</a></li>
+        <li>check Companies House to see if your organisation details are correct, if they are not <a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">you can change them on Companies House (opens in a new tab)</a></li>
+      </ul>
+    {% endset %}
+    {{ govukDetails({ summaryText: "These details are wrong", html: wrongHtml }) }}
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/subsidiaries/add/nation" %}
+{% set heading = "Check your answers" %}
+{% set headingSize = "xl" %}
+{% set formAction = "added" %}
+{% set buttonText = "Confirm and continue" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Check your answers – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set nation = data['subsidiary-nation'] if data['subsidiary-nation'] else "England" %}
+<h2 class="govuk-heading-m">Producer details</h2>
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Producer name" }, value: { text: "ZOOMKIND LTD" } },
+        { key: { text: "Companies House number" }, value: { text: "09922615" }, actions: { items: [ { href: "/v1-0-0/subsidiaries/add/companies-house-number", text: "Change", visuallyHiddenText: "Companies House number" } ] } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m">Subsidiary details</h2>
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: "Companies House number" }, value: { text: "09922615" }, actions: { items: [ { href: "/v1-0-0/subsidiaries/add/companies-house-number", text: "Change", visuallyHiddenText: "subsidiary Companies House number" } ] } },
+        { key: { text: "Subsidiary details" }, value: { html: "<strong>ZOOMKIND LTD</strong><br>King Street<br>Leeds<br>West Yorkshire<br>England<br>LS27 9ER" } },
+        { key: { text: "UK nation" }, value: { text: nation }, actions: { items: [ { href: "/v1-0-0/subsidiaries/add/nation", text: "Change", visuallyHiddenText: "UK nation" } ] } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-l">Declaration</h2>
+    <p class="govuk-body">By confirming your details, you agree that the information you’ve given is complete and correct.</p>
+    {{ govukWarningText({ text: "You can be fined or prosecuted if you give the wrong information.", iconFallbackText: "Warning" }) }}
+
+    {{ govukButton({ text: "Confirm and continue" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = false %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Report packaging data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% set journeyStart = "/v1-0-0/producer/report-packaging/start" %}
+{% set pomStatus = data['pom-status'] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Report {% if data['reg-is-cso'] %}your members’ {% endif %}packaging data</h1>
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">Read the guidance on:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/check-what-to-report-for-epr-for-packaging-as-a-large-producer" target="_blank" rel="noreferrer noopener">what to report as a large producer (opens in a new window)</a></li>
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank" rel="noreferrer noopener">how to build a CSV file to report your packaging data (opens in a new window)</a></li>
+      <li><a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/contents" target="_blank" rel="noreferrer noopener">the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (opens in new window)</a></li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Using an AI assistant</h2>
+    <p class="govuk-body">You can use an AI assistant to help you understand what to report and check your file. Give it the guidance above.<p>
+    <p class="govuk-body">You’re still responsible for making sure your data is accurate, so check what it tells you against the guidance. If you’re not sure about something, contact your environmental regulator.<p>  
+
+    <h2 class="govuk-heading-m">If you’ve missed a deadline to submit</h2>
+    <p class="govuk-body">If you’ve missed a deadline, you may still be able to report without facing enforcement action. <a class="govuk-link" href="https://www.gov.uk/guidance/report-packaging-data" target="_blank" rel="noreferrer noopener">Check the GOV.UK guidance (opens in a new window)</a></p>
+
+    {% if pomStatus == "accepted" %}
+      {{ govukWarningText({
+        text: "You have accepted files. This does not mean the accepted data is correct or accurate. It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.",
+        iconFallbackText: "Warning"
+      }) }}
+    {% endif %}
+  </div>
+</div>
+
+{% set submittedPeriods = data['submitted-periods'] or [] %}
+{% set awaitingSubmissionPeriods = data['awaiting-submission-periods'] or [] %}
+{% set pomStatusPeriod = data['pom-status-period'] or "2026-H2" %}
+{% set isSmallProducer = data['is-small-producer'] %}
+{% if isSmallProducer %}
+  {% set years = [
+    { year: "2026", periods: [
+      { id: "2026-P0", title: "Report packaging data for January to December 2026", deadline: "Deadline: 11:59pm on 1 April 2027", canStart: false }
+    ] },
+    { year: "2025", periods: [
+      { id: "2025-P0", title: "Report packaging data for January to December 2025", deadline: "Deadline: 11:59pm on 1 April 2026", canStart: true }
+    ] }
+  ] %}
+{% else %}
+  {% set years = [
+    { year: "2026", periods: [
+      { id: "2027-H1", title: "Report packaging data for January to June 2026", deadline: "Deadline: 11:59pm on 1 October 2026", canStart: true },
+      { id: "2027-H2", title: "Report packaging data for July to December 2026", deadline: "Deadline: 11:59pm on 1 April 2027", canStart: false }
+    ] },
+    { year: "2025", periods: [
+      { id: "2026-H1", title: "Report packaging data for January to June 2025", deadline: "Deadline: 11:59pm on 1 October 2025", canStart: true },
+      { id: "2026-H2", title: "Report packaging data for July to December 2025", deadline: "Deadline: 11:59pm on 1 April 2026", canStart: true }
+    ] }
+  ] %}
+{% endif %}
+
+{% for y in years %}
+<h2 class="govuk-heading-l govuk-!-margin-top-4">{{ y.year }}</h2>
+<div class="govuk-grid-row cards-equal-height-row govuk-!-margin-bottom-4">
+  {% for p in y.periods %}
+  <div class="govuk-grid-column-one-half">
+    <div class="card-2">
+      <h3 class="govuk-heading-m">{{ p.title }}</h3>
+      <p class="govuk-body">{{ p.deadline }}</p>
+      {% if p.id in awaitingSubmissionPeriods %}
+        <p>{{ govukTag({ text: "Awaiting resubmission" if data['pom-resubmit'] else "Awaiting submission", classes: "govuk-tag--yellow" }) }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-your-answers?period={{ p.id }}">View details</a></p>
+      {% elif p.id == pomStatusPeriod and pomStatus == "accepted" %}
+        <p>{{ govukTag({ text: "Accepted by regulator", classes: "govuk-tag--green" }) }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/you-do-not-need-to-resubmit">Check if you need to update packaging data</a></p>
+      {% elif p.id == pomStatusPeriod and pomStatus == "rejected" %}
+        <p>{{ govukTag({ text: "Rejected by regulator", classes: "govuk-tag--red" }) }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit packaging data</a></p>
+      {% elif p.id in submittedPeriods %}
+        <p>{{ govukTag({ text: "Awaiting decision", classes: "govuk-tag--yellow" }) }}</p>
+        {% if data['packaging-data-submitted-date'] %}
+          <p class="govuk-body govuk-!-margin-bottom-1">Submitted on {{ data['packaging-data-submitted-date'] }}</p>
+        {% endif %}
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/start?period={{ p.id }}&resubmit=1">Resubmit data</a></p>
+      {% elif p.canStart %}
+        <p>{{ govukTag({ text: "Not started", classes: "govuk-tag--blue" }) }}</p>
+        <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="{{ journeyStart }}?period={{ p.id }}">Start now</a></p>
+      {% else %}
+        <p>{{ govukTag({ text: "Cannot start yet", classes: "govuk-tag--grey" }) }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">Your history</h2>
+    <p class="govuk-body">View your packaging data files.</p>
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/history">View submission history</a></p>
+  </div>
+</div>
+
+<script>
+  // Clear client-side upload markers. Which problem appears next is decided
+  // on the server from the Report packaging journey setup options.
+  try {
+    sessionStorage.removeItem('pomRedirectAfterUpload')
+    sessionStorage.removeItem('pomResubmit')
+  } catch (e) {}
+</script>
+{% endblock %}

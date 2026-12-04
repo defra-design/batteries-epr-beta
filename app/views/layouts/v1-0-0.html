@@ -1,0 +1,158 @@
+{% extends "layouts/main.html" %}
+{% from "govuk/components/phase-banner/macro.njk" import govukPhaseBanner %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/breadcrumbs/macro.njk" import govukBreadcrumbs %}
+{% from "govuk/components/language-navigation/macro.njk" import govukLanguageNavigation %}
+{% from "govuk/macros/logo.njk" import govukLogo %}
+{% from "components/heading/macro.njk" import appHeading %}
+
+{% set bodyClasses = "v1-0-0" %}
+{% set version = "v1-0-0" %}
+{# Same main element as epr-packaging-submit-frontend page.njk.
+   govuk-main-wrapper stays (the template always adds it); app-main-wrapper
+   replaces its 40px tablet padding. See application.scss. #}
+{% set mainClasses = "app-main-wrapper" %}
+{% set versionDisplay = version | replace("-", ".") %}
+
+{# Home points at the dashboard for whichever user type and home-page-variant were chosen on setup.
+   homePageTitle is that page's h1, so return links can use the same words. #}
+{% set isSchemeUser = data['reg-is-cso'] or data['user-type'] == "compliance-scheme" %}
+{% set homeDashboardBase = "/v1-0-0/compliance-scheme/dashboard" if isSchemeUser else "/v1-0-0/producer/dashboard" %}
+{% set homePageVariant = data['home-page-variant'] %}
+{% set homeUrl = homeDashboardBase + "-" + homePageVariant if homePageVariant in ["overdue", "happy-path", "minimal", "epr", "epr-2", "epr-submissions"] else homeDashboardBase %}
+{# "EPR for packaging" is the parent of the report dashboards. That page is dashboard-epr-2. #}
+{% set eprForPackagingUrl = "/v1-0-0/producer/dashboard-epr-2" %}
+{% set homePageTitle = "COMPLIANCE LTD" if isSchemeUser else ("EPR for packaging" if homePageVariant == "epr-2" else "Report packaging data") %}
+
+{# This layout is the signed-in EPR for packaging service.
+   page.njk shows Sign out in development and when authenticated. #}
+{% set isAuthenticated = true if isAuthenticated is not defined else isAuthenticated %}
+
+{% set languageNavigationHtml %}
+  {{ govukLanguageNavigation({
+    items: [
+      {
+        text: "English",
+        lang: "en",
+        href: "#",
+        current: true
+      },
+      {
+        text: "Cymraeg",
+        lang: "cy",
+        href: "#"
+      }
+    ]
+  }) }}
+{% endset %}
+
+{% block govukHeader %}
+  {# Account links use the same placement and styling as the former GOV.UK One Login header
+     (Your profile in place of GOV.UK One Login; Sign out keeps the left border).
+     The GOV.UK logo and Sign out return to prototype setup; the service uses /oidc/logout. #}
+  {% if GOVUKPrototypeKit.isDevelopment or isAuthenticated %}
+    <div class="govuk-header app-header">
+      <div class="govuk-header__container govuk-width-container app-header__container">
+        <div class="govuk-header__logo">
+          <a href="/v1-0-0" class="govuk-header__homepage-link">
+            {{ govukLogo({
+              classes: "govuk-header__logotype",
+              ariaLabelText: "GOV.UK"
+            }) | trim }}
+          </a>
+        </div>
+        <nav aria-label="Account" class="app-header__nav">
+          <ul class="app-header__nav-list">
+            <li class="app-header__nav-list-item">
+              {# Profile management is not in this prototype yet; keep the link for layout parity. #}
+              <a class="app-header__nav-link" href="#">
+                <span class="app-header__nav-text">Your profile</span>
+              </a>
+            </li>
+            <li class="app-header__nav-list-item">
+              <a class="app-header__nav-link" href="/v1-0-0">
+                <span class="app-header__nav-text app-header__nav-text--sign-out">Sign out</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  {% else %}
+    {{ govukHeader({
+      homepageUrl: "/v1-0-0",
+      classes: "app-header",
+      containerClasses: "govuk-width-container"
+    }) }}
+  {% endif %}
+{% endblock %}
+
+{% block govukServiceNavigation %}
+  {{ govukServiceNavigation({
+    serviceName: "EPR for packaging",
+    serviceUrl: homeUrl,
+    navigation: [
+      {
+      }
+    ],
+    slots: {
+      end: {
+        html: languageNavigationHtml,
+        align: "inline"
+      }
+    }
+  }) }}
+{% endblock %}
+
+{% block headerEnd %}
+  {{ govukPhaseBanner({
+    tag: { text: "Prototype" },
+    html: versionDisplay
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {# GOV.UK Design System: do not show breadcrumbs and a back link together #}
+  {# Breadcrumbs stay inside this version: /3r/circular-economy is not in this prototype. #}
+  {% if dashboardBreadcrumb == "report-packaging" %}
+    {% set showBreadcrumbs = true %}
+    {% set breadcrumbs = [
+      { text: "EPR for packaging", href: eprForPackagingUrl },
+      { text: "Report packaging data" }
+    ] %}
+  {% elif dashboardBreadcrumb == "epr-for-packaging" %}
+    {% set showBreadcrumbs = true %}
+    {% set breadcrumbs = [
+      { text: "EPR for packaging" }
+    ] %}
+  {% endif %}
+  {% if showBreadcrumbs or data['pom-landing-breadcrumb'] or data['reg-landing-breadcrumb'] %}
+    {% if data['pom-landing-breadcrumb'] %}
+      {% set crumbSecond = "Report your members’ packaging data" if data['reg-is-cso'] else "Report packaging data" %}
+    {% elif data['reg-landing-breadcrumb'] %}
+      {% set crumbSecond = data['reg-hub-title'] %}
+    {% endif %}
+    {% if breadcrumbs and breadcrumbs.length %}
+      {{ govukBreadcrumbs({ items: breadcrumbs }) }}
+    {% elif data['pom-landing-breadcrumb'] and crumbSecond %}
+      {{ govukBreadcrumbs({
+        items: [
+          { text: "EPR for packaging", href: eprForPackagingUrl },
+          { text: crumbSecond }
+        ]
+      }) }}
+    {% elif crumbSecond %}
+      {{ govukBreadcrumbs({
+        items: [
+          { text: "EPR for packaging", href: eprForPackagingUrl },
+          { text: crumbSecond }
+        ]
+      }) }}
+    {% endif %}
+  {% elif showBackLink %}
+    {{ govukBackLink({
+      text: backLinkText if backLinkText else "Back",
+      href: backLinkHref if backLinkHref else "javascript:history.back()"
+    }) }}
+  {% endif %}
+{% endblock %}

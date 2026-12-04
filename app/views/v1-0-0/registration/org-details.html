@@ -1,0 +1,71 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% if data['have-partners'] === "no" and data['more-than-one-brand'] === "no" %}
+      {% set backLinkHref = "more-than-one-brand" %}
+    {% else %}
+      {% set backLinkHref = "ready-to-upload" %}
+    {% endif %}
+{% set caption = data['reg-caption'] %}
+{% set heading %}Upload {{ data['reg-data-owner'] }} organisation details file{% endset %}
+{% set formAction = "loading-errors" %}
+{% set formId = "org-details-form" %}
+{% set buttonText = "Upload file" %}
+
+{% block pageTitle %}
+  {% if data.orgDetailsError %}Error: {% endif %}Report {{ data['reg-data-owner'] }} organisation details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+{% if data.orgDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#org-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">
+        Do not close the window while the file is uploading. This may take a few minutes.
+      </p>
+      {{ govukFileUpload({
+        id: "org-details",
+        name: "organisation-details-file",
+        label: {
+          text: "Choose organisation details file"
+        },
+        javascript: true,
+        chooseFilesButtonText: "Choose CSV file",
+        dropInstructionText: "or drop CSV file",
+        attributes: {
+          accept: ".csv"
+        },
+        errorMessage: { text: "Select a CSV file to upload" } if data.orgDetailsError
+      }) }}
+      <script>
+      (function () {
+        var form = document.getElementById('org-details-form')
+        // After the errors page, the next upload goes to success instead of errors again.
+        try {
+          if (sessionStorage.getItem('orgDetailsRedirectAfterUpload') === 'org-details-success') {
+            form.action = 'loading-success'
+          }
+        } catch (e) {}
+
+        form.addEventListener('submit', function(e) {
+          var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+          if (!validationEnabled) return;
+
+          var fileInput = document.getElementById('org-details-input') || document.getElementById('org-details');
+          if (!fileInput.files || fileInput.files.length === 0) {
+            e.preventDefault();
+            window.location.href = '?orgDetailsError=true';
+          }
+        });
+      })();
+    </script>
+{% endblock %}

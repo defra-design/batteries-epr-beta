@@ -1,0 +1,53 @@
+{% extends "layouts/fss.html" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/fees" %}
+
+{% block pageTitle %}
+  Invoices – Extended producer responsibilities for packaging – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Invoices</h1>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Invoice Number</th>
+          <th scope="col" class="govuk-table__header">Date Issued</th>
+          <th scope="col" class="govuk-table__header">Invoice (opens in a new tab)</th>
+          <th scope="col" class="govuk-table__header">Amount due</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><strong>011025/1</strong></td>
+          <td class="govuk-table__cell">1 October 2025</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/v1-0-0/fees/invoice" target="_blank" rel="noreferrer noopener">Notice of Liability (PDF)</a></td>
+          <td class="govuk-table__cell">£1,269,554.58</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: "To pay", classes: "govuk-tag--grey" }) }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><strong>011024/2</strong></td>
+          <td class="govuk-table__cell">16 December 2024</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/v1-0-0/fees/invoice" target="_blank" rel="noreferrer noopener">Recalculation (PDF)</a></td>
+          <td class="govuk-table__cell">-£3,764.52</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: "Credit", classes: "govuk-tag--blue" }) }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><strong>011024/1</strong></td>
+          <td class="govuk-table__cell">1 October 2024</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="/v1-0-0/fees/invoice" target="_blank" rel="noreferrer noopener">Notice of Liability (PDF)</a></td>
+          <td class="govuk-table__cell">£1,112,365.42</td>
+          <td class="govuk-table__cell">{{ govukTag({ text: "Paid", classes: "govuk-tag--green" }) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

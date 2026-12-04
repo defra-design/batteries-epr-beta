@@ -1,0 +1,23 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set heading %}Are you sure you want to remove {{ member.name }}?{% endset %}
+{% set formAction = "/v1-0-0/compliance-scheme/members/{{ member.id }}/remove" %}
+{% set buttonText = "Remove member" %}
+{% set buttonClasses = "govuk-button--warning" %}
+
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Remove {{ member.name }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukWarningText({
+      text: "If you remove this member, you will no longer report on their behalf for " + schemeName + ".",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/v1-0-0/compliance-scheme/members/{{ member.id }}">Cancel</a>
+    </p>
+{% endblock %}

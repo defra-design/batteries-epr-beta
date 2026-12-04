@@ -1,0 +1,65 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/registration/scheme-reg-details" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-0/registration/have-partners-answer" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set question = "Is your organisation a partnership?" %}
+
+{% block pageTitle %}
+  {% if data['error-have-partners'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data['error-have-partners'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if your organisation is a partnership",
+            href: "#have-partners"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    {{ govukRadios({
+        name: "have-partners",
+        fieldset: {
+          legend: {
+            text: question,
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: {
+          text: ""
+        },
+        errorMessage: { text: "Select yes if your organisation is a partnership" } if data['error-have-partners'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['have-partners'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['have-partners'] === "no"
+          }
+        ]
+      }) }}
+
+      {% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% call govukDetails({
+  summaryText: "What counts as a partnership?"
+}) %}
+  Any organisation that is legally set up and registered as a partnership. It does not include organisations you work with, such as, business or commerical partners, suppliers, joint ventures or other organisations in your supply chain.
+{% endcall %}{% from "govuk/components/details/macro.njk" import govukDetails %}
+{% endblock %}

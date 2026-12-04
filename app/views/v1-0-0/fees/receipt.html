@@ -1,0 +1,66 @@
+{% extends "layouts/minimal.html" %}
+
+{% block pageTitle %}Receipt – PackUK{% endblock %}
+
+{% block head %}
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #1a1a1a; margin: 0; background: #fff; }
+  .doc { max-width: 760px; margin: 40px auto; padding: 0 24px; }
+  .doc h1 { font-size: 28px; margin: 0 0 24px; }
+  .doc .brand { float: right; font-weight: 700; color: #2b2b7a; font-size: 20px; }
+  .doc .brand small { display: block; font-size: 10px; color: #888; font-weight: 400; }
+  .meta td { padding: 2px 16px 2px 0; vertical-align: top; font-size: 14px; }
+  .meta td.k { font-weight: 700; }
+  .addr { display: flex; gap: 80px; margin: 24px 0; font-size: 14px; }
+  .addr h4 { margin: 0 0 6px; }
+  .paid { font-size: 20px; font-weight: 700; margin: 28px 0 20px; }
+  table.items { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.items th { text-align: right; border-bottom: 1px solid #d8d8d8; padding: 8px 0; color: #555; font-weight: 400; }
+  table.items th:first-child { text-align: left; }
+  table.items td { padding: 10px 0; text-align: right; }
+  table.items td:first-child { text-align: left; }
+  table.items tr.line td { border-bottom: 1px solid #eee; }
+  table.items tr.tot td { text-align: right; }
+  table.items .label { color: #555; }
+  table.items .amountpaid td { font-weight: 700; border-top: 1px solid #d8d8d8; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="doc">
+  <div class="brand">PACK<span style="color:#1d9bd1;">UK</span><small>Making material change</small></div>
+  <h1>Receipt</h1>
+
+  <table class="meta">
+    <tr><td class="k">Invoice number</td><td>2MNIG3B4-0002</td></tr>
+    <tr><td class="k">Receipt number</td><td>2971-6060</td></tr>
+    <tr><td class="k">Date paid</td><td>June 12, 2025</td></tr>
+    <tr><td class="k">Payment method</td><td>Visa - 4242</td></tr>
+  </table>
+
+  <div class="addr">
+    <div>
+      <h4>PackUK</h4>
+      2 Marsham Street<br>Seacole Building<br>Westminster<br>SW1P 4DF<br>United Kingdom<br>EPRCustomerService@defra.gov.uk
+    </div>
+    <div>
+      <h4>Bill to</h4>
+      Tesco<br>zack.cohen@accenture.com
+    </div>
+  </div>
+
+  <p class="paid">£10,000.00 paid on June 12, 2025</p>
+
+  <table class="items">
+    <thead>
+      <tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr>
+    </thead>
+    <tbody>
+      <tr class="line"><td>Disposable Fee</td><td>1</td><td>£10,000.00</td><td>£10,000.00</td></tr>
+      <tr class="tot"><td></td><td></td><td class="label">Subtotal</td><td>£10,000.00</td></tr>
+      <tr class="tot"><td></td><td></td><td class="label">Total</td><td>£10,000.00</td></tr>
+      <tr class="tot amountpaid"><td></td><td></td><td>Amount paid</td><td>£10,000.00</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

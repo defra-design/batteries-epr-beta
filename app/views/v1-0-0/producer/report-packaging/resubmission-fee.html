@@ -1,0 +1,93 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/check-your-answers" %}
+{% set heading = "Packaging data resubmission fee due" %}
+{% set formAction = "/v1-0-0/producer/report-packaging/pay-now-answer" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+  {% if data['error-pay-now'] %}Error: {% endif %}Packaging data resubmission fee due – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+{% set feeDesc = "Packaging data resubmission for 1 member" if isCso else "Packaging data resubmission" %}
+{% if data['error-pay-now'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you want to pay now",
+            href: "#pay-now"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">A packaging data resubmission fee of <strong>{{ feeAmount }}</strong> is due.</p>
+    <p class="govuk-body">Resubmission fees are calculated from the information you have supplied.</p>
+    <p class="govuk-body">Payment reference: <strong>RSB/011025/1</strong></p>
+    <p class="govuk-body"><a class="govuk-link" href="https://www.gov.uk/guidance/extended-producer-responsibility-for-packaging-recycling-obligations-and-waste-disposal-fees" target="_blank" rel="noreferrer noopener">More about extended producer responsibility (EPR) fees and charges</a></p>
+
+    <table class="govuk-table govuk-!-margin-top-6">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Items</th>
+          <th scope="col" class="govuk-table__header">Description</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Amount</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header" colspan="3">Chargeable items</th>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">Packaging data resubmission fee</td>
+          <td class="govuk-table__cell">{{ feeDesc }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ feeAmount }}</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Total chargeable items</th>
+          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ feeAmount }}</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Previous payments received</th>
+          <td class="govuk-table__cell">Total previous payments received by the regulator</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">£0.00</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <th scope="row" class="govuk-table__header">Total outstanding</th>
+          <td class="govuk-table__cell"></td>
+          <td class="govuk-table__cell govuk-table__cell--numeric"><strong>{{ feeAmount }}</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    {{ govukRadios({
+        name: "pay-now",
+        fieldset: {
+          legend: {
+            text: "Do you want to pay now?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select yes if you want to pay now" } if data['error-pay-now'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['pay-now'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['pay-now'] === "no"
+          }
+        ]
+      }) }}
+{% endblock %}

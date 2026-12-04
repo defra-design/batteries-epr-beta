@@ -1,0 +1,45 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{% block pageTitle %}
+  Awaiting payment – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% set feeAmount = "£28,156.00" if data['reg-is-cso'] else "£11,599.00" %}
+{% set bannerHtml %}
+  <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the registration fee of {{ feeAmount }}.</h2>
+  <p class="govuk-body">You will not be able to submit your registration application until the fee has been paid.</p>
+{% endset %}
+
+{{ govukNotificationBanner({
+      type: "success",
+      disableAutoFocus: true,
+      titleText: "Registration data submitted",
+      titleHeadingLevel: "1",
+      html: bannerHtml
+    }) }}
+
+    {{ govukTaskList({
+      idPrefix: "awaiting-payment",
+      items: [
+        {
+          title: { text: "Registration data submitted" },
+          status: { tag: { text: "Complete", classes: "govuk-tag--green" } }
+        },
+        {
+          title: { text: "Pay registration fee" },
+          status: { tag: { text: "Awaiting payment", classes: "govuk-tag--yellow" } }
+        }
+      ]
+    }) }}
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

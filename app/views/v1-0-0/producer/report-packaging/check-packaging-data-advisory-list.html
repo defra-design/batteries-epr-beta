@@ -1,0 +1,135 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/check-packaging-data-error" %}
+{% set heading = "Packaging data advisories" %}
+{% set caption = data['pom-caption'] %}
+{% set contentColumn = "full" %}
+
+{% set packagingAdvisoriesAll = [
+  { message: 'Reported material weight exceeds the small producer threshold', column: 'packaging_material_weight', rowCount: 19, rows: '332, 1890, 4201', summary: 'Check your total reported weight', answer: 'If the weight is correct, you will need to update your registration details. If it is wrong, correct the weights in your file before you reupload.' },
+  { message: 'Household drink container units are lower than expected', column: 'packaging_material_units', rowCount: 2, rows: '77, 5401', summary: 'Check drink container unit totals', answer: 'Compared with your previous year’s data, household drink container units look low. Confirm the figures are correct before you reupload.' },
+  { message: 'Reported tonnage is higher than your last submission', column: 'packaging_material_weight', rowCount: 2, rows: '1203, 6789', summary: 'Check your reported tonnage', answer: 'Your total tonnage is noticeably higher than last period. Confirm the figures are correct before you reupload.' },
+  { message: 'Packaging material mix differs from your previous submission', column: 'packaging_material', rowCount: 31, rows: '45, 2890, 9100', summary: 'Check your material breakdown', answer: 'The split across packaging materials looks different from last period. Confirm the figures are correct.' },
+  { message: 'Nation weight split looks unusual', column: 'england_nation_weight', rowCount: 2, rows: '512, 7804', summary: 'Check the nation weight split', answer: 'The weight split across the UK nations differs from what we would expect. Confirm the figures are correct.' },
+  { message: 'Online marketplace activity reported for the first time', column: 'packaging_activity', rowCount: 1, rows: '2341', summary: 'Check your online marketplace data', answer: 'You have reported online marketplace activity (OM) for the first time. Confirm this is correct.' },
+  { message: 'Drinks containers in scope of a deposit return scheme reported', column: 'packaging_type', rowCount: 64, rows: '880, 10233', summary: 'Check your drinks container data', answer: 'Some items may be in scope of a deposit return scheme. Confirm whether they should be reported here.' },
+  { message: 'Some subsidiary data may be missing this period', column: 'organisation_id', rowCount: 3, rows: '19, 4567, 8890', summary: 'Check your subsidiary data', answer: 'Fewer subsidiaries were reported than last period. Confirm you have included all of them.' },
+  { message: 'Reported units are higher than expected', column: 'packaging_material_units', rowCount: 2, rows: '3401, 7120', summary: 'Check your reported units', answer: 'Your total units are higher than we would expect. Confirm the figures are correct.' },
+  { message: 'Packaging class breakdown looks unusual', column: 'packaging_class', rowCount: 2, rows: '655, 9981', summary: 'Check your packaging class split', answer: 'The split between primary, secondary and other packaging differs from last period. Confirm the figures are correct.' }
+] %}
+
+{% block pageTitle %}
+  Packaging data advisories – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "3r/includes/ai-alert.njk" import aiAlert %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{# Number of advisories scales with ?errors=N (same rule as the error page), capped at the available variety. #}
+{% set maxAdvisories = packagingAdvisoriesAll | length %}
+{% set simCount = (data['sim-error-types'] or 0) | int %}
+{% set totalErrors = 8 if simCount <= 0 else simCount %}
+{% set totalAdvisories = (totalErrors / 3) | round(0, 'floor') %}
+{% if totalAdvisories < 2 %}{% set totalAdvisories = 2 %}{% endif %}
+{% if totalAdvisories > maxAdvisories %}{% set totalAdvisories = maxAdvisories %}{% endif %}
+{% set csvFilename = '2026-packaging-data.csv' %}
+
+{# Pagination (currentPage/pageSize/pageBase set by the route). #}
+{% set pageSize = pageSize or 5 %}
+{% set currentPage = currentPage or 1 %}
+{% set pageBase = pageBase or "/v1-0-0/producer/report-packaging/check-packaging-data-advisory-list" %}
+{% set pageQueryJoin = pageQueryJoin or "?" %}
+{% set totalPages = ((totalAdvisories + pageSize - 1) / pageSize) | round(0, 'floor') %}
+{% if totalPages < 1 %}{% set totalPages = 1 %}{% endif %}
+{% if currentPage > totalPages %}{% set currentPage = totalPages %}{% endif %}
+{% if currentPage < 1 %}{% set currentPage = 1 %}{% endif %}
+{% set startIndex = (currentPage - 1) * pageSize %}
+{% set endIndex = startIndex + pageSize %}
+{% if endIndex > totalAdvisories %}{% set endIndex = totalAdvisories %}{% endif %}
+
+{% set paginationItems = [] %}
+{% for pageNumber in range(1, totalPages + 1) %}
+  {% set paginationItems = (paginationItems.push({
+    number: pageNumber,
+    href: pageBase + pageQueryJoin + "page=" + pageNumber,
+    current: pageNumber == currentPage
+  }), paginationItems) %}
+{% endfor %}
+
+{% set paginationConfig = { items: paginationItems } %}
+{% if currentPage > 1 and currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) },
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% elif currentPage > 1 %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    previous: { href: pageBase + pageQueryJoin + "page=" + (currentPage - 1) }
+  } %}
+{% elif currentPage < totalPages %}
+  {% set paginationConfig = {
+    items: paginationItems,
+    next: { href: pageBase + pageQueryJoin + "page=" + (currentPage + 1) }
+  } %}
+{% endif %}
+
+    <dl class="govuk-summary-list">
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">File name</dt>
+        <dd class="govuk-summary-list__value"><a class="govuk-link" href="#">{{ csvFilename }}</a></dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Date uploaded</dt>
+        <dd class="govuk-summary-list__value">
+          <time class="dynamic-upload-timestamp" datetime="2026-06-09T14:00:00.000Z">9 June 2026, 2:00pm</time>
+        </dd>
+      </div>
+      <div class="govuk-summary-list__row">
+        <dt class="govuk-summary-list__key">Uploaded by</dt>
+        <dd class="govuk-summary-list__value">John Smith</dd>
+      </div>
+    </dl>
+
+    <p class="govuk-body">You can download the error file below for the full details of every advisory, including all the rows affected. This single file covers both errors and advisories.</p>
+
+    {% if totalAdvisories > pageSize %}
+      <p class="govuk-body">Showing {{ startIndex + 1 }} to {{ endIndex }} of {{ totalAdvisories }} advisories</p>
+    {% endif %}
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Advisory details</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Advisory</th>
+          <th scope="col" class="govuk-table__header">Column</th>
+          <th scope="col" class="govuk-table__header">Rows</th>
+          <th scope="col" class="govuk-table__header">What to check</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for advisory in packagingAdvisoriesAll %}
+          {% if loop.index <= totalAdvisories and loop.index0 >= startIndex and loop.index0 < endIndex %}
+          <tr class="govuk-table__row" id="advisory-{{ loop.index }}">
+            <td class="govuk-table__cell">{{ advisory.message }}</td>
+            <td class="govuk-table__cell">{{ advisory.column }}</td>
+            <td class="govuk-table__cell">{% if advisory.rowCount > 15 %}{{ advisory.rowCount }} rows{% else %}{{ advisory.rows }}{% endif %}</td>
+            <td class="govuk-table__cell">
+              {{ aiAlert(advisory.summary, advisory.answer, "ai-advisory-" ~ loop.index) }}
+            </td>
+          </tr>
+          {% endif %}
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if totalPages > 1 %}
+      {{ govukPagination(paginationConfig) }}
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-top-4"><a class="govuk-link" href="/public/downloads/pom_submission_error_report.csv" download>Download error file (<abbr title="comma-separated values">CSV</abbr>, 0.3<abbr title="Kilobyte">KB</abbr>)</a></p>
+
+    <p class="govuk-body"><a class="govuk-link" href="/v1-0-0/producer/report-packaging/check-packaging-data-error">Back to check your packaging data</a></p>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "org-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = data['reg-org-name'] %}
+{% set formAction = "brand-details" %}
+
+{% block pageTitle %}
+  Organisation details uploaded – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<div class="govuk-notification-banner govuk-notification-banner--success" role="alert" aria-labelledby="govuk-notification-banner-title" data-module="govuk-notification-banner">
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="govuk-notification-banner-title">
+          Success
+        </h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <h3 class="govuk-notification-banner__heading">
+          Organisation details uploaded
+        </h3>
+        <p>orgdetails1.csv</p>
+      </div>
+    </div>
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">Based on what is in the file, you also need to report about: </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>brand details</li>
+      <li>partner details</li>
+    </ul>
+    <p>
+      If you think this is incorrect, you can <a class="govuk-link" href="before-you-start.html">re-upload your organisation details</a>.
+    </p>
+    <div class="govuk-form-group govuk-!-margin-top-8">
+      <button class="govuk-button ">Continue</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  try {
+    sessionStorage.removeItem('orgDetailsRedirectAfterUpload')
+  } catch (e) {}
+</script>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

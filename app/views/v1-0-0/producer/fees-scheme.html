@@ -1,0 +1,46 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/dashboard" %}
+
+{% set orgName = data['trading-name'] if data['trading-name'] else "PRODUCER LIMITED" %}
+{% set schemeName = data['compliance-scheme-name'] if data['compliance-scheme-name'] else "your compliance scheme" %}
+
+{% block pageTitle %}
+  Account home – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Account home - {{ orgName }}</h1>
+
+    <div class="govuk-inset-text">
+      <p class="govuk-body govuk-!-margin-bottom-1"><strong>Organisation ID: 100 220</strong></p>
+      <p class="govuk-body govuk-!-margin-bottom-1">Compliance scheme: {{ schemeName }}</p>
+      <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="/v1-0-0/producer/compliance-scheme/using">Change or remove compliance scheme.</a></p>
+    </div>
+
+    <h2 class="govuk-heading-m">What {{ orgName }} is responsible for</h2>
+    <p class="govuk-body">Pay waste disposal fees and charges to PackUK, the scheme administrator.</p>
+
+    <div class="card" style="width:100%;">
+      <h3 class="govuk-heading-m"><a class="govuk-link" href="/v1-0-0/fees/landing" target="_blank" rel="noreferrer noopener">View and pay waste disposable fees for packaging (opens in a new tab)</a></h3>
+      <p class="govuk-body">Go to PackUK (the scheme administrator for the Extended Producer Responsibility for packaging programme) to:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>pay the fees your organisation needs to pay</li>
+        <li>view previous payments</li>
+      </ul>
+      <p class="govuk-body govuk-!-margin-bottom-0"><a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">Learn more about PackUK (opens in a new tab)</a></p>
+    </div>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">What is {{ schemeName }} responsible for</h2>
+    <p class="govuk-body">On behalf of {{ orgName }}, {{ schemeName }} is responsible for:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>submitting packaging data to the environmental regulator</li>
+      <li>reporting organisation details and keeping them up to date</li>
+      <li>handling packaging recycling notes (PRNs) and packaging waste export recycling notes (PERNs) - these are evidence that packaging has been recycled, recovered, or exported</li>
+      <li>paying fees and charges to the environment regulator</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

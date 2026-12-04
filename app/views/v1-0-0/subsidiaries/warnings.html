@@ -1,0 +1,39 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/subsidiaries" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Subsidiaries file processed – check the warnings – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Subsidiaries file processed – check the warnings</h1>
+
+    <p class="govuk-body">We have processed your file. We were not able to add any of your subsidiaries. You need to check the file and fix any errors.</p>
+
+    <h2 class="govuk-heading-m">How to check warnings</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li><a class="govuk-link" href="#">Download your warnings report (<abbr title="comma-separated values">CSV</abbr>, 730<abbr title="bytes">B</abbr>)</a>.</li>
+      <li>You may also need the <a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">How to complete a file guidance (opens in new tab)</a>.</li>
+    </ol>
+
+    <form method="post" action="/v1-0-0/subsidiaries/warnings-answer">
+      {{ govukRadios({
+        name: "upload-new-file",
+        fieldset: { legend: { text: "Do you want to upload a new file?", classes: "govuk-fieldset__legend--m" } },
+        items: [
+          { value: "yes", text: "Yes" },
+          { value: "no", text: "No" }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

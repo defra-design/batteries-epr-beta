@@ -1,0 +1,47 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "components/heading/macro.njk" import appHeading %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% set showBackLink = true %}
+
+{% block pageTitle %}
+  Task list – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+      {{ appHeading({
+      text: data['reg-org-name'],
+      caption: data['reg-caption'],
+      size: "l"
+    }) }}
+
+      {{ govukTaskList({
+        idPrefix: "registration",
+        items: [
+          {
+            title: { text: "Upload registration data" },
+            status: { text: "Completed" }
+          },
+          {
+            title: { text: "View registration fee" },
+            href: "reg-fee",
+            hint: { text: "Registration fee viewed and payment method selected" },
+            status: { text: "Completed" }
+          },
+          {
+            title: { text: "Submit registration application" },
+            href: "submit-registration",
+            hint: { text: "After paying the fee, you can submit your application" },
+            status: { tag: { text: "Not started", classes: "govuk-tag--grey" } }
+          }
+        ]
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="index-bank-or-phone-transfer.html">{{ data['reg-return-text'] }}</a></p>
+    </div>
+  </div>
+
+{% endblock %}

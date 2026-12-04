@@ -1,0 +1,286 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+  {% if data['error-user-type'] or data['error-user-role'] %}Error: {% endif %}Prototype setup – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if data['error-user-type'] or data['error-user-role'] %}
+      {% set errorList = [] %}
+      {% if data['error-user-type'] %}
+        {% set errorList = errorList.concat([{ text: "Select who is using this service", href: "#organisation" }]) %}
+      {% endif %}
+      {% if data['error-user-role'] %}
+        {% set errorList = errorList.concat([{ text: "Select a role", href: "#user-role" }]) %}
+      {% endif %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Prototype setup</h1>
+    <p class="govuk-body">This sets up the journey for your organisation type and role.</p>
+
+    <form method="post" action="/v1-0-0/setup" novalidate>
+
+      {{ govukRadios({
+        idPrefix: "report-packaging-state",
+        name: "report-packaging-state",
+        fieldset: {
+          legend: {
+            text: "Report packaging data state",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        hint: {
+          text: "Sets the status shown for the current reporting period (2025 for small producers; January to June 2026 for large producers)."
+        },
+        items: [
+          {
+            value: "deadline-passed",
+            text: "Deadline passed, no submission yet",
+            checked: true if data['report-packaging-state'] === "deadline-passed" or not data['report-packaging-state']
+          },
+          {
+            value: "awaiting-submission",
+            text: "Awaiting submission",
+            hint: { text: "A basic team member has uploaded a file. The dashboard links to check your answers, which shows who uploaded it." },
+            checked: true if data['report-packaging-state'] === "awaiting-submission"
+          },
+          {
+            value: "awaiting-resubmission",
+            text: "Awaiting resubmission",
+            hint: { text: "A basic team member has uploaded a resubmission file. The dashboard links to check your answers, which shows who uploaded it." },
+            checked: true if data['report-packaging-state'] === "awaiting-resubmission"
+          },
+          {
+            value: "awaiting-payment",
+            text: "Awaiting payment",
+            checked: true if data['report-packaging-state'] === "awaiting-payment"
+          },
+          {
+            value: "awaiting-decision",
+            text: "Awaiting decision",
+            checked: true if data['report-packaging-state'] === "awaiting-decision"
+          },
+          {
+            value: "rejected-no-resubmit",
+            text: "Rejected by regulator (resubmission not required)",
+            checked: true if data['report-packaging-state'] === "rejected-no-resubmit"
+          },
+          {
+            value: "rejected-resubmit",
+            text: "Rejected by regulator (resubmission required)",
+            checked: true if data['report-packaging-state'] === "rejected-resubmit"
+          },
+          {
+            value: "approved",
+            text: "Approved by regulator",
+            checked: true if data['report-packaging-state'] === "approved"
+          }
+        ]
+      }) }}
+
+      <h2 class="govuk-heading-m">Report packaging journey</h2>
+      <p class="govuk-body">Choose which problems to show after a packaging data file is uploaded. Each problem set to yes is shown once. Select Continue to apply this and show those problems from the start of the journey again.</p>
+
+      {{ govukRadios({
+        idPrefix: "pom-catastrophic-errors",
+        name: "pom-catastrophic-errors",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "‘Catastrophic’ errors during journey",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file cannot be read because the column headings are missing, incorrect or in the wrong order."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['pom-catastrophic-errors'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['pom-catastrophic-errors'] !== "yes"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "pom-data-file-errors",
+        name: "pom-data-file-errors",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Errors in data file",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file contains errors that must be fixed before it can be uploaded."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['pom-data-file-errors'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['pom-data-file-errors'] !== "yes"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "pom-data-file-warnings",
+        name: "pom-data-file-warnings",
+        classes: "govuk-radios--small govuk-radios--inline",
+        fieldset: {
+          legend: {
+            text: "Warnings in data file",
+            classes: "govuk-fieldset__legend--s"
+          }
+        },
+        hint: {
+          text: "The file can be uploaded, but it contains warnings to check before submitting."
+        },
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['pom-data-file-warnings'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['pom-data-file-warnings'] !== "yes"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "organisation",
+        name: "organisation",
+        fieldset: {
+          legend: {
+            text: "Organisation",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select who is using this service" } if data['error-user-type'],
+        items: [
+          {
+            value: "small-producer",
+            text: "Small producer",
+            hint: { text: "An organisation that supplies or imports packaging below the large producer thresholds." },
+            checked: true if data['organisation'] === "small-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "small")
+          },
+          {
+            value: "large-producer",
+            text: "Large producer",
+            hint: { text: "An organisation that supplies or imports packaging at or above the large producer thresholds." },
+            checked: true if data['organisation'] === "large-producer" or (data['user-type'] === "producer" and data['organisation-subtype'] === "large") or (not data['organisation'] and not data['user-type'])
+          },
+          {
+            value: "compliance-scheme",
+            text: "Compliance scheme",
+            hint: { text: "An organisation that reports on behalf of its members." },
+            checked: true if data['organisation'] === "compliance-scheme" or data['user-type'] === "compliance-scheme"
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "user-role",
+        name: "user-role",
+        fieldset: {
+          legend: {
+            text: "Role",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select a role" } if data['error-user-role'],
+        items: [
+          {
+            value: "basic-team-member",
+            text: "Basic team member",
+            checked: true if data['user-role'] === "basic-team-member"
+          },
+          {
+            value: "delegated-person",
+            text: "Delegated person",
+            checked: true if data['user-role'] === "delegated-person"
+          },
+          {
+            value: "approved-person",
+            text: "Approved person",
+            checked: true if data['user-role'] === "approved-person" or not data['user-role']
+          }
+        ]
+      }) }}
+
+      {{ govukRadios({
+        idPrefix: "home-page-variant",
+        name: "home-page-variant",
+        fieldset: {
+          legend: {
+            text: "Home page variants",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "overdue",
+            text: "Overdue",
+            checked: true if data['home-page-variant'] === "overdue"
+          },
+          {
+            value: "happy-path",
+            text: "Happy path",
+            checked: true if data['home-page-variant'] === "happy-path"
+          },
+          {
+            value: "minimal",
+            text: "Minimal",
+            checked: true if data['home-page-variant'] === "minimal" or not data['home-page-variant']
+          },
+          {
+            value: "epr",
+            text: "EPR",
+            checked: true if data['home-page-variant'] === "epr"
+          },
+          {
+            value: "epr-2",
+            text: "EPR 2",
+            checked: true if data['home-page-variant'] === "epr-2"
+          },
+          {
+            value: "epr-submissions",
+            text: "EPR submissions",
+            checked: true if data['home-page-variant'] === "epr-submissions"
+          }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

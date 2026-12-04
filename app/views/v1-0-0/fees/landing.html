@@ -1,0 +1,52 @@
+{% extends "layouts/fss.html" %}
+
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/dashboard" %}
+
+{% block pageTitle %}
+  Waste management and admin fees – Extended producer responsibilities for packaging – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Waste management and admin fees</h1>
+    <h2 class="govuk-heading-l">Waste disposal fee payments</h2>
+    <p class="govuk-body">View payment documentation and make a payment.</p>
+
+    <div class="govuk-grid-row cards-equal-height-row">
+      <div class="govuk-grid-column-one-third">
+        <div class="card" style="width:100%;">
+          <h3 class="govuk-heading-m"><a class="govuk-link" href="/v1-0-0/fees/invoices">View invoices</a></h3>
+          <p class="govuk-body">You can view and download your new and historic:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>Notices of Liability (NOLs)</li>
+            <li>adjusted NOLs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <div class="card" style="width:100%;">
+          <h3 class="govuk-heading-m"><a class="govuk-link" href="/v1-0-0/fees/payment-history">View payment history</a></h3>
+          <p class="govuk-body">You can:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>view records of payments you have made</li>
+            <li>view and download payment receipts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="govuk-grid-column-one-third">
+        <div class="card" style="width:100%;">
+          <h3 class="govuk-heading-m"><a class="govuk-link" href="#">Get help</a></h3>
+          <p class="govuk-body">You can find links to:</p>
+          <ul class="govuk-list govuk-list--bullet">
+            <li>read guidance</li>
+            <li>view our contact details</li>
+            <li>make a formal complaint or raise a ticket</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

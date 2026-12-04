@@ -1,0 +1,28 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set heading = "Checking packaging data file" %}
+{% set caption = data['pom-caption'] %}
+
+{% block pageTitle %}
+  Checking packaging data file – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  {% if pomRedirect !== false %}
+  <script src="/public/javascripts/v1-0-0-loading.js"></script>
+  {% endif %}
+{% endblock %}
+
+{% block formContent %}
+    <p class="govuk-body">This will take a few seconds.</p>
+    <p class="govuk-body">Do not close the page and do not refresh it yourself.</p>
+    <p>
+      <img src="/public/images/spinner.gif" width="50px" alt="spinning wheel to show the file is loading">
+    </p>
+    {% if pomRedirect !== false %}
+    <span id="loading-redirect" data-next="{{ pomNextPath }}" data-delay="1200" hidden></span>
+    {% endif %}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "You're not ready to upload" %}
+
+{% block pageTitle %}
+  You're not ready to upload – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Come back when you have your files ready to upload.</p>
+    <p class="govuk-body">
+      <a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a>
+    </p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

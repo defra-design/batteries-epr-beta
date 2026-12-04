@@ -1,0 +1,25 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{% set feeLabel = "resubmission" if data['resub-updated'] else "registration" %}
+
+{% block pageTitle %}
+  Registration complete – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({
+      titleText: "Registration complete",
+      html: "Your " + feeLabel + " fee has been paid<br><strong>222019EFGF</strong>"
+    }) }}
+
+    <p class="govuk-body">We have sent you a confirmation email.</p>
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

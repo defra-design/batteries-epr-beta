@@ -1,0 +1,42 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Sign in – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">Sign in</h1>
+
+    <form method="post" action="/v1-0-0/sign-in" novalidate>
+      {{ govukInput({
+        label: { text: "Email address" },
+        id: "email-address",
+        name: "email-address",
+        type: "email",
+        autocomplete: "email",
+        spellcheck: false
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Password" },
+        id: "password",
+        name: "password",
+        type: "password"
+      }) }}
+
+      {{ govukButton({ text: "Sign in" }) }}
+    </form>
+
+    <p class="govuk-body"><a class="govuk-link" href="#">I’ve forgotten my password</a></p>
+
+    <h2 class="govuk-heading-m">Create a new account</h2>
+    <p class="govuk-body">If you don’t already have one, <a class="govuk-link" href="#">create a new account</a></p>
+  </div>
+</div>
+{% endblock %}

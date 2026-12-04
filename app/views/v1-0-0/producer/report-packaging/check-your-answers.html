@@ -1,0 +1,152 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set heading = "Check your upload" %}
+{% set caption = data['pom-caption'] %}
+{% set formAction = "/v1-0-0/producer/report-packaging/check-your-answers-answer" %}
+{% set buttonText = "Submit packaging data" %}
+
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/inset-text/macro.njk" import govukInsetText %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% set periodLabel = data['pom-period-label'] %}
+{% set isResubmit = data['pom-resubmit'] %}
+{% set summaryBack = "/v1-0-0/producer/report-packaging/packaging-report-upload" if isResubmit else ("/v1-0-0/producer/report-packaging/summary-of-uploads" + ("?clean=1" if data['pom-summary-clean'] else "")) %}
+{% set userRole = data['user-role'] %}
+{% set isBasicTeamMember = userRole === "basic-team-member" %}
+{% set canSubmit = userRole === "approved-person" or userRole === "delegated-person" %}
+{% set roleSet = isBasicTeamMember or canSubmit %}
+{% set hasWarnings = data['pom-data-file-warnings'] === "yes" %}
+{# Basic uploader always shows Uploaded by. After a role switch to approved or
+   delegated, keep Uploaded by and also show Submitted by with the current user. #}
+{% set awaitingPeriods = data['awaiting-submission-periods'] or [] %}
+{% set uploadedByBasic = data['pom-uploaded-by-basic'] or (data['report-period'] and data['report-period'] in awaitingPeriods) %}
+{% set showUploadedBy = isBasicTeamMember or uploadedByBasic %}
+{# Explain warnings only when the period is awaiting submission or resubmission
+   and the file has warnings, so an approved person can understand what they are. #}
+{% set warningsValueHtml = '3<br><a class="govuk-link" href="/public/downloads/pom_submission_warnings_report.csv" download>check_results.csv (<abbr title="comma-separated values">CSV</abbr>, 1<abbr title="Kilobyte">KB</abbr>)</a>' if hasWarnings else 'None' %}
+{% if hasWarnings and uploadedByBasic %}
+  {% set warningsDetails %}
+{{ govukDetails({
+  summaryText: "What warnings mean",
+  text: "Warnings show values that might be wrong but do not stop you submitting the file.",
+  classes: "govuk-!-margin-top-2 govuk-!-margin-bottom-0"
+}) }}
+  {% endset %}
+  {% set warningsValueHtml = warningsValueHtml + warningsDetails %}
+{% endif %}
+{% set warningsValue = { html: warningsValueHtml } %}
+{% set summaryRows = [
+  {
+    key: { text: "Report period" },
+    value: { text: periodLabel },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-0/producer/report-packaging",
+          text: "Change",
+          visuallyHiddenText: "reporting period"
+        }
+      ]
+    }
+  },
+  {
+    key: { text: "Uploaded file" },
+    value: { html: '<a class="govuk-link" href="#">packaging_data_example_file_v2.0 (5).csv (<abbr title="comma-separated values">CSV</abbr>, 6<abbr title="Kilobyte">KB</abbr>)</a>' },
+    actions: {
+      items: [
+        {
+          href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
+          text: "Change",
+          visuallyHiddenText: "uploaded file"
+        }
+      ]
+    }
+  },
+  {
+    key: { text: "Warnings" },
+    value: warningsValue
+  },
+  {
+    key: { text: "Date and time uploaded" },
+    value: { text: "13 November 2026, 11:34am" }
+  }
+] %}
+{% if showUploadedBy %}
+  {% set summaryRows = summaryRows.concat([{
+    key: { text: "Uploaded by" },
+    value: { text: "Tom Bond" }
+  }]) %}
+{% endif %}
+{% if canSubmit %}
+  {% set summaryRows = summaryRows.concat([{
+    key: { text: "Submitted by" },
+    value: { text: "Helen Carter" }
+  }]) %}
+{% endif %}
+
+{% block pageTitle %}
+  {% if canSubmit and data['error-packaging-data-confirmation'] %}Error: {% endif %}{% if isBasicTeamMember %}Ready for submission{% else %}Check and submit{% endif %} – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% if canSubmit and data['error-packaging-data-confirmation'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Confirm that the data you are submitting is accurate",
+            href: "#packaging-data-confirmation"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    {{ govukSummaryList({ rows: summaryRows }) }}
+
+    {% if not roleSet %}
+      {{ govukInsetText({
+        html: 'You need to set a role before you can submit packaging data in this prototype. Go to <a class="govuk-link" href="/v1-0-0">Who is using this service</a> and select Basic team member, Delegated person or Approved person.'
+      }) }}
+    {% elif isBasicTeamMember %}
+      <h2 class="govuk-heading-m">What happens next</h2>
+      <p class="govuk-body">You need to get an Approved or Delegated person from your organisation to sign in to Report packaging data and submit the file you've uploaded.</p>
+      <p class="govuk-body">
+        <a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a>
+      </p>
+    {% else %}
+      {{ govukWarningText({
+          text: "Your organisation may face enforcement action if the data you submit is inaccurate.",
+          iconFallbackText: "Warning"
+        }) }}
+
+        {{ govukCheckboxes({
+          name: "packaging-data-confirmation",
+          idPrefix: "packaging-data-confirmation",
+          errorMessage: {
+            text: "Confirm that the data you are submitting is accurate"
+          } if data['error-packaging-data-confirmation'] else false,
+          items: [
+            {
+              value: "confirmed",
+              text: "I confirm that the data I am submitting is accurate to the best of my knowledge.",
+              checked: data['packaging-data-confirmation'] === "confirmed"
+            }
+          ]
+        }) }}
+    {% endif %}
+{% endblock %}
+
+{% block formButton %}
+  {% if roleSet and not isBasicTeamMember %}
+    {{ govukButton({
+      text: buttonText,
+      preventDoubleClick: true,
+      type: "submit"
+    }) }}
+  {% endif %}
+{% endblock %}

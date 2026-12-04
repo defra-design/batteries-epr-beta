@@ -1,0 +1,32 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload-partner" %}
+{% set headingMode = "none" %}
+
+{% block pageTitle %}
+  Partner details uploaded – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+
+{{ govukNotificationBanner({
+      type: "success",
+      html: '<h3 class="govuk-notification-banner__heading">Partner details uploaded</h3><p class="govuk-body">partnerdetails1.csv</p>'
+    }) }}
+
+    <p class="govuk-body">If you think this is incorrect, <a class="govuk-link" href="resubmit-upload-partner">you can upload again</a>.</p>
+
+    <p class="govuk-body">To view or correct your uploaded files, select ‘continue’.</p>
+
+    {{ govukButton({
+      text: "Continue",
+      href: "resubmit-check"
+    }) }}
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body" }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = false %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Report packaging data – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+{% set pomStatus = data['pom-status'] %}
+{% set isResubmit = data['pom-resubmit'] %}
+{% set membersPrefix = "your members’ " if data['reg-is-cso'] else "" %}
+{% set periodLabel = data['pom-period-label'] %}
+{% set reportPeriod = data['report-period'] or data['period'] %}
+{% set awaitingRegulatorDecision = isResubmit and (reportPeriod in (data['submitted-periods'] or [])) and not (reportPeriod == data['pom-status-period'] and (pomStatus == "accepted" or pomStatus == "rejected")) %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if isResubmit %}
+    <h1 class="govuk-heading-xl">Resubmit {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
+
+      {% if awaitingRegulatorDecision %}
+      <p class="govuk-body">This packaging data is waiting for regulator approval.</p>
+      {% else %}
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__title-wrapper">
+          <h2 class="govuk-summary-card__title">File already submitted</h2>
+        </div>
+        <div class="govuk-summary-card__content">
+          <table class="govuk-table govuk-!-margin-bottom-0">
+            <thead class="govuk-table__head">
+              <tr class="govuk-table__row">
+                <th scope="col" class="govuk-table__header">File name</th>
+                <th scope="col" class="govuk-table__header">Date</th>
+                <th scope="col" class="govuk-table__header">Submitted by</th>
+              </tr>
+            </thead>
+            <tbody class="govuk-table__body">
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">packaging_data_example_file_v2.0 (3).csv</td>
+                <td class="govuk-table__cell">27 November 2024</td>
+                <td class="govuk-table__cell">Adele Smith</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {% endif %}
+      <p class="govuk-body">Uploading a new file will replace the file already submitted.</p>
+      <p class="govuk-body">You will need to pay a resubmission fee.</p>
+    {% else %}
+    <h1 class="govuk-heading-xl">Report {{ membersPrefix }}packaging data for {{ periodLabel }}</h1>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">Before you start</h2>
+    <p class="govuk-body">Read the guidance on:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://www.gov.uk/government/collections/extended-producer-responsibility-for-packaging" target="_blank" rel="noreferrer noopener">Extended producer responsibility for packaging guidance (opens in a new tab)</a></li>
+      <li><a class="govuk-link" href="https://www.gov.uk/guidance/prepare-your-packaging-data-file" target="_blank" rel="noreferrer noopener">how to build a CSV file to report your packaging data (opens in a new tab)</a></li>
+      <li><a class="govuk-link" href="https://www.legislation.gov.uk/uksi/2024/1332/contents" target="_blank" rel="noreferrer noopener">the Producer Responsibility Obligations (Packaging and Packaging Waste) Regulations 2024 (opens in a new tab)</a></li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Using an AI assistant</h2>
+    <p class="govuk-body">You can use an AI assistant to help you understand what to report and check your file. Give it the guidance listed.</p>
+    <p class="govuk-body">You’re still responsible for making sure your data is accurate, so check what it tells you against the guidance.</p>
+
+    {% if pomStatus == "accepted" and not isResubmit %}
+      {{ govukWarningText({
+        text: "You have accepted files. This does not mean the accepted data is correct or accurate. It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.",
+        iconFallbackText: "Warning"
+      }) }}
+    {% endif %}
+
+    {{ govukButton({
+      text: "Start now",
+      href: "/v1-0-0/producer/report-packaging/packaging-report-upload",
+      isStartButton: true
+    }) }}
+  </div>
+</div>
+
+<script>
+  // Clear upload-stage markers. Resubmit keeps pomResubmit so the upload
+  // journey ends on check-your-answers (Submit and pay) instead of the summary.
+  try {
+    sessionStorage.removeItem('pomRedirectAfterUpload')
+    {% if isResubmit %}
+    sessionStorage.setItem('pomResubmit', '1')
+    {% else %}
+    sessionStorage.removeItem('pomResubmit')
+    {% endif %}
+  } catch (e) {}
+</script>
+{% endblock %}

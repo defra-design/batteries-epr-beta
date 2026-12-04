@@ -1,0 +1,32 @@
+{% extends "layouts/v1-0-0.html" %}
+
+{% from "components/heading/macro.njk" import appHeading %}
+{% set showBackLink = true %}
+
+{% block pageTitle %}
+  Registration fees and payment – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ appHeading({
+      text: "Registration fees and payment",
+      caption: data['reg-caption'],
+      size: "l"
+    }) }}
+
+    <div class="govuk-inset-text">
+      This part of the service — viewing and paying your registration fee — is handled by the <strong>FSS team</strong>.
+    </div>
+
+    <p class="govuk-body">In the live service you would view your fee breakdown and pay here. For this prototype, fees and payment are owned by a different delivery team, so this step is not built into this journey.</p>
+
+    <p class="govuk-body">For now, you can continue as if the fee has been viewed and return to your registration steps.</p>
+
+    <a class="govuk-button" href="task-list-4" role="button" data-module="govuk-button">
+      Return to {{ data['reg-org-name'] }}
+    </a>
+  </div>
+</div>
+{% endblock %}

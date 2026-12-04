@@ -1,0 +1,75 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Declaration" %}
+{% set formAction = "files-submitted" %}
+{% set formId = "declaration-form" %}
+{% set buttonText = "Confirm and submit" %}
+{% set buttonClasses = "govuk-!-margin-top-4" %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  {% if data.declarationError %}Error: {% endif %}Declaration – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data.declarationError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Enter your full name",
+            href: "#full-name"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">By entering your name and submitting the files to the environmental regulator, you are confirming that: </p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>you can act on behalf of your organisation</li>
+      <li>the data you are submitting is accurate</li>
+    </ul>
+
+    <div class="govuk-form-group {% if data.declarationError %}govuk-form-group--error{% endif %}">
+        <label class="govuk-label govuk-label--m" for="full-name">
+          Enter your full name
+        </label>
+        {% if data.declarationError %}
+          <p id="full-name-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Enter your full name
+          </p>
+        {% endif %}
+        <input class="govuk-input {% if data.declarationError %}govuk-input--error{% endif %}" id="full-name" name="full-name" type="text" aria-describedby="{% if data.declarationError %}full-name-error{% endif %}">
+      </div>
+
+      <div class="govuk-warning-text">
+        <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+        <strong class="govuk-warning-text__text">
+          <span class="govuk-visually-hidden">Warning</span>
+          Your organisation may face enforcement action if the data is inaccurate
+        </strong>
+      </div>
+
+    <script>
+      document.getElementById('declaration-form').addEventListener('submit', function(e) {
+        var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+        if (!validationEnabled) return;
+        
+        var nameInput = document.getElementById('full-name');
+        if (!nameInput.value || nameInput.value.trim() === '') {
+          e.preventDefault();
+          window.location.href = '?declarationError=true';
+        }
+      });
+    </script>
+{% endblock %}
+
+{% block formButton %}
+  {{ govukButton({
+    text: buttonText,
+    preventDoubleClick: true,
+    classes: buttonClasses,
+    type: "submit"
+  }) }}
+{% endblock %}

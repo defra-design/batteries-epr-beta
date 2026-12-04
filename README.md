@@ -22,10 +22,10 @@ Then open http://localhost:3000.
 | Pages | `app/views/` (the web address matches the file: `/regulator/indicative-obligation/option-a-table` is `app/views/regulator/indicative-obligation/option-a-table.html`) |
 | Words and dummy figures for each page | `app/content/` (see "Add-ons") |
 | Answers a journey remembers | the kit's session data (`app/data/session-data-defaults.js` for starting values) |
-| Branching between pages | `app/routes.js`. Versions 4 and 5 have their own files in `app/routes/` (for example `v5.js` and `v5-decision.js`), called from `app/routes.js` |
+| Branching between pages | `app/routes.js`. Versions 4 and 5 have their own files in `app/routes/` (for example `v5.js` and `v5-decision.js`), called from `app/routes.js`. Producer packaging submission is `app/routes/v1-0-0.js`, mounted at `/v1-0-0` |
 | Dummy data | `app/data/`: the submissions (`pom-submissions.js`), one submission and its scheme (`pom-submission-details.js`), and members' figures (`member-figures.js`) |
 | Homepage | `app/views/index.html`: one section per area (Regulators, Compliance schemes, Treatment operators, Producers), each with a link to its page |
-| Area pages | `app/views/regulators.html` and so on: one sortable table of all the area's work, newest first. To add work, add it to the top of the list in the page |
+| Area pages | `app/views/regulators.html` and so on. Regulators: one sortable table of all the area's work, newest first. Producers: version cards (like the producer-responsibility-prototype home page). To add regulator work, add it to the top of the list on that page |
 | Patterns | `app/views/patterns.html`: patterns, components and experiments we're trying out, and a link to the regulator toolkit prototype, which we align with for regulator pages |
 | What's changed (change log) | One record per interaction design change in `app/data/changes/`, screenshots in `app/assets/images/changes/`. Run `npm run changes` to build the pages in `app/views/changes/` (don't edit those by hand). Shown at `/changes`. Content changes aren't recorded: they're in GitHub's history for `app/content/` |
 | Layout for the homepage, area pages, Patterns and What's changed (adds the menu: the service name, Patterns, What's changed) | `app/views/layouts/areas.html` |
@@ -41,6 +41,7 @@ version, with its date, status and Jira ticket.
 
 | Version | What | Pages | Words | Addresses start |
 |---|---|---|---|---|
+| Producers 1.0.0 | Packaging data submission (ported from producer-responsibility-prototype v1.0.1, labelled 1.0.0 here). Setup, dashboards and report packaging journey | `app/views/v1-0-0/`, layout `app/views/layouts/v1-0-0.html`, routes `app/routes/v1-0-0.js` | words stay in the pages (not yet in `app/content/`) | `/v1-0-0` |
 | 3 | The placed on the market submissions journey, as played back on 16 November 2026 (EB-324 to EB-326) | `app/views/regulator/pom-submissions/` and `app/views/regulator/pom-submission/` | `app/content/regulator/` | `/regulator/pom-submissions/latest-quarter`, `/regulator/pom-submissions/brief/` |
 | 3B | An alternative to version 3: every quarter on one list, and a fuller submission page. Was called "full" (version 3 was "brief") | the same folders as version 3 (`all-submissions.html`, `full.html`) | `app/content/regulator/` (the `-full` files) | `/regulator/pom-submissions/all-submissions`, `/regulator/pom-submissions/full/` |
 | 4 | EB-366 and EB-367: checking a member's figures, and the journey to them. A copy of version 3, with one link per row on the list, the flags first on the submission, and two new pages: member figures (every member, with their biggest change by chemistry) and one member (their details, flags and figures by chemistry) | `app/views/regulator/v4/` | `app/content/regulator/v4/` | `/regulator/pom-submissions/v4` |
@@ -140,6 +141,14 @@ developers should build, and the ones that only make the prototype work.
 - **To remove:** remove the `app-filters` wrapper and the style: the dropdowns and button then stack, one under the other
 
 ### Prototype only: developers, don't build these
+
+#### Producer v1.0.0 packaging data submission
+
+- **What it does:** the producer (and compliance scheme) packaging data submission journey, including the prototype setup page, account home variants, report packaging upload flow, and CSV download templates. Listed on `/producers`
+- **Why:** ported from producer-responsibility-prototype v1.0.1 and labelled 1.0.0 here, so batteries beta can use the CDP migration baseline without changing that other prototype
+- **Where:** `app/views/v1-0-0/`, `app/views/layouts/v1-0-0.html`, `app/views/layouts/form.html`, `app/views/components/heading/`, `app/views/components/return-to-epr/`, `app/routes/v1-0-0.js` (mounted from `app/routes.js`), `app/assets/sass/_producer-v1-0-0.scss`, `app/assets/javascripts/v1-0-0-loading.js` and the registration loading scripts, `app/assets/downloads/` (CSV templates and check-results files), `app/assets/images/spinner.gif` (and payment card images)
+- **Added by:** ported for Marie, December 2026
+- **To remove:** delete those, remove the import in `application.scss` and the `router.use('/v1-0-0', …)` line in `app/routes.js`, and remove the version card from `app/views/producers.html`
 
 #### Words-only content files
 

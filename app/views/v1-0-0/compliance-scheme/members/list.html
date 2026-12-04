@@ -1,0 +1,66 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/compliance-scheme/dashboard" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  Scheme members – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Scheme members for {{ schemeName }}</h1>
+
+    <div class="govuk-inset-text">
+      <p class="govuk-body govuk-!-margin-bottom-1">Your account is linked to {{ totalLinked }} member{{ "s" if totalLinked != 1 }}.</p>
+      <div class="govuk-hint govuk-!-margin-bottom-0">Last updated: 2 December 2025</div>
+    </div>
+
+    <form method="get" action="/v1-0-0/compliance-scheme/members">
+      <div style="display: flex; align-items: flex-end; gap: 0.5rem;">
+        <div style="flex: 1 1 auto;">
+          {{ govukInput({
+            label: { text: "Search by organisation name or ID", classes: "govuk-label--s" },
+            hint: { text: "For example, Acme Ltd or 123 456" },
+            id: "q",
+            name: "q",
+            value: searchQuery,
+            formGroup: { classes: "govuk-!-margin-bottom-0" }
+          }) }}
+        </div>
+        {{ govukButton({ text: "Search", classes: "govuk-!-margin-bottom-0" }) }}
+      </div>
+    </form>
+
+    <p class="govuk-body govuk-!-margin-top-6"><strong>{{ members.length }}</strong> result{{ "s" if members.length != 1 }}</p>
+
+    {% if members.length %}
+      <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">Organisation name</th>
+            <th scope="col" class="govuk-table__header">Organisation ID</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for m in members %}
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">
+              <a class="govuk-link" href="/v1-0-0/compliance-scheme/members/{{ m.id }}">{{ m.name }}</a>
+            </td>
+            <td class="govuk-table__cell">{{ m.orgId }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="govuk-body">No members match your search.</p>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

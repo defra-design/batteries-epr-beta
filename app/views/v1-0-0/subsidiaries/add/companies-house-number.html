@@ -1,0 +1,28 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/subsidiaries" %}
+{% set headingMode = "legend" %}
+{% set formAction = "confirm" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% block pageTitle %}
+  What is the Companies House number of the organisation? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukInput({
+        label: {
+          text: "What is the Companies House number of the organisation?",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        hint: { text: "This is also known as their company registration number. It should be 8 characters, for example: 01234567 or AC123456." },
+        id: "subsidiary-companies-house-number",
+        name: "subsidiary-companies-house-number",
+        classes: "govuk-input--width-10"
+      }) }}
+
+      <p class="govuk-body"><a class="govuk-link" href="https://find-and-update.company-information.service.gov.uk/" target="_blank" rel="noreferrer noopener">Find Companies House number (opens in a new tab)</a></p>
+{% endblock %}

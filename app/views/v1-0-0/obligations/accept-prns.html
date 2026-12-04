@@ -1,0 +1,92 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/view" %}
+{% set obYear = data['ob-year'] or "2026" %}
+{% set heading %}Accept or reject PRNs and PERNs for {{ obYear }}{% endset %}
+{% set headingSize = "xl" %}
+{% set contentColumn = "full" %}
+{% set formAction = "/v1-0-0/obligations/check-selection" %}
+{% set buttonText = "Accept selected PRNs and PERNs" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+
+{% block pageTitle %}
+  Accept or reject PRNs and PERNs for {{ obYear }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+    <p class="govuk-body">Select the PRNs or PERNs you want to accept. You can also review each one by opening it and selecting 'accept' or 'reject'.</p>
+
+    <div class="govuk-button-group govuk-!-margin-bottom-4" style="align-items: flex-end;">
+      <div class="govuk-form-group govuk-!-margin-bottom-0">
+        <label class="govuk-label" for="sort-by">Sort by</label>
+        <select class="govuk-select" id="sort-by" name="sort-by">
+          <option selected>Date issued (newest first)</option>
+          <option>Date issued (oldest first)</option>
+          <option>Tonnage</option>
+        </select>
+      </div>
+      <div class="govuk-form-group govuk-!-margin-bottom-0">
+        <label class="govuk-label" for="filter-by">Filter by</label>
+        <select class="govuk-select" id="filter-by" name="filter-by">
+          <option selected>All materials</option>
+          <option>Paper and board</option>
+          <option>Plastic</option>
+        </select>
+      </div>
+      <a class="govuk-link" href="/v1-0-0/obligations/accept-prns">Clear filter</a>
+    </div>
+
+    <table class="govuk-table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header"><span class="govuk-visually-hidden">Select</span></th>
+            <th scope="col" class="govuk-table__header">PRN or PERN number</th>
+            <th scope="col" class="govuk-table__header">Material</th>
+            <th scope="col" class="govuk-table__header">Date issued</th>
+            <th scope="col" class="govuk-table__header">December waste</th>
+            <th scope="col" class="govuk-table__header">Issued by</th>
+            <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage</th>
+            <th scope="col" class="govuk-table__header">Issuer note</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">
+              <div class="govuk-checkboxes__item govuk-checkboxes--small govuk-!-margin-bottom-0">
+                <input class="govuk-checkboxes__input" id="sel-1" name="selected" type="checkbox" value="DWPRN202612">
+                <label class="govuk-label govuk-checkboxes__label" for="sel-1"><span class="govuk-visually-hidden">Select DWPRN202612</span></label>
+              </div>
+            </td>
+            <td class="govuk-table__cell">
+              <a class="govuk-link" href="/v1-0-0/obligations/prn-december">DWPRN202612</a><br>
+              {{ govukTag({ text: "Can be accepted towards 2026 or 2027", classes: "govuk-tag--blue" }) }}
+            </td>
+            <td class="govuk-table__cell">Paper and board</td>
+            <td class="govuk-table__cell">20 Dec 2026</td>
+            <td class="govuk-table__cell">Yes</td>
+            <td class="govuk-table__cell">XYZ Reprocessing</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">170</td>
+            <td class="govuk-table__cell">Ref 345678F</td>
+          </tr>
+          <tr class="govuk-table__row">
+            <td class="govuk-table__cell">
+              <div class="govuk-checkboxes__item govuk-checkboxes--small govuk-!-margin-bottom-0">
+                <input class="govuk-checkboxes__input" id="sel-2" name="selected" type="checkbox" value="STDPRN202611">
+                <label class="govuk-label govuk-checkboxes__label" for="sel-2"><span class="govuk-visually-hidden">Select STDPRN202611</span></label>
+              </div>
+            </td>
+            <td class="govuk-table__cell"><a class="govuk-link" href="/v1-0-0/obligations/prn-standard">STDPRN202611</a></td>
+            <td class="govuk-table__cell">Paper and board</td>
+            <td class="govuk-table__cell">19 Nov 2026</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">XYZ Reprocessing</td>
+            <td class="govuk-table__cell govuk-table__cell--numeric">50</td>
+            <td class="govuk-table__cell">Purchase order number 34XFY68</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="govuk-body govuk-!-text-align-right">Showing 1 to 2 of 2</p>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/notification-banner/macro.njk" import govukNotificationBanner %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{% block pageTitle %}
+  Awaiting payment – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% set feeAmount = "£512.00" if data['reg-is-cso'] else "£807.00" %}
+{% set bannerHtml %}
+  <h2 class="govuk-notification-banner__heading">You need to ask someone to pay the resubmission fee.</h2>
+  <p class="govuk-body">Your packaging data file will not be reviewed by the regulator until the fee has been paid.</p>
+{% endset %}
+
+{{ govukNotificationBanner({
+      type: "success",
+      disableAutoFocus: true,
+      titleText: "Packaging data submitted",
+      titleHeadingLevel: "1",
+      html: bannerHtml
+    }) }}
+
+    {{ govukTaskList({
+      idPrefix: "awaiting-payment",
+      items: [
+        {
+          title: { text: "Packaging data upload" },
+          status: { tag: { text: "Ready", classes: "govuk-tag--blue" } }
+        },
+        {
+          title: { text: "Resubmission fee" },
+          status: { tag: { text: "Awaiting payment", classes: "govuk-tag--yellow" } }
+        }
+      ]
+    }) }}
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle }) }}
+{% endblock %}
+
+{% block formButton %}{% endblock %}

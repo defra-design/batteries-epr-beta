@@ -1,0 +1,67 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging" %}
+{% set heading = "You do not need to resubmit" %}
+{% set headingSize = "xl" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  You do not need to resubmit – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Your packaging data was accepted by the environmental regulator.</p>
+    <p class="govuk-body">You do not need to resubmit packaging data.</p>
+
+    {{ govukWarningText({
+      text: "It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h2 class="govuk-summary-card__title">File already submitted</h2>
+      </div>
+      <div class="govuk-summary-card__content">
+        <table class="govuk-table govuk-!-margin-bottom-0">
+          <thead class="govuk-table__head">
+            <tr class="govuk-table__row">
+              <th scope="col" class="govuk-table__header">File name</th>
+              <th scope="col" class="govuk-table__header">Date and time submitted</th>
+              <th scope="col" class="govuk-table__header">Submitted by</th>
+            </tr>
+          </thead>
+          <tbody class="govuk-table__body">
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">packaging_data_example_file_v2.0 (5).csv</td>
+              <td class="govuk-table__cell">28 November 2024, 11:37am</td>
+              <td class="govuk-table__cell">Tom Bond</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">If your circumstances change</h2>
+    <p class="govuk-body">You can upload a new file and submit to the environmental regulator. This will replace the last packaging data file that you submitted.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "Continue", href: "/v1-0-0/producer/report-packaging/packaging-report-upload?resubmit=1" }) }}
+      <a class="govuk-link" href="/v1-0-0/producer/report-packaging">Cancel</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // "Continue" starts a replacement upload — show the full journey and
+  // check-your-answers (with Submit and pay) at the end.
+  try {
+    sessionStorage.removeItem('pomRedirectAfterUpload')
+    sessionStorage.setItem('pomResubmit', '1')
+  } catch (e) {}
+</script>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

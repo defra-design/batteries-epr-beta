@@ -1,0 +1,65 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/tabs/macro.njk" import govukTabs %}
+
+{% block pageTitle %}
+  You’ve received an email – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">You’ve received an email</h1>
+    <p class="govuk-body">The environmental regulator has reviewed your packaging data. Use the tabs to see each email. Sign in to your account to continue.</p>
+
+    {% set acceptedEmail %}
+      <span class="govuk-caption-m">Department for Environment, Food &amp; Rural Affairs</span>
+      <h2 class="govuk-heading-m">Your packaging data submission has been accepted</h2>
+      <p class="govuk-body">Dear Tom Bond,</p>
+      <p class="govuk-body">Your organisation number is: 100 220</p>
+      <p class="govuk-body">The environmental regulator has accepted your packaging data submission for the following period:</p>
+      <p class="govuk-body">{{ data['pom-status-period-label'] or "July to December 2025" }}</p>
+      <p class="govuk-body">This does not mean the data is correct or accurate. It is your responsibility to make sure you submit correct, accurate data. An approved person or their delegate must verify an organisation’s data.</p>
+      <h3 class="govuk-heading-s">What happens next</h3>
+      <p class="govuk-body">You must resubmit your data if:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>something changes</li>
+        <li>you’ve submitted inaccurate or incorrect data</li>
+      </ul>
+      <p class="govuk-body">You may have to resubmit your data if the environmental regulator finds you’ve submitted inaccurate or incorrect data.</p>
+      <p class="govuk-body">Your fees may change if you have to resubmit your data.</p>
+      <p class="govuk-body">Regards,<br>The Department for Environment, Food and Rural Affairs</p>
+    {% endset %}
+
+    {% set feeEmail %}
+      <span class="govuk-caption-m">PackUK — scheme administrator</span>
+      <h2 class="govuk-heading-m">Your packaging waste disposal fee is due for payment</h2>
+      <p class="govuk-body">Dear Tom Bond,</p>
+      <p class="govuk-body">Your organisation number is: 100 220</p>
+      <p class="govuk-body">Your Notice of Liability (invoice) for your packaging waste disposal fee is now available.</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>Invoice number: 011025/1</li>
+        <li>Amount due: £1,269,554.58</li>
+        <li>Payment is due by: 20 November 2025</li>
+      </ul>
+      <h3 class="govuk-heading-s">What happens next</h3>
+      <p class="govuk-body">Sign in to your account to view your invoice and make a payment.</p>
+      <p class="govuk-body">You can pay by bank transfer, or set up a Direct Debit to pay in instalments.</p>
+      <p class="govuk-body">You may face enforcement action if you do not pay by the due date.</p>
+      <p class="govuk-body">Regards,<br>PackUK, on behalf of the Department for Environment, Food and Rural Affairs</p>
+    {% endset %}
+
+    {{ govukTabs({
+      items: [
+        { label: "Submission accepted", id: "email-accepted", panel: { html: acceptedEmail } },
+        { label: "Disposal fee due", id: "email-fee", panel: { html: feeEmail } }
+      ]
+    }) }}
+
+    {{ govukButton({ text: "Sign in to your account", href: "/v1-0-0/sign-in" }) }}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+  Your file cannot be processed – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{# Warnings follow the prototype setup toggle, unless ?advisories=none or ?advisories=show overrides this request. #}
+{% set hasAdvisories = data['pom-show-data-file-warnings'] %}
+{% set csvFilename = '2026-packaging-data.csv' %}
+{# Number shown in the error summary (defaults to 8, override with ?errors=N). #}
+{% set errorCount = (data['sim-error-types'] or 8) | int %}
+
+{% include version ~ "/includes/report-period-caption.njk" %}
+<h1 class="govuk-heading-l" id="check-packaging-data-heading">File cannot be uploaded</h1>
+
+<p class="govuk-body">We checked your file and found:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>3 errors that you must fix before you can upload your file</li>
+      {% if hasAdvisories %}
+      <li>12 warnings that you should check, but do not stop you uploading your file</li>
+      {% endif %}
+    </ul>
+     <h2 class="govuk-heading-m">What you need to do</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li><a class="govuk-link" href="/public/downloads/pom_submission_error_report.csv" download>Download check results file (<abbr title="comma-separated values">CSV</abbr>, 11<abbr title="Kilobyte">KB</abbr>)</a> It lists each error and warning, and shows where it is in your file.</li>
+      <li>Fix the errors. You cannot upload a file that contains errors.</li>
+      {% if hasAdvisories %}
+      <li>Check any warnings. They show values that might be wrong. You can still upload your file if you decide they're correct.</li>
+      {% endif %}
+      <li><a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a> and upload a correct file.</li>
+    </ol>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Pay online through GOV.UK" %}
+{% set formAction = "payment-card-details" %}
+{% set buttonText = "Pay online now" %}
+
+{% block pageTitle %}
+  Pay online – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Pay the registration fee of <strong>£8,290.00 </strong> direct using the GOV.UK secure payments service.</p>
+<p class="govuk-body">Your application payment reference:
+  <strong>222019EFGF</strong>
+</p>
+<p class="govuk-body">
+  <a href="task-list-4" class="govuk-link">View registration steps</a>
+</p>
+{% endblock %}

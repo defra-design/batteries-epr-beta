@@ -1,0 +1,196 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Enter payment details" %}
+{% set formAction = "confirm-payment" %}
+
+{% block pageTitle %}
+  Enter payment details – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukInsetText({
+      html: '<h2 class="govuk-heading-m">Payment summary</h2>
+        <p class="govuk-body">' + data["reg-org-name"] + '<br>Application payment reference: <strong>222019EFGF</strong></p>
+        <p class="govuk-body">Total amount:<br><span class="govuk-heading-m govuk-!-margin-bottom-0">£8,290.00</span></p>'
+    }) }}
+
+    <h2 class="govuk-heading-m">Pay with Apple Pay</h2>
+    {{ govukButton({
+      text: "Apple Pay",
+      classes: "govuk-button--secondary",
+      attributes: {
+        style: "background-color: #000000; color: #ffffff;"
+      }
+    }) }}
+
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
+    <p class="govuk-body govuk-!-text-align-centre govuk-!-margin-top-4 govuk-!-margin-bottom-4">or</p>
+    <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible govuk-!-margin-bottom-6">
+
+    <h2 class="govuk-heading-m">Enter card details</h2>
+
+    {{ govukInput({
+        label: {
+          text: "Card number"
+        },
+        id: "card-number",
+        name: "card-number",
+        classes: "govuk-input--width-20",
+        autocomplete: "cc-number",
+        inputmode: "numeric",
+        pattern: "[0-9]*"
+      }) }}
+
+      <img src="/public/images/accepted-cards.png" alt="cards accepted" width="160" class="govuk-!-margin-top-0">
+      <p class="govuk-hint govuk-!-margin-bottom-6">Accepted credit and debit card types</p>
+
+      <fieldset class="govuk-fieldset" role="group" aria-describedby="expiry-date-hint">
+        <legend class="govuk-fieldset__legend">
+          Expiry date
+        </legend>
+        <div id="expiry-date-hint" class="govuk-hint">
+          For example, 10/25
+        </div>
+        <div class="govuk-date-input" id="expiry-date">
+          <div class="govuk-date-input__item">
+            {{ govukInput({
+              label: {
+                text: "Month"
+              },
+              id: "expiry-month",
+              name: "expiry-month",
+              classes: "govuk-input--width-2 govuk-date-input__input",
+              autocomplete: "cc-exp-month",
+              inputmode: "numeric",
+              pattern: "[0-9]*"
+            }) }}
+          </div>
+          <div class="govuk-date-input__item">
+            {{ govukInput({
+              label: {
+                text: "Year"
+              },
+              id: "expiry-year",
+              name: "expiry-year",
+              classes: "govuk-input--width-2 govuk-date-input__input",
+              autocomplete: "cc-exp-year",
+              inputmode: "numeric",
+              pattern: "[0-9]*"
+            }) }}
+          </div>
+        </div>
+      </fieldset>
+
+      {{ govukInput({
+        label: {
+          text: "Name on card"
+        },
+        id: "card-name",
+        name: "card-name",
+        classes: "govuk-input--width-30",
+        autocomplete: "cc-name",
+        value: "Sam Fisher"
+      }) }}
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="security-code">
+          Card security code
+        </label>
+        <div id="security-code-hint" class="govuk-hint">
+          The last 3 digits on the back of the card
+        </div>
+        <div style="display: flex; align-items: center; gap: 15px;">
+          <input class="govuk-input govuk-input--width-3" id="security-code" name="security-code" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="cc-csc" aria-describedby="security-code-hint">
+          <img src="/public/images/security-code.png" alt="The security code is on the back of the card" width="85">
+        </div>
+      </div>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-l">Billing address</h2>
+
+      {{ govukSelect({
+        id: "country",
+        name: "country",
+        label: {
+          text: "Country"
+        },
+        items: [
+          { value: "", text: "Select a country" },
+          { value: "england", text: "England" },
+          { value: "northern-ireland", text: "Northern Ireland" },
+          { value: "scotland", text: "Scotland" },
+          { value: "wales", text: "Wales" }
+        ]
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Building number or name and street"
+        },
+        id: "address-line-1",
+        name: "address-line-1",
+        classes: "govuk-!-margin-bottom-2",
+        autocomplete: "address-line1",
+        value: "2A BAILEY HOUSE"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Address line 2 (optional)",
+          classes: "govuk-visually-hidden"
+        },
+        id: "address-line-2",
+        name: "address-line-2",
+        autocomplete: "address-line2",
+        value: "BAILEY ROAD"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Town or city"
+        },
+        id: "address-town",
+        name: "address-town",
+        classes: "govuk-input--width-20",
+        autocomplete: "address-level2",
+        value: "Bristol"
+      }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Postcode"
+        },
+        id: "address-postcode",
+        name: "address-postcode",
+        classes: "govuk-input--width-10",
+        autocomplete: "postal-code",
+        value: "BS2 1PP"
+      }) }}
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-l">Payment contact details</h2>
+
+      <p class="govuk-body">We will send your payment confirmation here</p>
+
+      {{ govukInput({
+        label: {
+          text: "Email address"
+        },
+        id: "email",
+        name: "email",
+        type: "email",
+        classes: "govuk-input--width-20",
+        autocomplete: "email",
+        spellcheck: false,
+        value: "sam.fisher@email.com"
+      }) }}
+
+      <p class="govuk-body">
+      <a class="govuk-link" href="how-to-pay">
+        Cancel payment
+      </a>
+    </p>
+{% endblock %}

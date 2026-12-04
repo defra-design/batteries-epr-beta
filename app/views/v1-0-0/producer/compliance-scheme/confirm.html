@@ -1,0 +1,20 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/compliance-scheme/name" %}
+{% set heading = "Confirm your choice of compliance scheme" %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-0/producer/compliance-scheme/confirm" %}
+{% set buttonText = "Confirm" %}
+
+
+{% set schemeName = data['compliance-scheme-name'] if data['compliance-scheme-name'] else "your compliance scheme" %}
+
+{% block pageTitle %}
+  Confirm your choice of compliance scheme – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">You told us you’ll be using <strong>{{ schemeName }}</strong> as your compliance scheme.</p>
+    <p class="govuk-body">If you selected the wrong compliance scheme, <a class="govuk-link" href="/v1-0-0/producer/compliance-scheme/name">you can go back and change it</a>.</p>
+
+{% endblock %}

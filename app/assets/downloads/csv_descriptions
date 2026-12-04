@@ -1,0 +1,24 @@
+field_name,description
+organisation_id,Internal unique identifier for an organisation used within the EPR reporting system (not a public identifier).
+organisation_name,The legal name of the organisation as registered with Companies House or equivalent authority.
+trading_name,The trading or brand name used by the organisation in commercial operations (distinct from the legal name).
+companies_house_number,The official company number assigned by Companies House to UK-registered companies.
+home_nation_code,Code representing the UK home nation of the organisation (England, Scotland, Wales, Northern Ireland) according to GOV.UK administrative geography.
+main_activity_sic,The Standard Industrial Classification (SIC) code indicating the primary business activity, as defined by the UK SIC 2007 system on GOV.UK.
+organisation_type_code,Code representing the type of organisation (e.g., company, partnership, charity) based on GOV.UK company type classifications.
+organisation_sub_type_code,Further classification of organisation type, aligned with GOV.UK company subtype descriptions where applicable.
+subsidiary_id,Internal identifier for a subsidiary entity within the organisation structure.
+parent_child,Indicator showing whether the organisation is a parent or child company within a group structure (not provided by Companies House but used internally).
+franchisee_licensee_tenant,Flag indicating whether the reporting entity acts as a franchisee, licensee, or tenant under EPR guidance.
+nation_code,Code indicating the UK nation applicable to a subsidiary, aligned with ONS/GOV.UK geography.
+partner_first_name,Given name of an authorised partner or contact person for EPR reporting (not publicly available data).
+partner_last_name,Surname of an authorised partner or contact person for EPR reporting (not publicly available data).
+partner_phone_number,Contact telephone number for the authorised partner for EPR compliance.
+partner_email,Email address for the authorised partner for EPR compliance.
+brand_name,Name of a brand sold, imported, or produced by the organisation, as required under EPR packaging reporting guidance.
+material_type,Type of packaging material (e.g., plastic, paper, metal) based on GOV.UK EPR packaging material categories.
+packaging_category,Category of packaging (e.g., primary, secondary, shipment) as defined in UK EPR packaging guidance.
+waste_type,Type of waste stream created (e.g., household, non-household, street bin) according to EPR legislation.
+recycled_content_pct,Percentage of recycled content within the packaging material, following GOV.UK packaging recyclability rules.
+weight_kg,Weight of the packaging material placed on the market in kilograms, as required for EPR data returns.
+units,Number of packaging items placed on the market, as required under EPR reporting rules.

@@ -13,6 +13,10 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 // regulator pages. See _defra-internal.scss
 @import "defra-internal";
 
+// Add-on: producer v1.0.0 packaging data submission (header, headings,
+// dashboard task tables). See _producer-v1-0-0.scss
+@import "producer-v1-0-0";
+
 // Add extra styles here
 
 // Add-on: record a change. A border round the screenshots on change records

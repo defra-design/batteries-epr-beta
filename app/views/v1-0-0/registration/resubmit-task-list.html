@@ -1,0 +1,41 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-start" %}
+
+{% block pageTitle %}
+  {{ data['reg-org-name'] }} data resubmission – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block content %}
+{% from "govuk/components/task-list/macro.njk" import govukTaskList %}
+{% from "components/return-to-epr/macro.njk" import appReturnToEpr %}
+
+{% set updated = data['resub-updated'] %}
+
+{% if updated %}
+  {# Registration data is updated automatically, so the first task is Completed and the
+     fee and submit tasks are now available. #}
+  {% set updateTask = { title: { text: "Update registration details" }, status: { text: "Completed" } } %}
+  {% set feesTask = { title: { text: "View and pay fees if required" }, href: "reg-fee", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+  {% set submitTask = { title: { text: "Submit amended data" }, href: "submit-registration", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+{% else %}
+  {% set updateTask = { title: { text: "Update registration details" }, href: "resubmit-upload", status: { tag: { text: "Not started", classes: "govuk-tag--blue" } } } %}
+  {% set feesTask = { title: { text: "View and pay fees if required" }, status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } } } %}
+  {% set submitTask = { title: { text: "Submit amended data" }, status: { tag: { text: "Cannot start yet", classes: "govuk-tag--grey" } } } %}
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ data['reg-org-name'] }} data resubmission</h1>
+
+    <h2 class="govuk-heading-m">Registration steps</h2>
+
+    {{ govukTaskList({
+      idPrefix: "resubmit",
+      items: [ updateTask, feesTask, submitTask ]
+    }) }}
+
+    {{ appReturnToEpr({ href: homeUrl, pageTitle: homePageTitle, classes: "govuk-body govuk-!-margin-top-6" }) }}
+  </div>
+</div>
+{% endblock %}

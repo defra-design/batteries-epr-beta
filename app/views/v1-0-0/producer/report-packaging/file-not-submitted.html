@@ -1,0 +1,15 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set heading = "File not uploaded" %}
+{% set caption = data['pom-caption'] %}
+
+{% block pageTitle %}
+  File not submitted – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+    <p class="govuk-body">Your packaging data has not been uploaded to the regulator.</p>
+    <p class="govuk-body"><a class="govuk-link" href="{{ homeUrl }}">Return to {{ homePageTitle }}</a> to upload your file.</p>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

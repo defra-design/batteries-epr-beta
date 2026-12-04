@@ -1,0 +1,102 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/obligations/view" %}
+
+{% from "govuk/components/tag/macro.njk" import govukTag %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% block pageTitle %}
+  Search PRNs and PERNs – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+{% macro statusTag(s) %}
+  {%- if s == "Accepted" -%}{{ govukTag({ text: "Accepted", classes: "govuk-tag--green" }) }}
+  {%- elif s == "Rejected" -%}{{ govukTag({ text: "Rejected", classes: "govuk-tag--red" }) }}
+  {%- else -%}{{ govukTag({ text: "Awaiting acceptance", classes: "govuk-tag--grey" }) }}{%- endif -%}
+{% endmacro %}
+
+{% set rows = [
+  { prn: "STDPRN202701", mat: "Paper and board", date: "2 Jan 2027", dec: "No", by: "XYZ Reprocessing", t: "170", s: "Awaiting acceptance" },
+  { prn: "STDPRN202701", mat: "Paper and board", date: "2 Jan 2027", dec: "No", by: "XYZ Reprocessing", t: "170", s: "Accepted" },
+  { prn: "STDPRN202701", mat: "Paper and board", date: "2 Jan 2027", dec: "No", by: "XYZ Reprocessing", t: "170", s: "Rejected" },
+  { prn: "DWPRN202612", mat: "Paper and board", date: "20 Dec 2026", dec: "Yes", by: "XYZ Reprocessing", t: "170", s: "Awaiting acceptance" },
+  { prn: "DWPRN202612", mat: "Paper and board", date: "20 Dec 2026", dec: "Yes", by: "XYZ Reprocessing", t: "170", s: "Accepted" },
+  { prn: "STDPRN202611", mat: "Paper and board", date: "19 Nov 2026", dec: "No", by: "Maloney Materials Ltd.", t: "170", s: "Awaiting acceptance" },
+  { prn: "PR2689913", mat: "Paper and board", date: "18 Feb 2026", dec: "No", by: "Nish and Kash Recycling", t: "500", s: "Accepted" },
+  { prn: "EX2498831", mat: "Aluminium", date: "11 Jan 2026", dec: "No", by: "Shabbir Exports PLC.", t: "3,000", s: "Rejected" }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Search PRNs and PERNs</h1>
+
+    <div style="background: #f3f2f1; padding: 20px 20px 10px; margin-bottom: 30px;">
+      <form method="get" action="/v1-0-0/obligations/search">
+        {{ govukInput({
+          label: { text: "Enter PRN or PERN number, or the name of the reprocessor or exporter." },
+          id: "prn-q", name: "prn-q", value: data['prn-q'],
+          formGroup: { classes: "govuk-!-margin-bottom-3" }
+        }) }}
+        <div class="govuk-button-group govuk-!-margin-bottom-2" style="align-items:flex-end;">
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label" for="status">Status</label>
+            <select class="govuk-select" id="status" name="status"><option selected>All statuses</option><option>Awaiting acceptance</option><option>Accepted</option><option>Rejected</option></select>
+          </div>
+          <div class="govuk-form-group govuk-!-margin-bottom-0">
+            <label class="govuk-label" for="year">Year</label>
+            <select class="govuk-select" id="year" name="year"><option selected>All years</option><option>2027</option><option>2026</option><option>2025</option></select>
+          </div>
+          <div class="govuk-checkboxes__item govuk-checkboxes--small govuk-!-margin-bottom-2">
+            <input class="govuk-checkboxes__input" id="dec-waste" name="dec-waste" type="checkbox" value="yes">
+            <label class="govuk-label govuk-checkboxes__label" for="dec-waste">December waste</label>
+          </div>
+        </div>
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Search", classes: "govuk-button--secondary govuk-!-margin-bottom-0" }) }}
+          <a class="govuk-link" href="/v1-0-0/obligations/search">Clear filters</a>
+        </div>
+      </form>
+    </div>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">PRN or PERN number</th>
+          <th scope="col" class="govuk-table__header">Material</th>
+          <th scope="col" class="govuk-table__header">Date issued</th>
+          <th scope="col" class="govuk-table__header">December waste?</th>
+          <th scope="col" class="govuk-table__header">Issued by</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Tonnage</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for r in rows %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">{{ r.prn }}</a></td>
+          <td class="govuk-table__cell">{{ r.mat }}</td>
+          <td class="govuk-table__cell">{{ r.date }}</td>
+          <td class="govuk-table__cell">{{ r.dec }}</td>
+          <td class="govuk-table__cell">{{ r.by }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ r.t }}</td>
+          <td class="govuk-table__cell">{{ statusTag(r.s) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <nav class="govuk-pagination" role="navigation" aria-label="Pagination">
+      <ul class="govuk-pagination__list">
+        <li class="govuk-pagination__item govuk-pagination__item--current"><a class="govuk-link govuk-pagination__link" href="#" aria-current="page">1</a></li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">2</a></li>
+        <li class="govuk-pagination__item govuk-pagination__item--ellipsis">⋯</li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">6</a></li>
+      </ul>
+      <div class="govuk-pagination__next"><a class="govuk-link govuk-pagination__link" href="#"><span class="govuk-pagination__link-title">Next</span></a></div>
+    </nav>
+    <p class="govuk-body govuk-!-text-align-right">Showing 1 to 10 of 52</p>
+  </div>
+</div>
+{% endblock %}

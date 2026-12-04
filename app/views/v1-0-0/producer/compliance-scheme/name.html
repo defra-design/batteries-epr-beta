@@ -1,0 +1,47 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/compliance-scheme/using" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-0/producer/compliance-scheme/name" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% block pageTitle %}
+  What is the name of the compliance scheme you’re using? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set schemes = [
+  "Beyondly", "Beyondly (NIEA)", "Biffpack", "BiffPack (NIEA)",
+  "Co2 Compliance (NIEA)", "Co2 Compliance (SEPA)", "Comply with Clarity", "Comply with Clarity (NIEA)",
+  "ComplyPak", "ComplyPak (NIEA)", "Ecosurety (EA)", "Ecosurety (NIEA)", "Ecosurety Scotland (SEPA)",
+  "Enpack", "ERP (NIEA)", "ERP UK Ltd", "Ethical Compliance",
+  "Kite Environmental Solutions", "Kite Environmental Solutions (NIEA)", "Leafpak", "Leafpak (NIEA)",
+  "Paperpak", "Paperpak (NIEA)", "Pennine-Pack", "Pennine-Pack (Northern Ireland Environment Agency)",
+  "Recycle Wales (NRW)", "Recycling Lives Compliance Services", "Recycling Lives Compliance Services (NIEA)",
+  "Scotpak (SEPA)", "Smart Comply (EA)", "Smart Comply (NIEA)", "Valpak", "Valpak (NIEA)",
+  "Valpak Scotland Ltd (SEPA)", "Veolia (SEPA)", "Wastepack (EA)", "Wastepack GB (SEPA)", "Wastepack UK (NIEA)"
+] %}
+{% set items = [] %}
+{% for s in schemes %}
+  {% set items = (items.push({ value: s, text: s, checked: true if data['compliance-scheme-name'] === s }), items) %}
+{% endfor %}
+
+{% set notListedHtml %}
+  <p class="govuk-body">If your compliance scheme is not listed, it may be because it is not on the public register.</p>
+  <p class="govuk-body">You must work with a compliance scheme that’s on the public register.</p>
+{% endset %}
+
+{{ govukRadios({
+  name: "compliance-scheme-name",
+  fieldset: {
+    legend: { text: "What is the name of the compliance scheme you’re using?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+  },
+  items: items
+}) }}
+
+{{ govukDetails({ summaryText: "My compliance scheme is not listed", html: notListedHtml }) }}
+{% endblock %}

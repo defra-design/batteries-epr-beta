@@ -1,0 +1,29 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/resub-how-to-pay" %}
+{% set heading = "Pay by bank transfer (BACS)" %}
+{% set formAction = "/v1-0-0/producer/report-packaging/resub-pay-bank-answer" %}
+
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+
+{% block pageTitle %}
+  Pay by bank transfer – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Pay <strong>{{ feeAmount }}</strong> to the Environment Agency using the details below. You must include your payment reference so we can match the payment to your account.</p>
+
+    {{ govukSummaryList({ rows: [
+      { key: { text: "Payment reference" }, value: { html: "<strong>RSB/011025/1</strong>" } },
+      { key: { text: "Amount" }, value: { text: feeAmount } },
+      { key: { text: "Account name" }, value: { text: "EA Receipts" } },
+      { key: { text: "Sort code" }, value: { text: "60-70-80" } },
+      { key: { text: "Account number" }, value: { text: "10014411" } }
+    ] }) }}
+
+    <p class="govuk-body">Payments usually take 3 working days to reach us. We will update your account when the payment is received.</p>
+
+{% endblock %}

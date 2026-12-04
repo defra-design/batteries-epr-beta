@@ -224,6 +224,12 @@ require('./routes/v5-decision')(router)
 // In its own file: app/routes/indicative-obligation.js
 require('./routes/indicative-obligation')(router)
 
+// Producer packaging data submission v1.0.0 (ported from
+// producer-responsibility-prototype v1.0.1). Setup at /v1-0-0, then the
+// dashboards and report packaging journey. Own router so it only mounts
+// under /v1-0-0 and does not take over the prototype home page.
+router.use('/v1-0-0', require('./routes/v1-0-0.js'))
+
 // A holding page for links to pages we haven't built yet
 router.get('/regulator/not-built', (req, res) => {
   const back = String(req.query.back || '')

@@ -1,0 +1,65 @@
+{% extends "layouts/form.html" %}
+{% set backLinkHref = "/v1-0-0/registration/more-than-one-brand" %}
+{% set caption = data['reg-caption'] %}
+{% set question = "You need to upload [n] annual registration files" %}
+{% set heading = question %}
+{% set formAction = "/v1-0-0/registration/ready-to-upload-answer" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% set needsBrand = data['more-than-one-brand'] === "yes" %}
+{% set needsPartners = data['have-partners'] === "yes" %}
+
+{% block pageTitle %}
+  {% if data['error-ready-to-upload'] %}Error: {% endif %}{{ question }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data['error-ready-to-upload'] %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select yes if you are ready to upload",
+            href: "#ready-to-upload"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body">From what you've told us, you'll need to upload seperate files for:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>organisation details</li>
+      {% if needsPartners %}
+        <li>partner details</li>
+      {% endif %}
+      {% if needsBrand %}
+        <li>brand details</li>
+      {% endif %}
+    </ul>
+    <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state" href="https://www.gov.uk/guidance/register-for-epr-for-packaging-create-your-registration-file#templates-for-registration-details" target="_blank">Templates are available on GOV.UK  (opens in a new tab)</a> to help you structure your files correctly.</p>
+
+    {{ govukRadios({
+        name: "ready-to-upload",
+        fieldset: {
+          legend: {
+            text: "Are you ready to upload your files?",
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        errorMessage: { text: "Select yes if you are ready to upload" } if data['error-ready-to-upload'],
+        items: [
+          {
+            value: "yes",
+            text: "Yes",
+            checked: true if data['ready-to-upload'] === "yes"
+          },
+          {
+            value: "no",
+            text: "No",
+            checked: true if data['ready-to-upload'] === "no"
+          }
+        ]
+      }) }}
+{% endblock %}

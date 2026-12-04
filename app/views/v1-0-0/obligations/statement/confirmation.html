@@ -1,0 +1,36 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = false %}
+{% set headingMode = "none" %}
+
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set obYear = data['ob-year'] or "2026" %}
+{% set isCso = data['reg-is-cso'] %}
+{% set complianceDoc = "statement of compliance" if isCso else "certificate of compliance" %}
+{% set obligationsTitle = "Your " + complianceDoc + " record for " + obYear if (obYear | int) < 2026 else "Manage your " + obYear + " recycling obligations" %}
+
+{% block pageTitle %}
+  You have submitted your {{ obYear }} statement of compliance – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{{ govukPanel({ titleText: "You have submitted your " + obYear + " statement of compliance" }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">What happens next</h2>
+    <p class="govuk-body">We have sent a confirmation email to: user@hanleycompliance.co.uk.</p>
+    <p class="govuk-body">You will find a link to your statement of compliance at the bottom of the <a class="govuk-link" href="/v1-0-0/obligations/view">{{ obligationsTitle }}</a> page.</p>
+    <p class="govuk-body">The Environment Agency will contact you if they want you to:</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>provide more information</li>
+      <li>resubmit your statement of compliance</li>
+    </ul>
+    <p class="govuk-body">They will also update the <a class="govuk-link" href="#">the public register</a>.</p>
+    <p class="govuk-body">If you need to resubmit your statement of compliance, contact the Environment Agency: <a class="govuk-link" href="mailto:packagingproducers@environment-agency.gov.uk">packagingproducers@environment-agency.gov.uk</a>.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({ text: "View statement", href: "/v1-0-0/obligations/statement/view" }) }}
+      <a class="govuk-link" href="/v1-0-0/obligations/view">Return to {{ obligationsTitle }}</a>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

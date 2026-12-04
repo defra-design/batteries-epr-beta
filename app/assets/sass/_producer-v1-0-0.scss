@@ -1,0 +1,252 @@
+//
+// Add-on: producer v1.0.0 (packaging data submission) styles.
+// Ported from producer-responsibility-prototype v1.0.1 so the signed-in
+// header, headings and dashboard task tables match that journey.
+// Scoped with body.v1-0-0 where the original was body.v1-0-1.
+//
+
+// Main content spacing from epr-packaging-submit-frontend .app-main-wrapper.
+body.v1-0-0 .govuk-main-wrapper {
+  padding-top: govuk-spacing(4);
+  padding-bottom: govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    padding-top: govuk-spacing(4);
+    padding-bottom: govuk-spacing(3);
+  }
+}
+
+// Sign out in the GOV.UK header — matches epr-packaging-submit-frontend .app-header.
+$app-header-link-underline-thickness: 3px;
+$app-header-sign-out-height: 30px;
+$app-light-grey: #f8f8f8;
+
+.app-header {
+  border-bottom-color: $app-light-grey;
+}
+
+.app-header__container {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-header__nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-list-item {
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-link {
+  @include govuk-font($size: 16, $weight: bold);
+
+  &:link,
+  &:visited {
+    @include govuk-link-style-inverse;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: $app-header-link-underline-thickness;
+
+      @if $govuk-link-underline-offset {
+        text-underline-offset: $govuk-link-underline-offset;
+      }
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  @include govuk-media-query($from: tablet) {
+    position: relative;
+    padding: govuk-spacing(3) 0;
+
+    &:after {
+      content: "";
+      display: none;
+      position: absolute;
+      height: $app-header-link-underline-thickness;
+      width: calc(100% - #{govuk-spacing(6)});
+      bottom: 0;
+      left: govuk-spacing(3);
+    }
+
+    &:link:hover,
+    &:visited:hover,
+    &:link:active,
+    &:visited:active {
+      text-decoration: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("white");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+
+    &:link:focus,
+    &:visited:focus {
+      box-shadow: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("black");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+  }
+}
+
+// Matches @govuk-one-login/service-header .one-login-header__nav__text
+.app-header__nav-text {
+  display: flex;
+  align-items: center;
+  padding: 0 govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    &--sign-out {
+      height: $app-header-sign-out-height;
+      border-left: 1px solid govuk-colour("white");
+    }
+  }
+}
+
+// appHeading — matches epr-packaging-submit-frontend heading component
+.app-heading {
+  margin-bottom: govuk-spacing(4);
+
+  @include govuk-media-query($from: tablet) {
+    max-width: govuk-grid-width(two-thirds);
+  }
+}
+
+.govuk-grid-column-two-thirds .app-heading,
+.govuk-grid-column-full .app-heading {
+  max-width: none;
+}
+
+.app-heading-secondary-info {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.app-heading-entities {
+  display: flex;
+  margin-top: govuk-spacing(2);
+  margin-bottom: govuk-spacing(4);
+}
+
+// File upload error border when the Design System drop zone has no error variant
+.govuk-form-group--error .govuk-drop-zone,
+.govuk-form-group--error .govuk-file-upload-button {
+  border-color: #d4351c;
+}
+
+.pom-cell--error {
+  border-left: 4px solid #d4351c;
+  background-color: #fef5f5;
+  scroll-margin: 1rem;
+
+  &:focus {
+    outline: 3px solid #ffdd00;
+    outline-offset: 2px;
+  }
+}
+
+.card-2 {
+  background-color: #ffffff;
+  border: 1px solid #b1b4b6;
+  min-height: 200px;
+  padding: 1.5em;
+}
+
+// Dashboard registration / packaging task tables
+.app-dashboard-tasks {
+  table-layout: fixed;
+  width: 100%;
+
+  .app-dashboard-tasks__period {
+    width: 20%;
+  }
+
+  .app-dashboard-tasks__deadline {
+    width: 40%;
+  }
+
+  .app-dashboard-tasks__status {
+    width: 22%;
+  }
+
+  .app-dashboard-tasks__action {
+    width: 18%;
+  }
+
+  &--by-year {
+    .app-dashboard-tasks__todo {
+      width: 46%;
+    }
+
+    .app-dashboard-tasks__deadline {
+      width: 18%;
+    }
+
+    .app-dashboard-tasks__status {
+      width: 20%;
+    }
+
+    .app-dashboard-tasks__action {
+      width: 16%;
+    }
+  }
+}
+
+.cards-equal-height-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.cards-equal-height-row > [class*="govuk-grid-column"] {
+  float: none;
+  display: flex;
+}
+
+.cards-equal-height-row .card,
+.cards-equal-height-row .card-2 {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// Task list status tags stay on one line
+.govuk-task-list__status .govuk-tag {
+  max-width: none;
+  white-space: nowrap;
+}
+
+body.v1-0-0 .govuk-table .govuk-tag {
+  white-space: nowrap;
+}

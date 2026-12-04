@@ -1,0 +1,27 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set heading %}Are you sure you want to accept this PRN towards your {{ acceptYear }} recycling obligations?{% endset %}
+{% set headingSize = "xl" %}
+{% set formAction = "/v1-0-0/obligations/accepted" %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{% set acceptYear = data['accept-year'] or "2026" %}
+{% set acceptTonnage = data['accept-tonnage'] or "170" %}
+
+{% block pageTitle %}
+  Are you sure you want to accept this PRN? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">You will accept {{ acceptTonnage }} tonnes towards your {{ acceptYear }} recycling obligation for paper, board or fibre-based composite material.</p>
+
+    <input type="hidden" name="accept-year" value="{{ acceptYear }}">
+      <input type="hidden" name="accept-tonnage" value="{{ acceptTonnage }}">
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Yes, accept" }) }}
+        {{ govukButton({ text: "No, go back", classes: "govuk-button--secondary", href: "/v1-0-0/obligations/accept-prns" }) }}
+      </div>
+{% endblock %}
+
+{% block formButton %}{% endblock %}

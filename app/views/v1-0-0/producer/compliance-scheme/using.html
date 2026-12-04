@@ -1,0 +1,41 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/dashboard" %}
+{% set caption = data['reg-caption'] %}
+{% set headingMode = "legend" %}
+{% set formAction = "/v1-0-0/producer/compliance-scheme/using" %}
+
+{% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/details/macro.njk" import govukDetails %}
+
+{% block pageTitle %}
+  Are you using a compliance scheme? – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% set whatHtml %}
+  <p class="govuk-body">Compliance schemes are third parties that help organisations meet the EPR for packaging requirements.</p>
+  <p class="govuk-body">Compliance schemes can:</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>register your organisation to report packaging data</li>
+    <li>pay your registration fees</li>
+    <li>buy PRNs (packaging waste recycling notes) or PERNs (packaging waste export recycling notes) to meet your recycling obligations</li>
+    <li>report your packaging data</li>
+  </ul>
+  <p class="govuk-body">A compliance scheme cannot pay your waste management fee.</p>
+{% endset %}
+
+{{ govukRadios({
+  name: "using-cs-choice",
+  fieldset: {
+    legend: { text: "Are you using a compliance scheme?", isPageHeading: true, classes: "govuk-fieldset__legend--l" }
+  },
+  items: [
+    { value: "yes", text: "Yes", checked: true if data['using-cs-choice'] === "yes" },
+    { value: "no", text: "No", checked: true if data['using-cs-choice'] === "no" }
+  ]
+}) }}
+
+{{ govukDetails({ summaryText: "What is a compliance scheme?", html: whatHtml }) }}
+{% endblock %}

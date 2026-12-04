@@ -1,0 +1,54 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "org-details" %}
+{% set caption = data['reg-caption'] %}
+{% set heading = "Upload your brand details file" %}
+{% set formAction = "loading-brand" %}
+{% set formId = "brand-details-form" %}
+{% set buttonText = "Upload file" %}
+
+{% block pageTitle %}
+  {% if data.brandDetailsError %}Error: {% endif %}{{ data['reg-hub-title'] }} – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+{% if data.brandDetailsError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          {
+            text: "Select a CSV file to upload",
+            href: "#brand-details"
+          }
+        ]
+      }) }}
+    {% endif %}
+
+    <div class="govuk-form-group {% if data.brandDetailsError %}govuk-form-group--error{% endif %}">
+        <div id="brand-details-hint" class="govuk-hint">
+          File must be a CSV.
+        </div>
+        {% if data.brandDetailsError %}
+          <p id="brand-details-error" class="govuk-error-message">
+            <span class="govuk-visually-hidden">Error:</span> Select a CSV file to upload
+          </p>
+        {% endif %}
+        <input class="govuk-file-upload {% if data.brandDetailsError %}govuk-file-upload--error{% endif %}" id="brand-details" name="organisation-details-file" type="file" aria-describedby="brand-details-hint {% if data.brandDetailsError %}brand-details-error{% endif %}">
+      </div>
+      <script>
+      try {
+        sessionStorage.removeItem('orgDetailsRedirectAfterUpload')
+      } catch (e) {}
+
+      document.getElementById('brand-details-form').addEventListener('submit', function(e) {
+        var validationEnabled = localStorage.getItem('errorValidation') === 'on';
+        if (!validationEnabled) return;
+        
+        var fileInput = document.getElementById('brand-details');
+        if (!fileInput.files || fileInput.files.length === 0) {
+          e.preventDefault();
+          window.location.href = '?brandDetailsError=true';
+        }
+      });
+    </script>
+{% endblock %}

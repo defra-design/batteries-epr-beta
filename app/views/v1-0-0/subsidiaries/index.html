@@ -1,0 +1,116 @@
+{% extends "layouts/v1-0-0.html" %}
+{% set showBackLink = true %}
+
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+{% block pageTitle %}
+  Subsidiaries – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block content %}
+{% set subs = [
+  { name: "& SALT LIMITED", id: "108709", parent: "101989", ch: "15947090" },
+  { name: "1 ALEXANDRA GROVE LIMITED", id: "100143", parent: "108218", ch: "05807984" },
+  { name: "11 BRIDGE TRADE LIMITED", id: "101911", parent: "108218", ch: "15879790" },
+  { name: "11 BRIGGATE LTD", id: "101912", parent: "108219", ch: "12784813" },
+  { name: "11 BRITON HILL RD MANAGEMENT COMPANY LTD", id: "101913", parent: "108220", ch: "14628292" },
+  { name: "11 BROADWATER DOWN RESIDENTS ASSOCIATION LIMITED", id: "101919", parent: "108220", ch: "02315935" },
+  { name: "11 BRONDESBURY PARK MANAGEMENT LIMITED", id: "101920", parent: "108220", ch: "04179216" },
+  { name: "11 BROUGHAM ROAD MANAGEMENT COMPANY LIMITED", id: "101921", parent: "108221", ch: "03327014" },
+  { name: "11 BRUCE GROVE LIMITED", id: "102004", parent: "108222", ch: "06708838" },
+  { name: "1218 ESTATES LIMITED", id: "101934", parent: "108222", ch: "11418891" }
+] %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <h1 class="govuk-heading-xl">Subsidiaries</h1>
+
+    {{ govukWarningText({
+      text: "Check all the information you have provided is accurate. If any of it is incorrect or incomplete, you will need to provide the correct information. Use the subsidiary IDs for all future organisation details and packaging data submissions.",
+      iconFallbackText: "Warning"
+    }) }}
+
+    <div style="background: #f3f2f1; padding: 20px 20px 10px; margin-bottom: 30px;">
+      <form method="get" action="/v1-0-0/subsidiaries">
+        {{ govukInput({
+          label: { text: "Search for a Subsidiary by name, ID, parent ID or Companies House number" },
+          id: "q",
+          name: "q",
+          value: data['q'],
+          formGroup: { classes: "govuk-!-margin-bottom-3" }
+        }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({ text: "Search", classes: "govuk-!-margin-bottom-0" }) }}
+          <a class="govuk-link" href="/v1-0-0/subsidiaries">Clear and reset</a>
+        </div>
+      </form>
+    </div>
+
+    <p class="govuk-body">
+      {{ govukButton({ text: "Download subsidiaries list", classes: "govuk-button--secondary govuk-!-margin-bottom-0", href: "#" }) }}
+      &nbsp;&nbsp;<a class="govuk-link" href="#create-subsidiary-ids">Create subsidiary IDs</a>
+    </p>
+
+    <h2 class="govuk-heading-m">Subsidiaries list</h2>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Subsidiary name</th>
+          <th scope="col" class="govuk-table__header">Subsidiary ID</th>
+          <th scope="col" class="govuk-table__header">Parent ID</th>
+          <th scope="col" class="govuk-table__header">Companies House number</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for s in subs %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ s.name }}</td>
+          <td class="govuk-table__cell">{{ s.id }}</td>
+          <td class="govuk-table__cell">{{ s.parent }}</td>
+          <td class="govuk-table__cell">{{ s.ch }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <nav class="govuk-pagination" role="navigation" aria-label="Pagination">
+      <ul class="govuk-pagination__list">
+        <li class="govuk-pagination__item govuk-pagination__item--current"><a class="govuk-link govuk-pagination__link" href="#" aria-current="page">1</a></li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">2</a></li>
+        <li class="govuk-pagination__item govuk-pagination__item--ellipsis">⋯</li>
+        <li class="govuk-pagination__item"><a class="govuk-link govuk-pagination__link" href="#">211</a></li>
+      </ul>
+      <div class="govuk-pagination__next">
+        <a class="govuk-link govuk-pagination__link" href="#"><span class="govuk-pagination__link-title">Next</span></a>
+      </div>
+    </nav>
+
+    <div class="govuk-inset-text">If you need to add a subsidiary to this parent company, click on add a single subsidiary button below or use the file upload to create a subsidiary ID and then update and resubmit your registration file.</div>
+
+    {{ govukButton({ text: "Add a single subsidiary", href: "/v1-0-0/subsidiaries/add/companies-house-number" }) }}
+
+    <h2 class="govuk-heading-m" id="create-subsidiary-ids">Create subsidiary IDs</h2>
+    <p class="govuk-body">Use the file upload to create subsidiary IDs – you will need these subsidiary IDs to add subsidiaries to your organisation.</p>
+    <p class="govuk-body">Before you upload your file, make sure you're using the latest version of the <a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">subsidiary file template (opens in a new tab)</a>.</p>
+
+    <form method="post" action="/v1-0-0/subsidiaries/loading">
+      {{ govukFileUpload({
+        id: "subsidiary-file",
+        name: "subsidiary-file",
+        label: { text: "Upload subsidiary file" },
+        attributes: { accept: ".csv" }
+      }) }}
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Upload file", classes: "govuk-!-margin-bottom-0" }) }}
+        {{ govukButton({ text: "Download subsidiaries list", classes: "govuk-button--secondary govuk-!-margin-bottom-0", href: "#" }) }}
+      </div>
+    </form>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-6">Adding and removing subsidiaries</h2>
+    <p class="govuk-body">To add or remove subsidiaries, you must <a class="govuk-link" href="#">update and resubmit your registration file</a> within 28 days of the change. You will need to enter the subsidiary IDs to do this.</p>
+    <p class="govuk-body">Adding or removing members might affect your organisation's packaging obligations – make sure you have read the <a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">guidelines for extended producer responsibility for packaging (opens in a new tab)</a>.</p>
+  </div>
+</div>
+{% endblock %}

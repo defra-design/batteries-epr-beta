@@ -1,0 +1,33 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "/v1-0-0/producer/report-packaging/resub-how-to-pay" %}
+{% set heading = "Pay by phone" %}
+{% set formAction = "/v1-0-0/producer/report-packaging/resub-fee-done" %}
+
+{% set isCso = data['reg-is-cso'] %}
+{% set feeAmount = "£512.00" if isCso else "£807.00" %}
+
+{% block pageTitle %}
+  Pay by phone – {{ serviceName }} – GOV.UK Prototype Kit
+{% endblock %}
+
+{% block formContent %}
+<p class="govuk-body">Pay the resubmission fee of <strong>{{ feeAmount }}</strong> by phone.</p>
+<p class="govuk-body">Have your bank details ready to call.</p>
+
+<h2 class="govuk-heading-m">Payment details</h2>
+
+<div class="govuk-inset-text">
+  <ul class="govuk-list">
+    <li>Use the payment reference: <strong>RSB/011025/1</strong></li>
+    <li>Environment Agency</li>
+    <li>Telephone: 03708 506 506</li>
+    <li>Telephone from outside the UK: +44 (0) 114 282 5312</li>
+    <li>Monday to Friday, 8am to 6pm</li>
+  </ul>
+  <p class="govuk-body"><a href="https://www.gov.uk/call-charges" class="govuk-link">Find out about call charges</a></p>
+</div>
+
+<p class="govuk-body">We will update your account when the payment is received.</p>
+<p class="govuk-body">You can <a href="#" onclick="window.print();">print or save this page as a PDF</a>.</p>
+{% endblock %}

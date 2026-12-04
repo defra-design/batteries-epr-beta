@@ -1,0 +1,24 @@
+{% extends "layouts/form.html" %}
+{% set showBackLink = true %}
+{% set backLinkHref = "resubmit-upload-brand" %}
+{% set heading = "Upload your partner details file" %}
+{% set formAction = "resubmit-loading-partner" %}
+{% set buttonText = "Upload file" %}
+
+{% block pageTitle %}
+  Upload your partner details file – {{ serviceName }} – GOV.UK
+{% endblock %}
+
+{% block formContent %}
+{% from "govuk/components/file-upload/macro.njk" import govukFileUpload %}
+
+<p class="govuk-body">The uploaded file must be in CSV format.</p>
+    <p class="govuk-body">It may take a few minutes for your file to upload — do not close the window while the file is uploading.</p>
+
+    {{ govukFileUpload({
+        id: "resubmit-partner-file",
+        name: "resubmit-partner-file",
+        label: { text: "Upload a file", classes: "govuk-visually-hidden" },
+        attributes: { accept: ".csv" }
+      }) }}
+{% endblock %}

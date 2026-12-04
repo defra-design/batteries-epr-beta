@@ -1,0 +1,9 @@
+{% set regYear = data['reg-year'] or '2026' %}
+{% set dataYear = regYear | int - 1 %}
+<div class="govuk-inset-text">
+  <p class="govuk-body">
+    <strong>
+      To avoid registration delays, report your {{ dataYear }} packaging data before applying to register for {{ regYear }}.
+    </strong>
+  </p>
+</div>
