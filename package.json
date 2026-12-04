@@ -10,7 +10,7 @@
     "@ministryofjustice/frontend": "10.0.1",
     "accessible-autocomplete": "3.0.1",
     "govuk-frontend": "6.6.0",
-    "govuk-prototype-kit": "^14.0.4"
+    "govuk-prototype-kit": "^14.0.5"
   },
   "engines": {
     "node": "24.x"
