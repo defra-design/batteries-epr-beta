@@ -48,7 +48,7 @@
 
 {% block govukHeader %}
   {# Account links use the same placement and styling as the former GOV.UK One Login header
-     (Your profile in place of GOV.UK One Login; Sign out keeps the left border).
+     (Your account in place of GOV.UK One Login; Sign out keeps the left border).
      The GOV.UK logo and Sign out return to prototype setup; the service uses /oidc/logout. #}
   {% if GOVUKPrototypeKit.isDevelopment or isAuthenticated %}
     <div class="govuk-header app-header">
@@ -66,7 +66,7 @@
             <li class="app-header__nav-list-item">
               {# Profile management is not in this prototype yet; keep the link for layout parity. #}
               <a class="app-header__nav-link" href="#">
-                <span class="app-header__nav-text">Your profile</span>
+                <span class="app-header__nav-text">Your account</span>
               </a>
             </li>
             <li class="app-header__nav-list-item">
