@@ -1,0 +1,101 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Indicative obligation, for a compliance scheme (4 December 2026).
+  Its own page in the sub navigation, not on Scheme details (Mak, 2 December).
+
+  Exactly the regulator's page (EB-327, Jen's content: /regulator/indicative-obligation/jens-content),
+  in the same order and words, but "you" and "your", and the scheme's own
+  figures (Marie, 4 December). Rich's progress block (evidence accepted,
+  outstanding) is left out, as the regulator page doesn't have it: to
+  decide on both sides together.
+
+  The Year select and Show button take the place of the regulator's "choose
+  a year" page: a scheme has only its own figures, so it doesn't choose a
+  scheme. 3 years back, the same as Submissions (Marie, 4 December).
+  For the year in progress, that year's weight is an estimate, with the
+  quarters reported so far on the line above.
+
+  Tonnes: 3 decimal places with "tonnes" written out (UN-033). The regulator
+  page still uses whole tonnes: to line up (on Marie's work board, EB-327).
+  Also left out for now: View full evidence list. Evidence notes come from
+  treatment operators and aren't part of PoM (Mak, 2 December).
+  Open question (Marie, 4 December): if a scheme thinks a figure is wrong,
+  where do they go to check or challenge it?
+
+  The figures: app/data/scheme.js. The words: app/content/scheme/indicative-obligation.md
+#}
+
+{% set wordsFile = "scheme/indicative-obligation" %}
+{% set words = content(wordsFile) %}
+{% set ob = obligation %}
+{% set pageName = ob.year + " " + words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set yearItems = [] %}
+{% for y in years %}
+  {% set yearItems = (yearItems.push({ value: y, text: y, selected: y == year }), yearItems) %}
+{% endfor %}
+
+{% set tableRows = [] %}
+{% for row in ob.rows %}
+  {% if row.reportedRow %}
+    {% set label = row.year + " (" + row.reported + " " + words.reported + ")" %}
+  {% elif row.estimated %}
+    {% set label = row.year + " (" + words.estimated + ")" %}
+  {% else %}
+    {% set label = row.year %}
+  {% endif %}
+  {% set tableRows = (tableRows.push([{ text: label }, { text: row.weightText, format: "numeric" }]), tableRows) %}
+{% endfor %}
+
+{% block content %}
+{% include "scheme/_scheme-header.html" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {# The same year select and Show button as Submissions (add-on: app-filters) #}
+    <form method="get" action="/scheme/indicative-obligation" novalidate>
+      <div class="app-filters">
+        {{ govukSelect({ id: "year", name: "year", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "govuk-!-width-full", items: yearItems }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({ text: words.showButton }) }}
+        </div>
+      </div>
+    </form>
+
+    <h2 class="govuk-heading-m">{{ ob.year }} {{ words.heading }}</h2>
+
+    <p class="govuk-body-l"><strong>{{ ob.target }} {{ words.tonnes }}</strong></p>
+
+    <p class="govuk-body">{{ words.explanation }} {{ ob.year }}.</p>
+
+    <h2 class="govuk-heading-m">{{ words.calculationHeading }}</h2>
+
+    {{ words.calculationIntro | paragraphs }}
+    {% if ob.inProgress %}{{ words.calculationIntroInProgress | paragraphs }}{% endif %}
+
+    {{ govukTable({
+      caption: words.tableCaption,
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: words.yearColumn },
+        { text: words.weightColumn, format: "numeric" }
+      ],
+      rows: tableRows
+    }) }}
+
+    <h3 class="govuk-heading-s">{{ words.sumHeading }}</h3>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: words.averageLabel }, value: { text: ob.averageSum + " " + words.tonnes } },
+        { key: { text: words.obligationLabel }, value: { text: ob.obligationSum + " " + words.tonnes } }
+      ]
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

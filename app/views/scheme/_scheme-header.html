@@ -1,0 +1,31 @@
+{#
+  The top of every compliance scheme page (4 December 2026): the scheme's name
+  as the page heading, then the MOJ sub navigation. The same shape as the
+  regulator's submission pages, so both sides look and work alike (decided
+  2 to 3 December: MOJ sub navigation, not tabs, on both sides).
+
+  Members and Indicative obligation aren't built yet: they go to the "not
+  built yet" page (Marie, 4 December). The page you're on is marked for
+  screen readers (aria-current).
+
+  Needs from the route (app/routes/scheme.js): scheme and subNav.
+  The words: app/content/scheme/scheme-header.md
+#}
+{% set hw = content("scheme/scheme-header") %}
+{% set navText = {
+  "scheme-details": hw.schemeDetails,
+  "submissions": hw.submissions,
+  "members": hw.members,
+  "indicative-obligation": hw.indicativeObligation
+} %}
+{% set navItems = [] %}
+{% for item in subNav %}
+  {% set navItems = (navItems.push({ text: navText[item.key], href: item.href, active: item.active }), navItems) %}
+{% endfor %}
+
+<h1 class="govuk-heading-l">{{ scheme.name }}</h1>
+
+{{ mojSubNavigation({
+  label: hw.subNavigationLabel,
+  items: navItems
+}) }}

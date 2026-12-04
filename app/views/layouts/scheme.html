@@ -1,0 +1,131 @@
+{#
+  Layout for compliance scheme (external) pages.
+
+  Schemes use an external GOV.UK service, so this is the kit's normal GOV.UK
+  layout: the standard GOV.UK header and footer, with standard GOV.UK Frontend
+  components added under the header. No extra styles and no JavaScript.
+
+  Lined up with Submit (EPR for packaging), so schemes see the same frame in
+  both services. Based on Chris Neale's page layout on the submit-epr-templates
+  branch (4 December 2026), stripped back to vanilla:
+  - Submit's header, with Your account and Sign out on the right (add-on, to
+    raise with the assessors: see app/assets/sass/_scheme-header.scss)
+  - service navigation: the prototype's name (Batteries EPR beta prototypes,
+    going to the prototype home page, as on the regulator pages)
+  - language navigation (GOV.UK Frontend 6.5+, in trial) on the right of the
+    service navigation, where Submit has it
+  - the phase banner
+  - a back link to a real page, only when the page asks for one
+
+  The words are in app/content/scheme/header.md.
+
+  Use it in a page with:
+    {% extends "layouts/scheme.html" %}
+  and, for a back link, set it in the page:
+    {% set backLink = "/scheme/..." %}
+
+  Prototype only: Your account, Sign out and the feedback link go to the "not
+  built yet" page. Cymraeg reloads the page with ?lang=cy, but the words stay
+  in English (as on the regulator pages).
+#}
+
+{% extends "govuk-prototype-kit/layouts/govuk-branded.njk" %}
+
+{% from "govuk/macros/logo.njk" import govukLogo %}
+
+{% set headerWords = content("scheme/header") %}
+{% set backParam = "back=" + (currentUrl | urlencode) %}
+
+{% block pageTitle %}
+  {% if pageName %}{{ pageName }} - {% endif %}{{ serviceName }}
+{% endblock %}
+
+{% block header %}
+  {#
+    Add-on: Submit's header (4 December 2026). Your account and Sign out sit
+    in the GOV.UK header, as on Submit, not in the service navigation. To
+    raise with the assessors: see app/assets/sass/_scheme-header.scss. If they
+    push back, swap this back to the standard header:
+      {{ govukHeader({ homepageUrl: "/", classes: "govuk-header--full-width-border" }) }}
+    and move the 2 links into the service navigation.
+  #}
+  <div class="govuk-header app-header">
+    <div class="govuk-header__container govuk-width-container app-header__container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__homepage-link">
+          {{ govukLogo({ classes: "govuk-header__logotype", ariaLabelText: "GOV.UK" }) | trim }}
+        </a>
+      </div>
+      <nav aria-label="{{ headerWords.accountNavigationLabel }}" class="app-header__nav">
+        <ul class="app-header__nav-list">
+          <li class="app-header__nav-list-item">
+            <a class="app-header__nav-link" href="/scheme/not-built?{{ backParam }}">
+              <span class="app-header__nav-text">{{ headerWords.yourAccount }}</span>
+            </a>
+          </li>
+          <li class="app-header__nav-list-item">
+            <a class="app-header__nav-link" href="/scheme/not-built?{{ backParam }}">
+              <span class="app-header__nav-text app-header__nav-text--sign-out">{{ headerWords.signOut }}</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  {% set languageNavigationHtml %}
+    {{ govukLanguageNavigation({
+      ariaLabel: headerWords.languageNavigationLabel,
+      items: [
+        { text: headerWords.english, lang: "en", href: englishUrl, current: lang == "en" },
+        { text: headerWords.welsh, lang: "cy", href: welshUrl, current: lang == "cy" }
+      ]
+    }) }}
+  {% endset %}
+
+  {{ govukServiceNavigation({
+    serviceName: serviceName,
+    serviceUrl: "/",
+    slots: {
+      end: { html: languageNavigationHtml, align: "inline" }
+    }
+  }) }}
+
+  {% set phaseBannerHtml %}
+    {{ headerWords.phaseBannerText }} <a class="govuk-link" href="/scheme/not-built?{{ backParam }}" target="_blank" rel="noreferrer noopener">{{ headerWords.feedbackLink }}</a>.
+  {% endset %}
+
+  {{ govukPhaseBanner({
+    tag: { text: headerWords.phaseTag },
+    html: phaseBannerHtml
+  }) }}
+{% endblock %}
+
+{% block beforeContent %}
+  {% if backLink %}
+    {{ govukBackLink({ href: backLink }) }}
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {#
+    Prototype only, not part of the design. Developers: don't build these links.
+    A page adds:
+      {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+      {% set wordsFile = "scheme/..." %}   (its file in app/content, without .md)
+  #}
+  {% set footerLinks = [] %}
+  {% if prototypeBackLink %}
+    {% set footerLinks = footerLinks.concat([prototypeBackLink]) %}
+  {% endif %}
+  {% if wordsFile %}
+    {% set footerLinks = footerLinks.concat([{
+      href: "https://github.com/defra-design/batteries-epr-beta/edit/main/app/content/" + wordsFile + ".md",
+      text: "Content update (opens in new tab)",
+      attributes: { target: "_blank", rel: "noreferrer noopener" }
+    }]) %}
+  {% endif %}
+  {% set footerLinks = footerLinks.concat([{ href: "/manage-prototype/clear-data", text: "Clear data" }]) %}
+
+  {{ govukFooter({ meta: { items: footerLinks } }) }}
+{% endblock %}

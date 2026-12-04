@@ -1,0 +1,138 @@
+//
+// Add-on: Submit's header, with Your account and Sign out in the GOV.UK header
+// (compliance scheme pages only, 4 December 2026).
+//
+// WHAT: copied from Chris Neale's page layout (submit-epr-templates branch),
+// which matches Submit's live service (epr-packaging-submit-frontend
+// .app-header) and is styled like the GOV.UK One Login service header.
+//
+// WHY: to line up with Submit, so schemes see the same header in both
+// services. Chris's reasoning: EPR signs in with Defra ID, not GOV.UK One
+// Login, so there's no One Login header to use.
+//
+// TO RAISE WITH THE ASSESSORS: the Design System says the GOV.UK header is
+// only for the GOV.UK logo and GOV.UK-wide tools like One Login. Service links
+// (Your account, Sign out) go in the service navigation. If the assessors push
+// back, move them into the service navigation and delete this file (and its
+// import in application.scss), then put back the standard govukHeader in
+// app/views/layouts/scheme.html.
+//
+// No JavaScript: on a phone the 2 links sit under the logo.
+//
+
+// Sign out in the GOV.UK header — matches epr-packaging-submit-frontend .app-header.
+$app-header-link-underline-thickness: 3px;
+$app-header-sign-out-height: 30px;
+$app-light-grey: #f8f8f8;
+
+.app-header {
+  border-bottom-color: $app-light-grey;
+}
+
+.app-header__container {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.app-header__nav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-list-item {
+  @include govuk-media-query($from: tablet) {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.app-header__nav-link {
+  @include govuk-font($size: 16, $weight: bold);
+
+  &:link,
+  &:visited {
+    @include govuk-link-style-inverse;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: $app-header-link-underline-thickness;
+
+      @if $govuk-link-underline-offset {
+        text-underline-offset: $govuk-link-underline-offset;
+      }
+    }
+
+    &:focus {
+      @include govuk-focused-text;
+    }
+  }
+
+  @include govuk-media-query($from: tablet) {
+    position: relative;
+    padding: govuk-spacing(3) 0;
+
+    &:after {
+      content: "";
+      display: none;
+      position: absolute;
+      height: $app-header-link-underline-thickness;
+      width: calc(100% - #{govuk-spacing(6)});
+      bottom: 0;
+      left: govuk-spacing(3);
+    }
+
+    &:link:hover,
+    &:visited:hover,
+    &:link:active,
+    &:visited:active {
+      text-decoration: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("white");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+
+    &:link:focus,
+    &:visited:focus {
+      box-shadow: none;
+
+      &:after {
+        display: block;
+        background-color: govuk-colour("black");
+
+        @media (forced-colors: active) {
+          background-color: linktext;
+        }
+      }
+    }
+  }
+}
+
+// Matches @govuk-one-login/service-header .one-login-header__nav__text
+.app-header__nav-text {
+  display: flex;
+  align-items: center;
+  padding: 0 govuk-spacing(3);
+
+  @include govuk-media-query($from: tablet) {
+    &--sign-out {
+      height: $app-header-sign-out-height;
+      border-left: 1px solid govuk-colour("white");
+    }
+  }
+}

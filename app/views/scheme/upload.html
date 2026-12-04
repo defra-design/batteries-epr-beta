@@ -1,0 +1,76 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Upload your members' battery data, for a compliance scheme (4 December 2026).
+  From Rich's K2, stripped back to one job: uploading the quarter's file.
+
+  Decided (Marie, 4 December):
+  - The template download is a secondary (grey) button, as for CSV downloads
+    elsewhere in the prototype. It's on this page, for people using it for the
+    first time, not on a page of its own
+  - No supporting documents here. Schemes are told they can upload them later,
+    if the check finds figures we need more information about (the warnings
+    step). One uploader per page
+  - No "What we check before you can submit"
+  - The GOV.UK file upload with its drop zone, as Submit. The file isn't
+    kept: the prototype goes on to the next page
+  - "Sending straight from your own system" stays, to test appetite for an API
+    (Mak, 2 December)
+  The template is a placeholder until the accessible template from EB-450.
+
+  The words: app/content/scheme/upload.md
+#}
+
+{% set wordsFile = "scheme/upload" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading + " – " + quarterText %}
+
+{# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.template | paragraphs }}
+
+    {{ govukButton({
+      text: words.templateButton,
+      href: "/public/downloads/battery-data-template.csv",
+      classes: "govuk-button--secondary",
+      attributes: { download: "" }
+    }) }}
+
+    <p class="govuk-body">{{ words.rulesIntro }}</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>{{ words.rule1 }}</li>
+      <li>{{ words.rule2 }}</li>
+    </ul>
+
+    <form method="post" action="/scheme/upload?year={{ year }}&amp;quarter={{ quarter }}" enctype="multipart/form-data" novalidate>
+      {# The GOV.UK file upload with its drop zone (javascript: true), the same
+         as Submit's. Without JavaScript it's the plain file upload, so it
+         still works (Marie, 4 December) #}
+      {{ govukFileUpload({
+        id: "battery-data-file",
+        name: "batteryDataFile",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction,
+        attributes: { accept: ".csv" }
+      }) }}
+
+      {{ words.whatHappensNext | paragraphs }}
+
+      {{ govukButton({ text: words.uploadButton }) }}
+    </form>
+
+    {{ words.api | paragraphs }}
+
+  </div>
+</div>
+{% endblock %}

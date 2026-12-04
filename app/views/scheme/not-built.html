@@ -1,0 +1,21 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Prototype only: one holding page for links to compliance scheme pages we
+  haven't built yet. The same as the regulator one, in the scheme layout.
+  Link to it as /scheme/not-built?back=<the page to go back to>.
+#}
+
+{% set wordsFile = "scheme/not-built" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    {{ words.explanation | paragraphs }}
+  </div>
+</div>
+{% endblock %}

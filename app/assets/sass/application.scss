@@ -13,6 +13,10 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 // regulator pages. See _defra-internal.scss
 @import "defra-internal";
 
+// Add-on: Submit's header on compliance scheme pages, to raise with the
+// assessors. See _scheme-header.scss
+@import "scheme-header";
+
 // Add extra styles here
 
 // Add-on: record a change. A border round the screenshots on change records

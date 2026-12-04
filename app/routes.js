@@ -224,6 +224,10 @@ require('./routes/v5-decision')(router)
 // In its own file: app/routes/indicative-obligation.js
 require('./routes/indicative-obligation')(router)
 
+// Compliance scheme (external) view: report members' battery data (EB-453).
+// In its own file: app/routes/scheme.js
+require('./routes/scheme')(router)
+
 // A holding page for links to pages we haven't built yet
 router.get('/regulator/not-built', (req, res) => {
   const back = String(req.query.back || '')
