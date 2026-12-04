@@ -41,7 +41,7 @@ version, with its date, status and Jira ticket.
 
 | Version | What | Pages | Words | Addresses start |
 |---|---|---|---|---|
-| Producers 1.0.0 | Packaging data submission (ported from producer-responsibility-prototype v1.0.1, labelled 1.0.0 here). Setup, dashboards and report packaging journey | `app/views/v1-0-0/`, layout `app/views/layouts/v1-0-0.html`, routes `app/routes/v1-0-0.js` | words stay in the pages (not yet in `app/content/`) | `/v1-0-0` |
+| Producers 1.0.0 | Packaging data submission (ported from producer-responsibility-prototype v1.0.1, labelled 1.0.0 here). Setup, dashboards and report packaging journey | `app/views/v1-0-0/`, layout `app/views/layouts/page.html`, routes `app/routes/v1-0-0.js` | words stay in the pages (not yet in `app/content/`) | `/v1-0-0` |
 | 3 | The placed on the market submissions journey, as played back on 16 November 2026 (EB-324 to EB-326) | `app/views/regulator/pom-submissions/` and `app/views/regulator/pom-submission/` | `app/content/regulator/` | `/regulator/pom-submissions/latest-quarter`, `/regulator/pom-submissions/brief/` |
 | 3B | An alternative to version 3: every quarter on one list, and a fuller submission page. Was called "full" (version 3 was "brief") | the same folders as version 3 (`all-submissions.html`, `full.html`) | `app/content/regulator/` (the `-full` files) | `/regulator/pom-submissions/all-submissions`, `/regulator/pom-submissions/full/` |
 | 4 | EB-366 and EB-367: checking a member's figures, and the journey to them. A copy of version 3, with one link per row on the list, the flags first on the submission, and two new pages: member figures (every member, with their biggest change by chemistry) and one member (their details, flags and figures by chemistry) | `app/views/regulator/v4/` | `app/content/regulator/v4/` | `/regulator/pom-submissions/v4` |
@@ -146,7 +146,7 @@ developers should build, and the ones that only make the prototype work.
 
 - **What it does:** the producer (and compliance scheme) packaging data submission journey, including the prototype setup page, account home variants, report packaging upload flow, and CSV download templates. Listed on `/producers`
 - **Why:** ported from producer-responsibility-prototype v1.0.1 and labelled 1.0.0 here, so batteries beta can use the CDP migration baseline without changing that other prototype
-- **Where:** `app/views/v1-0-0/`, `app/views/layouts/v1-0-0.html`, `app/views/layouts/form.html`, `app/views/components/heading/`, `app/views/components/return-to-epr/`, `app/routes/v1-0-0.js` (mounted from `app/routes.js`), `app/assets/sass/_producer-v1-0-0.scss`, `app/assets/javascripts/v1-0-0-loading.js` and the registration loading scripts, `app/assets/downloads/` (CSV templates and check-results files), `app/assets/images/spinner.gif` (and payment card images)
+- **Where:** `app/views/v1-0-0/`, `app/views/layouts/page.html`, `app/views/layouts/form.html`, `app/views/components/heading/`, `app/views/components/return-to-epr/`, `app/routes/v1-0-0.js` (mounted from `app/routes.js`), `app/assets/sass/_producer-v1-0-0.scss`, `app/assets/javascripts/v1-0-0-loading.js` and the registration loading scripts, `app/assets/downloads/` (CSV templates and check-results files), `app/assets/images/spinner.gif` (and payment card images)
 - **Added by:** ported for Marie, December 2026
 - **To remove:** delete those, remove the import in `application.scss` and the `router.use('/v1-0-0', …)` line in `app/routes.js`, and remove the version card from `app/views/producers.html`
 
