@@ -113,16 +113,19 @@
 
 {% block beforeContent %}
   {# GOV.UK Design System: do not show breadcrumbs and a back link together #}
-  {# Breadcrumbs stay inside this version: /3r/circular-economy is not in this prototype. #}
+  {# Same crumb trail as producer-responsibility-prototype v1.0.1.
+     Linked hubs (eg /3r/circular-economy) need not exist in this prototype. #}
   {% if dashboardBreadcrumb == "report-packaging" %}
     {% set showBreadcrumbs = true %}
     {% set breadcrumbs = [
+      { text: "Waste and circular economy", href: "/3r/circular-economy" },
       { text: "EPR for packaging", href: eprForPackagingUrl },
       { text: "Report packaging data" }
     ] %}
   {% elif dashboardBreadcrumb == "epr-for-packaging" %}
     {% set showBreadcrumbs = true %}
     {% set breadcrumbs = [
+      { text: "Waste and circular economy", href: "/3r/circular-economy" },
       { text: "EPR for packaging" }
     ] %}
   {% endif %}
@@ -137,6 +140,7 @@
     {% elif data['pom-landing-breadcrumb'] and crumbSecond %}
       {{ govukBreadcrumbs({
         items: [
+          { text: "Waste and circular economy", href: "/3r/circular-economy" },
           { text: "EPR for packaging", href: eprForPackagingUrl },
           { text: crumbSecond }
         ]
