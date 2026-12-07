@@ -25,9 +25,6 @@ Row
 ## Problem column
 Problem
 
-## Download button
-Download the errors (CSV)
-
 ## Upload again heading
 Upload your fixed file
 

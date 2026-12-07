@@ -138,6 +138,8 @@ module.exports = function (router) {
       })
     }
     r.uploads = (r.uploads || 0) + 1
+    // Prototype only: which page the file came from decides the demo result
+    r.uploadedFrom = body.from === 'errors' ? 'errors' : 'upload'
     r.fileName = fileName.split(/[\\/]/).pop()
     r.uploadedAt = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' at ', ', ').replace(' pm', 'pm').replace(' am', 'am')
     r.reasons = {}
@@ -149,7 +151,7 @@ module.exports = function (router) {
   // itself (automated checks flag a timed reload as an accessibility failure).
   // Just the words: what we're checking, and a way out to Submissions if it
   // gets stuck. How the real page moves on is for the devs.
-  // Prototype only: the page moves on to the result after 15 seconds (see
+  // Prototype only: the page moves on to the result after 5 seconds (see
   // the page), and footer links show the result, or a problem checking.
   router.get('/scheme/checking', (req, res) => {
     const r = report(req)
@@ -157,11 +159,13 @@ module.exports = function (router) {
     res.render('scheme/checking', { quarterText: quarterTextFor(r) })
   })
 
-  // Prototype only: the result of the check. The first upload has errors,
-  // the next has figures to check
+  // Prototype only: the result of the check (Marie, 7 December: always show
+  // the errors after an upload, whatever happened before). A file from the
+  // upload page has errors. The fixed file, uploaded again from the errors
+  // page, has figures to check
   router.get('/scheme/check-result', (req, res) => {
     const r = report(req)
-    res.redirect((r.uploads || 1) > 1 ? '/scheme/check-figures' : '/scheme/errors')
+    res.redirect(r.uploadedFrom === 'errors' ? '/scheme/check-figures' : '/scheme/errors')
   })
 
   // Prototype only: a problem checking the file

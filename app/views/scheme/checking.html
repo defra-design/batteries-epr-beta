@@ -9,7 +9,7 @@
   the assessors with Submit, whose holding page has a spinner and needs
   JavaScript to move on.
 
-  Prototype only, developers don't build this: after 15 seconds the page moves
+  Prototype only, developers don't build this: after 5 seconds the page moves
   on by itself to the result (a meta refresh in the head), so the demo keeps
   going. Automated accessibility checks flag a timed refresh (WCAG 2.2.1), so
   it's only here to fake the check. The footer links show the result straight
@@ -26,10 +26,10 @@
   { href: "/scheme/check-failed", text: "Prototype: show a problem checking" }
 ] %}
 
-{# Prototype only: fakes the check finishing after 15 seconds #}
+{# Prototype only: fakes the check finishing after 5 seconds #}
 {% block head %}
   {{ super() }}
-  <meta http-equiv="refresh" content="15; url=/scheme/check-result">
+  <meta http-equiv="refresh" content="5; url=/scheme/check-result">
 {% endblock %}
 
 {% block content %}
