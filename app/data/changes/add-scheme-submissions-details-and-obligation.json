@@ -1,0 +1,21 @@
+{
+  "title": "Add the compliance scheme view: submissions, scheme details and indicative obligation (EB-453)",
+  "type": "new",
+  "area": "compliance-schemes",
+  "date": "2026-12-04",
+  "why": "EB-453: a compliance scheme reports its members' battery data each quarter. This is where a scheme lands when it signs in, and the 3 things it needs to see. Built from Rich's wireframes and the sessions with Mak and Jen on 2 and 3 December.\n\n**What changed**\n\n- Submissions is the first tab and the landing page, as in Submit. It shows every quarter in a year, with its status, and a year filter. No sorting: there are only 4 quarters\n- Scheme details: the scheme's registration details and how many members it has. Members and changes to details are in Manage account, so there's no Members tab\n- Indicative obligation: the same page as the regulators', with a year to choose\n- The 3 pages use the MOJ sub navigation, under the scheme's name\n- The statuses match Submit's where they mean the same thing\n\n**Lined up with Submit**\n\n- Submit's header, stripped back, and its page layout. See [Patterns](/compliance-schemes/patterns)\n\n**Prototype only**\n\n- The certificate button does nothing yet: we don't know what format the certificate is\n- The words are in `app/content/scheme/`",
+  "pages": [
+    {
+      "label": "Submissions",
+      "url": "/scheme/submissions"
+    },
+    {
+      "label": "Scheme details",
+      "url": "/scheme/scheme-details"
+    },
+    {
+      "label": "Indicative obligation",
+      "url": "/scheme/indicative-obligation"
+    }
+  ]
+}

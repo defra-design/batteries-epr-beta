@@ -1,0 +1,69 @@
+{% extends "layouts/areas.html" %}
+
+{#
+  Compliance schemes, Patterns (/compliance-schemes/patterns), 7 December 2026.
+  What scheme pages align with, and what we're unsure of. Anything here from
+  outside the GOV.UK Design System is also in the README, "Add-ons".
+  The fuller notes are in Marie's Regulator journey doc, "PoM: scheme submits".
+#}
+
+{% set pageName = "Compliance scheme patterns" %}
+{% set area = "compliance-schemes" %}
+{% set section = "patterns" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-xl">Compliance schemes</span>
+    <h1 class="govuk-heading-xl">Patterns</h1>
+
+    <p class="govuk-body-l">Compliance scheme pages align with Submit, the packaging EPR service, so a scheme that reports for packaging and batteries sees the same patterns in both.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Submit (packaging EPR)</h2>
+
+    <p class="govuk-body">Chris Neale is Submit's interaction designer. We looked at his templates on 4 December 2026, and use:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Submit's page layout, stripped back to what batteries needs</li>
+      <li>Submit's header, as an add-on (see below)</li>
+      <li>the same statuses as Submit where they mean the same thing</li>
+      <li>Submit's words for the warning and declaration on Check and submit</li>
+    </ul>
+
+    <p class="govuk-body">Where we're different from Submit, it's because batteries works differently or because of what research has told us. For example, we show a file's errors on the page, member first, and list figures to check, with optional reasons.</p>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">From outside the GOV.UK Design System</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a href="https://design-patterns.service.justice.gov.uk/components/sub-navigation/" class="govuk-link">MOJ sub navigation</a>: moving between Submissions, Scheme details and Indicative obligation</li>
+      <li><a href="https://design-patterns.service.justice.gov.uk/components/scrollable-pane/" class="govuk-link">MOJ scrollable pane</a>: every table, so on a phone only the table scrolls sideways</li>
+      <li>Submit's header: a copy of the GOV.UK One Login header's layout, with Your account and Sign out. It needs no JavaScript</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">Small things we've added</h2>
+
+    <p class="govuk-body">Each is explained in the README, "Add-ons", with how to remove it.</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Words files: the words for each page live in app/content/scheme/, so content design can change them without touching the code</li>
+      <li>Filters in a row: the year dropdown and Show button side by side</li>
+      <li>A download button on the right of a heading, as on regulator pages</li>
+    </ul>
+
+    <h2 class="govuk-heading-m govuk-!-margin-top-8">To talk about with the assessors</h2>
+
+    <p class="govuk-body">Things we and Submit are both unsure of, to take to assessment together.</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The header: a One Login-style header, when schemes sign in with Defra ID, not One Login</li>
+      <li>Waiting while a file is checked: we show words and a way out, with no spinner and no page that reloads itself. Submit has a spinner that needs JavaScript</li>
+      <li>File upload: automated checks flag the GOV.UK file upload with a drop zone (its button's spoken name doesn't match its words). To compare with the plain file upload, Rural Payments' document upload and MOJ's multiple file upload</li>
+      <li>Errors and warnings: what research tells us, to share with Submit</li>
+    </ul>
+
+    <p class="govuk-body"><a href="/compliance-schemes/changes" class="govuk-link">What's changed</a> on the compliance scheme pages.</p>
+
+  </div>
+</div>
+{% endblock %}

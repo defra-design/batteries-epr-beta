@@ -4,7 +4,8 @@
   The Regulators area: every piece of regulator work in the prototype, in one table, newest first.
 
   Add-on: MOJ scrollable pane, so only the table scrolls sideways at small widths, not the page.
-  The Page column wraps (app-table-cell--wrap), so the table fits a desktop.
+  The Design column wraps (app-table-cell--wrap), so the table fits a desktop.
+  Add-on: the Ticket column doesn't (app-table-cell--nowrap), so EB-453 stays on one line.
 
   Add-on: MOJ Frontend (sortable table). The table has data-module="moj-sortable-table",
   so people can sort it by any column. Without JavaScript it's a normal GOV.UK table,
@@ -14,7 +15,7 @@
     date:      "5 Nov 2026", short month, with spaces that don't break (so it stays on one line)
     sortDate:  "2026-11-05" (so the date column sorts properly)
     version:   1, 2, 3... An alternative to a version is the number and B, in quotes: "3B"
-    title:     the page name, descriptive enough on its own. It's the link
+    title:     what the design is (a journey or a screen), short but clear on its own. It's the link
     href:      the page
     status:    Ideation, Validation, Refinement, Ready for UR, Ready for dev, Test later or Discounted
     tickets:   the Jira tickets, for example ["EB-366", "EB-367"]. Leave it [] if not known yet: it shows "To confirm"
@@ -45,6 +46,7 @@
    (4 and 5), each starting at the list of submissions, then every earlier
    page. The separate version 4 and 5 pages are hidden below. tickets: one or
    more Jira tickets, each on its own line #}
+{# 7 December 2026: versions 4 and 5 are ready for user research (Marie) #}
 {% set work = [
   {
     date: "30 Nov 2026", sortDate: "2026-11-30", version: 3,
@@ -56,13 +58,13 @@
     date: "19 Nov 2026", sortDate: "2026-11-19", version: 5,
     title: "Regulator placed on the market submissions: the whole journey, from the list of submissions to a decision",
     href: "/regulator/pom-submissions/v5",
-    status: "Ideation", tickets: ["EB-366", "EB-367"]
+    status: "Ready for UR", tickets: ["EB-366", "EB-367"]
   },
   {
     date: "18 Nov 2026", sortDate: "2026-11-18", version: 4,
     title: "Regulator placed on the market submissions: the whole journey, from the list of submissions to a decision",
     href: "/regulator/pom-submissions/v4",
-    status: "Ideation", tickets: ["EB-366", "EB-367"]
+    status: "Ready for UR", tickets: ["EB-366", "EB-367"]
   },
   {
     date: "16 Nov 2026", sortDate: "2026-11-16", version: 3,
@@ -171,7 +173,7 @@
     date: "17 Nov 2026", sortDate: "2026-11-17", version: 4,
     title: "Placed on the market submissions, latest quarter, one link per row (start of the version 4 journey)",
     href: "/regulator/pom-submissions/v4",
-    status: "Ideation", ticket: ""
+    status: "Ready for UR", ticket: ""
   }
 ] %}
 #}
@@ -192,16 +194,16 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
 
-    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Regulator prototypes">
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Regulator designs">
     <table class="govuk-table" data-module="moj-sortable-table">
-      <caption class="govuk-table__caption govuk-table__caption--m">Regulator prototypes</caption>
+      <caption class="govuk-table__caption govuk-table__caption--m">Regulator designs</caption>
       <thead class="govuk-table__head">
         <tr class="govuk-table__row">
           <th scope="col" class="govuk-table__header" aria-sort="descending">Date</th>
           <th scope="col" class="govuk-table__header govuk-table__header--numeric" aria-sort="none">Version</th>
-          <th scope="col" class="govuk-table__header app-table-cell--wrap" aria-sort="none">Page</th>
+          <th scope="col" class="govuk-table__header app-table-cell--wrap" aria-sort="none">Design</th>
           <th scope="col" class="govuk-table__header" aria-sort="none">Status</th>
-          <th scope="col" class="govuk-table__header" aria-sort="none">Ticket</th>
+          <th scope="col" class="govuk-table__header app-table-cell--nowrap" aria-sort="none">Ticket</th>
         </tr>
       </thead>
       <tbody class="govuk-table__body">
@@ -211,7 +213,7 @@
           <td class="govuk-table__cell govuk-table__cell--numeric">{{ item.version }}</td>
           <td class="govuk-table__cell app-table-cell--wrap"><a href="{{ item.href }}" class="govuk-link">{{ item.title }}</a></td>
           <td class="govuk-table__cell"><strong class="govuk-tag {{ statusClasses[item.status] }}">{{ item.status }}</strong></td>
-          <td class="govuk-table__cell">{% if item.tickets and item.tickets.length %}{% for t in item.tickets %}<a href="https://eaflood.atlassian.net/browse/{{ t }}" class="govuk-link">{{ t }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}To confirm{% endif %}</td>
+          <td class="govuk-table__cell app-table-cell--nowrap">{% if item.tickets and item.tickets.length %}{% for t in item.tickets %}<a href="https://eaflood.atlassian.net/browse/{{ t }}" class="govuk-link">{{ t }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}To confirm{% endif %}</td>
         </tr>
         {% endfor %}
       </tbody>

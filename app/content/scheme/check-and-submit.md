@@ -34,15 +34,6 @@ total placed on the market
 ## Tonnes
 tonnes
 
-## Supporting documents
-Supporting documents
-
-## No documents
-None
-
-## Change
-Change
-
 ## Figures heading
 Figures to check
 

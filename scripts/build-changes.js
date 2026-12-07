@@ -22,6 +22,11 @@
  *   - run it with: npm run changes
  *   - screenshots: for each page, one pair at 1020 pixels wide (desktop) and
  *     one at 320 pixels wide, from the top of the page to the end of the content
+ *   - areas (7 December 2026): a record can have "area": "regulators" (the
+ *     default) or "compliance-schemes". Each area gets its own list, at
+ *     /regulators/changes and /compliance-schemes/changes, and each change
+ *     page is in its area's menu. /changes still lists every change, so
+ *     old links keep working. The change pages stay at /changes/<slug>
  *   - diagrams (18 November 2026): a record can have "diagrams", a list of
  *     { "label", "image", "alt" }. Each shows under the title, full width,
  *     before the "why", so the journey comes first. The "why" must still say
@@ -138,9 +143,17 @@ function imageSrc (p) { return /^[\w./-]+\.png$/.test(p) && p.indexOf('..') === 
 // control character that a browser could read as another site
 function pageHref (u) { return /^\/(?![\/\\])[^\s\\\x00-\x1f]*$/.test(String(u)) ? esc(u) : null }
 
-function page (title, body, back) {
+// The areas: where each list goes, and its words
+const AREAS = {
+  regulators: { name: 'Regulators', about: 'the regulator pages' },
+  'compliance-schemes': { name: 'Compliance schemes', about: 'the compliance scheme pages' }
+}
+function areaOf (r) { return Object.prototype.hasOwnProperty.call(AREAS, r.area) ? r.area : 'regulators' }
+
+function page (title, body, back, area) {
   return MARK + '\n{% extends "' + layout + '" %}\n\n' +
-    '{% set pageName = "' + esc(title) + '" %}\n{% set area = "changes" %}\n\n' +
+    '{% set pageName = "' + esc(title) + '" %}\n' +
+    (area ? '{% set area = "' + area + '" %}\n{% set section = "changes" %}\n\n' : '\n') +
     (back ? '{% block beforeContent %}\n<a href="' + back[0] + '" class="govuk-back-link">' + back[1] + '</a>\n{% endblock %}\n\n' : '') +
     '{% block content %}\n' + body + '\n{% endblock %}\n'
 }
@@ -209,20 +222,40 @@ records.forEach(function (r) {
     })
     body += '</div>\n'
   })
-  write(path.join(PAGES, r.slug + '.html'), page(r.title, body, ['/changes', 'What\'s changed']))
+  const a = areaOf(r)
+  write(path.join(PAGES, r.slug + '.html'), page(r.title, body, ['/' + a + '/changes', 'What\'s changed'], a))
 })
 
-let index = '<div class="govuk-grid-row">\n<div class="govuk-grid-column-two-thirds">\n<h1 class="govuk-heading-xl">What\'s changed</h1>\n' +
-  '<p class="govuk-body-l">Interaction design changes to the prototype: what changed and why. Newest first.</p>\n' +
-  '<p class="govuk-body">Content changes aren\'t listed here. See every <a href="https://github.com/defra-design/batteries-epr-beta/commits/main/app/content" class="govuk-link" rel="noreferrer noopener" target="_blank">content change on GitHub (opens in new tab)</a>.</p>\n'
-if (!records.length) index += '<p class="govuk-body">No changes recorded yet.</p>\n'
-records.forEach(function (r) {
-  index += '<div class="govuk-!-margin-bottom-6">\n' +
-    '<p class="govuk-body-s govuk-!-margin-bottom-1">' + longDate(r.date) + (tags(r) ? ' ' + tags(r) : '') + '</p>\n' +
-    '<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/' + r.slug + '">' + esc(r.title) + '</a></h2>\n' +
-    '<p class="govuk-body">' + esc(summary(r.why)) + '</p>\n</div>\n'
+// A list of changes, newest first
+function list (items) {
+  let html = ''
+  if (!items.length) html += '<p class="govuk-body">No changes recorded yet.</p>\n'
+  items.forEach(function (r) {
+    html += '<div class="govuk-!-margin-bottom-6">\n' +
+      '<p class="govuk-body-s govuk-!-margin-bottom-1">' + longDate(r.date) + (tags(r) ? ' ' + tags(r) : '') + '</p>\n' +
+      '<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/' + r.slug + '">' + esc(r.title) + '</a></h2>\n' +
+      '<p class="govuk-body">' + esc(summary(r.why)) + '</p>\n</div>\n'
+  })
+  return html
+}
+const contentNote = '<p class="govuk-body">Content changes aren\'t listed here. See every <a href="https://github.com/defra-design/batteries-epr-beta/commits/main/app/content" class="govuk-link" rel="noreferrer noopener" target="_blank">content change on GitHub (opens in new tab)</a>.</p>\n'
+
+// Each area's list
+Object.keys(AREAS).forEach(function (a) {
+  const html = '<div class="govuk-grid-row">\n<div class="govuk-grid-column-two-thirds">\n' +
+    '<span class="govuk-caption-xl">' + AREAS[a].name + '</span>\n<h1 class="govuk-heading-xl">What\'s changed</h1>\n' +
+    '<p class="govuk-body-l">Interaction design changes to ' + AREAS[a].about + ': what changed and why. Newest first.</p>\n' +
+    contentNote + list(records.filter(function (r) { return areaOf(r) === a })) + '</div>\n</div>\n'
+  const dir = path.join(ROOT, 'app', 'views', a)
+  fs.mkdirSync(dir, { recursive: true })
+  write(path.join(dir, 'changes.html'), page('What\'s changed: ' + AREAS[a].name, html, null, a))
 })
-index += '</div>\n</div>\n'
+
+// Every change, at /changes, so old links keep working. Not in a menu
+let index = '<div class="govuk-grid-row">\n<div class="govuk-grid-column-two-thirds">\n<h1 class="govuk-heading-xl">What\'s changed</h1>\n' +
+  '<p class="govuk-body-l">Every interaction design change to the prototype, in all areas. Newest first.</p>\n' +
+  '<p class="govuk-body">Each area has its own list: <a href="/regulators/changes" class="govuk-link">Regulators</a> and <a href="/compliance-schemes/changes" class="govuk-link">Compliance schemes</a>.</p>\n' +
+  contentNote + list(records) + '</div>\n</div>\n'
 write(path.join(PAGES, 'index.html'), page('What\'s changed', index))
 
-console.log('Wrote ' + records.length + ' change ' + (records.length === 1 ? 'page' : 'pages') + ' and the index, in app/views/changes/. They open at /changes.')
+console.log('Wrote ' + records.length + ' change ' + (records.length === 1 ? 'page' : 'pages') + ' in app/views/changes/, and the lists at /changes, /regulators/changes and /compliance-schemes/changes.')

@@ -33,6 +33,12 @@ router.get('/regulator/indicative-obligation', (req, res) => {
   res.redirect('/regulators')
 })
 
+// Patterns moved into the Regulators area (7 December 2026), as it was all
+// about regulator pages. Old links go there instead
+router.get('/patterns', (req, res) => {
+  res.redirect('/regulators/patterns')
+})
+
 // -----------------------------------------------------------------------------
 // EB-324: placed on the market (PoM) submissions, brief and full versions (5 November 2026)
 // The filters are a plain form (GET), so they work without JavaScript. The

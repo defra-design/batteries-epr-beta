@@ -3,18 +3,17 @@
 {#
   EB-453: We're checking your file (7 December 2026). Shown after Upload and check.
 
-  Kept simple and vanilla (Marie, 7 December): just words, no spinner, no
-  "check if it's ready" button, and no page that reloads itself (automated
-  accessibility checks flag a timed reload as a failure, WCAG 2.2.1).
-  - Something to read: what we're checking
-  - That they don't have to wait: we'll email them, and the status shows on
-    Submissions. A way out: Go to your submissions
-  How the real page moves on to the result is for the devs, once we know how
-  long a check takes (it may be quick enough not to need this page). To take
-  to the assessors with Submit, whose holding page has a spinner and needs
+  Kept simple and vanilla (Marie, 7 December): words, and a way out if it gets
+  stuck. No spinner and no "check if it's ready" button. How the real page
+  moves on is for the devs, once we know how long a check takes. To take to
+  the assessors with Submit, whose holding page has a spinner and needs
   JavaScript to move on.
 
-  Prototype only: the footer links show the result, or a problem checking.
+  Prototype only, developers don't build this: after 15 seconds the page moves
+  on by itself to the result (a meta refresh in the head), so the demo keeps
+  going. Automated accessibility checks flag a timed refresh (WCAG 2.2.1), so
+  it's only here to fake the check. The footer links show the result straight
+  away, or a problem checking.
   The words: app/content/scheme/checking.md
 #}
 
@@ -27,12 +26,20 @@
   { href: "/scheme/check-failed", text: "Prototype: show a problem checking" }
 ] %}
 
+{# Prototype only: fakes the check finishing after 15 seconds #}
+{% block head %}
+  {{ super() }}
+  <meta http-equiv="refresh" content="15; url=/scheme/check-result">
+{% endblock %}
+
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    <p class="govuk-body">{{ words.intro }}</p>
 
     <p class="govuk-body">{{ words.whatWeCheckIntro }}</p>
     <ul class="govuk-list govuk-list--bullet">
@@ -41,9 +48,7 @@
       <li>{{ words.check3 }}</li>
     </ul>
 
-    {{ words.youDoNotNeedToWait | paragraphs }}
-
-    <p class="govuk-body"><a href="/scheme/submissions" class="govuk-link">{{ words.goToSubmissions }}</a></p>
+    <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>.</p>
 
   </div>
 </div>

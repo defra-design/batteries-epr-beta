@@ -1,0 +1,128 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "What's changed: Regulators" %}
+{% set area = "regulators" %}
+{% set section = "changes" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-xl">Regulators</span>
+<h1 class="govuk-heading-xl">What's changed</h1>
+<p class="govuk-body-l">Interaction design changes to the regulator pages: what changed and why. Newest first.</p>
+<p class="govuk-body">Content changes aren't listed here. See every <a href="https://github.com/defra-design/batteries-epr-beta/commits/main/app/content" class="govuk-link" rel="noreferrer noopener" target="_blank">content change on GitHub (opens in new tab)</a>.</p>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">30 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-view-an-indicative-obligation">Add a page to choose a year and scheme, before the indicative obligation (EB-327)</a></h2>
+<p class="govuk-body">EB-327: a regulator signs in, chooses a compliance scheme and a year, and sees that scheme's indicative obligation, to compare with NPWD. The dev ticket describes a list of schemes for a year, with a link to each. Instead, this is one question page, so changing the year doesn't reload a list.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">19 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-version-5-simpler-query-journey">Version 5: choose members to query on their own page, then check them (EB-367)</a></h2>
+<p class="govuk-body">Version 5 changes how regulators choose which members to query. Version 4 stays as it was, so the two can be compared.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/rethink-after-team-walkthrough">What changed in version 4 after the team walkthrough (EB-366 and EB-367)</a></h2>
+<p class="govuk-body">Marie showed version 4 to the team on 18 November. Afterwards, she reviewed the whole journey against common usability principles and made a number of changes. This page explains what changed and why. The other change logs from 18 November have more detail.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-paging-to-members">Show 30 members at a time on the Members page (EB-366)</a></h2>
+<p class="govuk-body">The Members page now shows 30 members at a time, with links to the other pages underneath. Before, all members were on one page. Recycling Lives has 281 members, so this meant a lot of scrolling. A keyboard user would also have had to press Tab more than 560 times to reach the end, because each row has a tickbox and a link.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-version-4-make-a-decision">Add version 4: making a decision on a submission (EB-367)</a></h2>
+<p class="govuk-body">EB-367: regulators accept, query or reject a placed on the market submission. Most of the time they go back and forth with the scheme before accepting, so querying is the main job, and a query is often about particular members. Designed and built on 18 November, in version 4, after EB-366.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/move-make-a-decision-to-continue">Move the decision button to the bottom of every page (EB-367)</a></h2>
+<p class="govuk-body">The Make a decision button used to be at the top of the Flags and Members pages, above the table. This asked regulators to decide before they had looked at anything. In Alex's regulator prototype, the Assign button works at the top because assigning is the main job on that page. Here, regulators need to check the submission first.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026</p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/show-days-since-submitted">Show the submitted date and how long ago, with Overdue after 28 days</a></h2>
+<p class="govuk-body">Mak asked us to make it easy to see how long it's been since a return was sent, for the few EA users who review within 10 days. David confirmed regulators have 28 consecutive days.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">18 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/update-decision-options-and-messages">Make a decision on one page, and see messages and notes on Submission details (EB-367)</a></h2>
+<p class="govuk-body">After the team walkthrough on 18 November, Marie reviewed the whole journey. These are the changes to making a decision, and why we made them.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">17 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-version-4-member-figures">Add version 4: checking a member's figures (EB-366)</a></h2>
+<p class="govuk-body">Version 4 is for EB-366: regulators checking the figures in a placed on the market submission. It's a copy of version 3's journey, with its own pages and words, so version 3 stays as it was played back and tested. Start at the submissions list for the latest quarter.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">17 November 2026 <strong class="govuk-tag">Fix</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/update-regulator-pages-after-content-changes">Update the placed on the market pages again, after content updates changed how they work</a></h2>
+<p class="govuk-body">These pages were played back to the team on 16 November (EB-324 to EB-326). Content updates made on the evening of 16 November, after the playback, changed some of the page code as well as the words. That changed how some of the pages work and what they show. On 17 November we put back what the team agreed at the playback, and kept the new wording.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">16 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/update-regulator-pages-after-team-playback">Update the placed on the market pages after the team playback</a></h2>
+<p class="govuk-body">On 16 November we played EB-324 to EB-326 back to the team. These are the changes from that playback, and why. They won't go into build until after user research, so we can still change them when we hear from regulators.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">11 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/update-regulator-pages-after-design-session">Update the placed on the market pages after the team ideation session</a></h2>
+<p class="govuk-body">On 10 November the team reviewed the regulator placed on the market pages (EB-324 to EB-326) in an ideation session. These are the changes we made from what came up, and why.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">9 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-members-page">Add the members page, in brief and full versions</a></h2>
+<p class="govuk-body">Regulators need to see who the members of a scheme are. This is the members list only: each producer's figures by chemistry and category look like they're part of EB-366 (checking a submission), to be confirmed.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">9 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/move-welsh-language-link-below-beta-banner">Move the Welsh language link below the beta banner</a></h2>
+<p class="govuk-body">The Welsh language link now sits below the beta banner, on the right, on every regulator page. It was in the service navigation.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">6 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-beta-banner-and-welsh-language-link">Add a beta banner and a Welsh language link to regulator pages</a></h2>
+<p class="govuk-body">Every regulator page now has a beta banner and a link to switch to Welsh. Both use standard GOV.UK components, so they work the same way as other government services.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">6 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-pom-submission-page">Add the placed on the market submission and organisation details pages, in brief and full versions</a></h2>
+<p class="govuk-body">Regulators need to see one scheme's submission for a quarter, who submitted it, and the scheme's details if they need them. There are two versions for the team to look at and say what we can build. We'd rather test one. Each version has 2 pages: the submission, then the organisation details.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">6 November 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/update-pom-submissions-statuses-and-overdue">Update statuses, overdue and empty cells on the placed on the market submissions pages</a></h2>
+<p class="govuk-body">Content design updated the statuses and how overdue returns look.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">5 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-indicative-obligation-version-3">Add version 3 of the indicative obligation check, with the latest content</a></h2>
+<p class="govuk-body">Version 2 was built to check our figures match NPWD, so it doesn't explain the obligation to a regulatory officer. Version 3 is a content design rewrite, for user research.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">5 November 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-pom-submissions-dashboard">Add the placed on the market submissions page, in two versions to compare</a></h2>
+<p class="govuk-body">Regulators need one place to see which compliance schemes have sent their placed on the market data, and what needs reviewing first. We don't know yet whether they want one quarter at a time or everything, so there are two versions to test.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">28 October 2026 <strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/split-indicative-obligation-check-into-versions">Split the indicative obligation check into three dated versions</a></h2>
+<p class="govuk-body">At the 28 October playback the team chose the calculation table only, without the chemistry split.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">27 October 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-indicative-obligation-check">Add the indicative obligation check</a></h2>
+<p class="govuk-body">Regulators had no page to check that a compliance scheme's indicative obligation in the new service matches NPWD.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">27 October 2026 <strong class="govuk-tag">Fix</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/fix-accessibility-indicative-obligation-check">Fix accessibility issues on the indicative obligation check</a></h2>
+<p class="govuk-body">Some section titles weren't real headings, the versions shared one page title, and the tables had no captions.</p>
+</div>
+</div>
+</div>
+
+{% endblock %}

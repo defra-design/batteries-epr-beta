@@ -140,7 +140,6 @@ module.exports = function (router) {
     r.uploads = (r.uploads || 0) + 1
     r.fileName = fileName.split(/[\\/]/).pop()
     r.uploadedAt = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' at ', ', ').replace(' pm', 'pm').replace(' am', 'am')
-    r.documents = []
     r.reasons = {}
     res.redirect('/scheme/checking')
   })
@@ -148,10 +147,10 @@ module.exports = function (router) {
   // "We're checking your file" (Marie, 7 December). Kept simple and vanilla:
   // no spinner, no "check if it's ready" button and no page that reloads
   // itself (automated checks flag a timed reload as an accessibility failure).
-  // Just the words: what we're checking, that we'll email when it's done, and
-  // a way out to Submissions. How the real page moves on is for the devs:
-  // how long a check takes decides whether it's needed at all.
-  // Prototype only: footer links show the result, or a problem checking.
+  // Just the words: what we're checking, and a way out to Submissions if it
+  // gets stuck. How the real page moves on is for the devs.
+  // Prototype only: the page moves on to the result after 15 seconds (see
+  // the page), and footer links show the result, or a problem checking.
   router.get('/scheme/checking', (req, res) => {
     const r = report(req)
     if (!r.uploads) return res.redirect('/scheme/upload')
@@ -206,14 +205,6 @@ module.exports = function (router) {
     res.redirect('/scheme/check-figures?error=next')
   })
 
-  // After the figures: supporting documents, only if a figure is to be
-  // explained in one. Otherwise on to Check and submit (not built yet).
-  function afterFigures (r) {
-    const reasons = r.reasons || {}
-    const anyDocument = Object.values(reasons).some(a => a && a.inDocument)
-    return anyDocument ? '/scheme/supporting-documents' : '/scheme/check-and-submit'
-  }
-
   // One figure per page (Marie, 7 December), "Figure 2 of 5"
   router.get('/scheme/check-figures/:id', (req, res) => {
     const r = report(req)
@@ -240,31 +231,63 @@ module.exports = function (router) {
     const i = list.findIndex(x => x.id === req.params.id)
     if (i < 0) return res.redirect('/scheme/check-figures')
     r.reasons = r.reasons || {}
+    const before = r.reasons[req.params.id] || {}
+    const inDocument = [].concat((req.body || {}).inDocument || []).includes('yes')
     r.reasons[req.params.id] = {
       reason: String((req.body || {}).reason || '').trim(),
-      inDocument: [].concat((req.body || {}).inDocument || []).includes('yes')
+      inDocument,
+      // Keep a document already uploaded for this figure, unless they've unticked the box
+      documents: inDocument ? (before.documents || []) : []
     }
-    if (req.query.change === 'yes') return res.redirect('/scheme/check-and-submit')
+    const changing = req.query.change === 'yes'
+    // Ticked "I'll explain this in a supporting document": upload it now, for
+    // this figure (Marie, 7 December: people forget which document is which
+    // if they're all uploaded at the end)
+    if (inDocument) return res.redirect('/scheme/check-figures/' + req.params.id + '/document' + (changing ? '?change=yes' : ''))
+    if (changing) return res.redirect('/scheme/check-and-submit')
     // After the last figure, on to the next step (Marie, 7 December: schemes
     // look at every figure, then carry on)
     const nextFigure = list[i + 1]
-    res.redirect(nextFigure ? '/scheme/check-figures/' + nextFigure.id : afterFigures(r))
+    res.redirect(nextFigure ? '/scheme/check-figures/' + nextFigure.id : '/scheme/check-and-submit')
   })
 
-  router.get('/scheme/supporting-documents', (req, res) => {
+  // Upload a supporting document for one figure (Marie, 7 December), straight
+  // after ticking "I'll explain this in a supporting document" on it. Then on
+  // to the next figure, or back to Check and submit if changing.
+  // Prototype only: the form sends just the files' names, which we keep to
+  // show on Check and submit
+  function figureDocument (req, res, error) {
     const r = report(req)
-    const reasons = r.reasons || {}
-    res.render('scheme/supporting-documents', {
+    const list = checks.warnings()
+    const w = list.find(x => x.id === req.params.id)
+    if (!w) return res.redirect('/scheme/check-figures')
+    const changing = req.query.change === 'yes'
+    res.render('scheme/figure-document', {
       quarterText: quarterTextFor(r),
-      figures: checks.warnings().filter(w => reasons[w.id] && reasons[w.id].inDocument)
+      changing,
+      backLink: '/scheme/check-figures/' + w.id + (changing ? '?change=yes' : ''),
+      w,
+      total: list.length,
+      answer: (r.reasons || {})[w.id] || {},
+      error
     })
-  })
+  }
 
-  // The prototype keeps just the documents' names, to list on Check and submit
-  router.post('/scheme/supporting-documents', (req, res) => {
+  router.get('/scheme/check-figures/:id/document', (req, res) => figureDocument(req, res, false))
+
+  router.post('/scheme/check-figures/:id/document', (req, res) => {
     const r = report(req)
-    r.documents = [].concat((req.body || {}).supportingDocuments || []).filter(Boolean)
-    res.redirect('/scheme/check-and-submit')
+    const list = checks.warnings()
+    const i = list.findIndex(x => x.id === req.params.id)
+    if (i < 0) return res.redirect('/scheme/check-figures')
+    const answer = ((r.reasons = r.reasons || {})[req.params.id] = r.reasons[req.params.id] || { inDocument: true })
+    const files = [].concat((req.body || {}).supportingDocuments || []).filter(Boolean)
+    // A new file replaces what was there. No file, and nothing uploaded before: an error
+    if (files.length) answer.documents = files
+    if (!(answer.documents || []).length) return figureDocument(req, res, true)
+    if (req.query.change === 'yes') return res.redirect('/scheme/check-and-submit')
+    const nextFigure = list[i + 1]
+    res.redirect(nextFigure ? '/scheme/check-figures/' + nextFigure.id : '/scheme/check-and-submit')
   })
 
   // Check and submit (7 December 2026). The file's details in a summary list,
@@ -283,8 +306,6 @@ module.exports = function (router) {
       count: list.length,
       withReason: list.filter(w => w.answer && (w.answer.reason || w.answer.inDocument)).length,
       members: checks.byMember(list),
-      documents: r.documents || [],
-      anyDocument: Object.values(reasons).some(a => a && a.inDocument),
       scheme: data.scheme,
       sender: data.scheme.delegatedPeople[0],
       declarationError

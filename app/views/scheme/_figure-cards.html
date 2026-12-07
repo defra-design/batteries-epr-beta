@@ -6,11 +6,12 @@
   just used. Could work for regulators too).
   Needs: members (from checks.byMember), words (app/content/scheme/check-figures.md),
   fw (the same words, for what we found) and showChange.
+  A figure explained in a supporting document shows the document's name.
 #}
 {% for m in members %}
   {% set rows = [] %}
   {% for w in m.warnings %}
-    {% set findingHtml %}{% include "scheme/_finding.html" %}<br>{{ words.reason }}: {% if w.answer and w.answer.reason %}{{ words.reasonAdded }}{% elif w.answer and w.answer.inDocument %}{{ words.explainInDocument }}{% elif w.answer %}{{ words.noReasonGiven }}{% else %}{{ words.notLookedAt }}{% endif %}{% endset %}
+    {% set findingHtml %}{% include "scheme/_finding.html" %}<br>{{ words.reason }}: {% if w.answer and w.answer.reason %}{{ words.reasonAdded }}{% elif w.answer and w.answer.inDocument %}{{ words.explainInDocument }}{% for d in w.answer.documents %}{{ ": " if loop.first else ", " }}{{ d }}{% endfor %}{% elif w.answer %}{{ words.noReasonGiven }}{% else %}{{ words.notLookedAt }}{% endif %}{% endset %}
     {% set rows = (rows.push({
       key: { text: w.chemistry },
       value: { html: findingHtml },

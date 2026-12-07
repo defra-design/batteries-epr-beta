@@ -1,0 +1,18 @@
+{
+  "title": "Add check and submit, and sent for approval, lined up with Submit (EB-453)",
+  "type": "new",
+  "area": "compliance-schemes",
+  "date": "2026-12-07",
+  "order": 1,
+  "why": "Once the file has no errors, the scheme checks what it's sending and sends it to its approved person.\n\n**What changed**\n\n- Check and submit: the reporting period, file, who's submitting, members, the quarter's total and supporting documents, then each figure to check, with Change links\n- Submit's warning about enforcement, and its declaration, word for word. The declaration must be ticked\n- Sent for approval: a confirmation panel, the email we've sent, and what happens next. For now it goes to the approved person (Mak). Who can submit is still to agree with the team\n\n**Different from Submit**\n\n- We show the figures to check on the same page, with Change, so the scheme can see its reasons before sending\n- The uploaded file has no Change link: to change it, the scheme uploads again",
+  "pages": [
+    {
+      "label": "Check and submit",
+      "url": "/scheme/check-and-submit"
+    },
+    {
+      "label": "Sent for approval",
+      "url": "/scheme/sent-for-approval"
+    }
+  ]
+}

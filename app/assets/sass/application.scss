@@ -51,6 +51,15 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
   white-space: normal;
 }
 
+// Add-on: keep a short value on one line in a table (7 December 2026).
+// WHY: browsers can break a line at a hyphen, so a Jira ticket like EB-453
+// split over 2 lines ("EB-" and "453") when the table was squeezed.
+// USE: add this class to the cells of a column of short codes, like tickets.
+// FOR DEVELOPERS: only needed in the prototype's own list of designs.
+.app-table-cell--nowrap {
+  white-space: nowrap;
+}
+
 // Add-on: one fix to the MOJ scrollable pane. Visually hidden text inside the
 // table (for example "View submission (Valpak Ltd)") is positioned absolutely,
 // so without this it escapes the pane and makes the whole page scroll sideways

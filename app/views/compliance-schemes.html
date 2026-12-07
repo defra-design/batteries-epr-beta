@@ -1,13 +1,45 @@
 {% extends "layouts/areas.html" %}
 
 {#
-  The Compliance schemes area. One piece of work so far, so a short section
-  rather than the table from app/views/regulators.html. Swap to the table
-  when there's more.
+  The Compliance schemes area: every piece of compliance scheme work in the
+  prototype, in one table, newest first. Same table as app/views/regulators.html,
+  without sorting (a short list).
+
+  Add-on: MOJ scrollable pane, so only the table scrolls sideways at small widths.
+  Add-on: the Ticket column doesn't wrap (app-table-cell--nowrap), so EB-453 stays on one line.
+
+  To add work: add it to the top of "work" below. Each item:
+    date:      "4 Dec 2026", short month, with spaces that don't break
+    version:   1, 2, 3... An alternative to a version is the number and B, in quotes: "1B"
+    title:     what the design is (a journey or a screen), short but clear on its own. It's the link
+    href:      the page
+    status:    Ideation, Validation, Refinement, Ready for UR, Ready for dev, Test later or Discounted
+    tickets:   the Jira tickets, for example ["EB-453"]. Leave it [] if not known yet
 #}
 
 {% set pageName = "Compliance schemes" %}
 {% set area = "compliance-schemes" %}
+
+{% set statusClasses = {
+  "Ideation": "govuk-tag--teal",
+  "Validation": "govuk-tag--yellow",
+  "Refinement": "govuk-tag--pink",
+  "Ready for UR": "govuk-tag--blue",
+  "Ready for dev": "govuk-tag--orange",
+  "Test later": "govuk-tag--purple",
+  "Discounted": "govuk-tag--grey"
+} %}
+
+{# One row for the whole EB-453 journey (Marie, 7 December). Started 4 December:
+   the change log has what was added when #}
+{% set work = [
+  {
+    date: "7 Dec 2026", version: 1,
+    title: "Report a quarter's battery data, from submissions to sending it for approval",
+    href: "/scheme/submissions",
+    status: "Ideation", tickets: ["EB-453"]
+  }
+] %}
 
 {% block content %}
 <div class="govuk-grid-row">
@@ -19,10 +51,37 @@
 
     <p class="govuk-body">Battery compliance schemes, acting for large producers. They register their members, report placed on the market data each quarter, by CSV or web form, and get evidence of recycling.</p>
 
-    <h2 class="govuk-heading-m govuk-!-margin-top-6">Report members' battery data (EB-453)</h2>
-    <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">In progress</strong></p>
-    <p class="govuk-body">Started 4 December 2026. The quarters for each year (where schemes land), scheme details, indicative obligation, and uploading a quarter's file. Checking the file comes next.</p>
-    <p class="govuk-body"><a href="/scheme" class="govuk-link">Start at Submissions</a></p>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="Compliance scheme designs">
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-table__caption--m">Compliance scheme designs</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Date</th>
+          <th scope="col" class="govuk-table__header govuk-table__header--numeric">Version</th>
+          <th scope="col" class="govuk-table__header app-table-cell--wrap">Design</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header app-table-cell--nowrap">Ticket</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        {% for item in work %}
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">{{ item.date }}</td>
+          <td class="govuk-table__cell govuk-table__cell--numeric">{{ item.version }}</td>
+          <td class="govuk-table__cell app-table-cell--wrap"><a href="{{ item.href }}" class="govuk-link">{{ item.title }}</a></td>
+          <td class="govuk-table__cell"><strong class="govuk-tag {{ statusClasses[item.status] }}">{{ item.status }}</strong></td>
+          <td class="govuk-table__cell app-table-cell--nowrap">{% if item.tickets and item.tickets.length %}{% for t in item.tickets %}<a href="https://eaflood.atlassian.net/browse/{{ t }}" class="govuk-link">{{ t }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}{% else %}To confirm{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
 
     <p class="govuk-body govuk-!-margin-top-6"><a href="https://batteries-epr-prototype-d620a1dd9fba.herokuapp.com/prototype#persona-complianceScheme" class="govuk-link" rel="noreferrer noopener" target="_blank">Alpha prototype: compliance scheme (opens in new tab)</a></p>
 

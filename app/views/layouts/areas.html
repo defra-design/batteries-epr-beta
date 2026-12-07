@@ -1,29 +1,41 @@
 {#
-  Layout for the prototype's own list pages: the homepage, one page per area
-  (Regulators, Compliance schemes, Treatment operators, Producers), Patterns
-  and the change log (What's changed).
+  Layout for the prototype's own pages, for the team: the homepage, and each
+  area's pages (Regulators, Compliance schemes, Treatment operators, Producers).
+  These pages aren't part of the design, so the design pages don't use it.
 
-  It adds a menu to the GOV.UK service navigation: the service name (the
-  homepage), Patterns and What's changed. The area pages are linked from the
-  homepage, not the menu. These pages are
-  for the team, not part of the design, so the design pages don't use it.
+  Organised by area (7 December 2026). Regulators and Compliance schemes each
+  have 3 pages, in the GOV.UK service navigation:
+    Designs         /regulators                  every piece of work, newest first
+    Patterns        /regulators/patterns         what we align with, and why
+    What's changed  /regulators/changes          the change log (made by npm run changes)
+  The homepage lists the areas, with no menu.
 
   Use it in a page with:
     {% extends "layouts/areas.html" %}
-    {% set area = "regulators" %}   (leave it out on the homepage)
+    {% set area = "regulators" %}      (leave it out on the homepage)
+    {% set section = "patterns" %}     (designs, patterns or changes. Leave it
+                                        out on the area's main page)
 #}
 
 {% extends "layouts/main.html" %}
 
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
+{# The areas with Patterns and What's changed pages #}
+{% set areasWithPages = ["regulators", "compliance-schemes"] %}
+
 {% block govukServiceNavigation %}
+  {% set navigation = [] %}
+  {% if area in areasWithPages %}
+    {% set navigation = [
+      { href: "/" + area, text: "Designs", active: not section or section == "designs" },
+      { href: "/" + area + "/patterns", text: "Patterns", active: section == "patterns" },
+      { href: "/" + area + "/changes", text: "What's changed", active: section == "changes" }
+    ] %}
+  {% endif %}
   {{ govukServiceNavigation({
     serviceName: serviceName,
     serviceUrl: "/",
-    navigation: [
-      { href: "/patterns", text: "Patterns", active: area == "patterns" },
-      { href: "/changes", text: "What's changed", active: area == "changes" }
-    ]
+    navigation: navigation
   }) }}
 {% endblock %}

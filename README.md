@@ -25,10 +25,9 @@ Then open http://localhost:3000.
 | Branching between pages | `app/routes.js`. Versions 4 and 5 have their own files in `app/routes/` (for example `v5.js` and `v5-decision.js`), called from `app/routes.js` |
 | Dummy data | `app/data/`: the submissions (`pom-submissions.js`), one submission and its scheme (`pom-submission-details.js`), and members' figures (`member-figures.js`) |
 | Homepage | `app/views/index.html`: one section per area (Regulators, Compliance schemes, Treatment operators, Producers), each with a link to its page |
-| Area pages | `app/views/regulators.html` and so on: one sortable table of all the area's work, newest first. To add work, add it to the top of the list in the page |
-| Patterns | `app/views/patterns.html`: patterns, components and experiments we're trying out, and a link to the regulator toolkit prototype, which we align with for regulator pages |
-| What's changed (change log) | One record per interaction design change in `app/data/changes/`, screenshots in `app/assets/images/changes/`. Run `npm run changes` to build the pages in `app/views/changes/` (don't edit those by hand). Shown at `/changes`. Content changes aren't recorded: they're in GitHub's history for `app/content/` |
-| Layout for the homepage, area pages, Patterns and What's changed (adds the menu: the service name, Patterns, What's changed) | `app/views/layouts/areas.html` |
+| Area pages (organised by area, 7 December 2026) | Regulators and Compliance schemes each have 3 pages, in the menu: Designs (`app/views/regulators.html`, a table of all the area's work, newest first. To add work, add it to the top of the list in the page), Patterns (`app/views/regulators/patterns.html`: what the area's pages align with, and why) and What's changed (`/regulators/changes`, made by `npm run changes`). The same for `compliance-schemes`. `/patterns` goes to the regulators' Patterns |
+| What's changed (change log) | One record per interaction design change in `app/data/changes/`, screenshots in `app/assets/images/changes/`. Add `"area": "compliance-schemes"` to a record for scheme pages (regulators is the default). Run `npm run changes` to build the pages (don't edit those by hand): each change at `/changes/<name>`, each area's list at `/<area>/changes`, and every change at `/changes`. Content changes aren't recorded: they're in GitHub's history for `app/content/` |
+| Layout for the homepage and area pages (adds the area's menu: Designs, Patterns, What's changed) | `app/views/layouts/areas.html` |
 | Layout for regulator (internal) pages | `app/views/layouts/regulator.html` |
 | Beta banner and Welsh language navigation (every regulator page) | `app/views/layouts/regulator.html`, words in `app/content/regulator/header.md`. Both are standard GOV.UK components, not add-ons: the [phase banner](https://design-system.service.gov.uk/components/phase-banner/) and [language navigation](https://design-system.service.gov.uk/components/language-navigation/) (GOV.UK Frontend 6.5 or later). The language navigation sits below the phase banner, right aligned, in the same place as the regulator toolkit prototype. For now, Cymraeg adds `?lang=cy` to the address (as the live regulator service does) and flips which language is current, but the words stay in English. The feedback link goes to a "not built yet" page. The language is set in `app/routes.js` |
 | Service name | `app/config.json` |
@@ -85,7 +84,7 @@ System. If it isn't listed here, it shouldn't be in this repo.
 
 Every file that uses an add-on says so in a comment starting `Add-on:`.
 Search the repo for `Add-on:` to find them all. Designers can see them
-working on the Patterns page (`/patterns`).
+working on each area's Patterns page (`/regulators/patterns` and `/compliance-schemes/patterns`).
 
 They're in two groups: the ones that are part of the design, which
 developers should build, and the ones that only make the prototype work.
@@ -112,7 +111,7 @@ developers should build, and the ones that only make the prototype work.
 
 - **What it does:** components from the MOJ Design System that the GOV.UK Design System doesn't have. We use the [sortable table](https://design-patterns.service.justice.gov.uk/components/sortable-table/) (`data-module="moj-sortable-table"`). Without JavaScript it's a normal GOV.UK table
 - **Watch out:** it sorts in the browser, so it only sorts the rows on the page. Don't use it with pagination
-- **Where:** `@ministryofjustice/frontend` in `package.json` (a Prototype Kit plugin, so its styles and scripts load automatically). Used on the placed on the market submissions page (full version, all submissions), the members pages and on `app/views/regulators.html` (the list of prototypes, prototype only)
+- **Where:** `@ministryofjustice/frontend` in `package.json` (a Prototype Kit plugin, so its styles and scripts load automatically). Used on the placed on the market submissions page (full version, all submissions), the members pages and on `app/views/regulators.html` (the list of designs, prototype only)
 - **Added by:** Marie Moyles, November 2026
 - **To remove:** remove the table's `data-module` and `aria-sort` attributes, then `npm uninstall @ministryofjustice/frontend`
 
@@ -128,8 +127,15 @@ developers should build, and the ones that only make the prototype work.
 
 - **What it does:** lets one column (scheme names) wrap inside the MOJ scrollable pane, which otherwise stops every cell wrapping
 - **Why:** without it, a long scheme name made the table wider than a 1020px desktop, so it scrolled sideways on a normal screen. Web standards and fitting a desktop come first
-- **Where:** the `app-table-cell--wrap` style in `app/assets/sass/application.scss`, on the Scheme column of the placed on the market submissions pages, the File name column on the full submission page, and the Page column of the Regulators list
+- **Where:** the `app-table-cell--wrap` style in `app/assets/sass/application.scss`, on the Scheme column of the placed on the market submissions pages, the File name column on the full submission page, and the Design column of the Regulators and Compliance schemes lists
 - **Added by:** Marie Moyles, November 2026
+- **To remove:** remove the class from those cells and the style
+
+#### Keeping a ticket on one line (prototype only)
+
+- **What it does:** stops a column of short codes wrapping, so a Jira ticket like EB-453 doesn't split over 2 lines at the hyphen
+- **Where:** the `app-table-cell--nowrap` style in `app/assets/sass/application.scss`, on the Ticket column of the Regulators and Compliance schemes lists
+- **Added by:** Marie Moyles, 7 December 2026
 - **To remove:** remove the class from those cells and the style
 
 #### Filters in a row
@@ -160,7 +166,7 @@ developers should build, and the ones that only make the prototype work.
 
 #### Scheme upload demo
 
-- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. The first upload shows errors, the next shows figures to check. On "We're checking your file", footer links show the result, or a problem checking
+- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. The first upload shows errors, the next shows figures to check. On "We're checking your file", the page moves on to the result after 15 seconds by itself (a meta refresh, to fake the check: automated accessibility checks flag a timed refresh, so don't build it), and footer links show the result straight away, or a problem checking
 - **Where:** `app/routes/scheme.js`, `app/data/scheme-checks.js`, and `prototypeLinks` in `app/views/scheme/checking.html` (shown in the footer by `app/views/layouts/scheme.html`)
 - **Added by:** Marie Moyles, 7 December 2026
 - **To remove:** not needed in the real service: developers build the real upload and check
@@ -178,7 +184,8 @@ developers should build, and the ones that only make the prototype work.
 - **Links:** in a record's "why", type `[link text](https://...)`. It opens in a new tab, and "(opens in new tab)" is added for you
 - **Not recorded:** changes to the prototype itself (menus, list pages, add-ons) and content changes
 - **Screenshots:** desktop (1020 pixels wide, where GOV.UK pages stop getting wider) and 320 pixels wide (the WCAG reflow width, which is also 1280 pixels at 400% zoom), each from the top of the page to the end of the content
-- **Where:** `scripts/build-changes.js` (run it with `npm run changes`), `app/data/changes/`, `app/assets/images/changes/`, `app/views/changes/`, the `app-change-screenshot` style in `app/assets/sass/application.scss`
+- **Areas:** a record's `"area"` is `regulators` (the default) or `compliance-schemes`. Each area has its own list, and the change pages are in their area's menu
+- **Where:** `scripts/build-changes.js` (run it with `npm run changes`), `app/data/changes/`, `app/assets/images/changes/`, `app/views/changes/`, `app/views/regulators/changes.html`, `app/views/compliance-schemes/changes.html`, the `app-change-screenshot` style in `app/assets/sass/application.scss`
 - **Added by:** Alex Colbeck (record-a-change); added by Marie Moyles, November 2026
 - **To remove:** delete those, and the What's changed link in `app/views/layouts/areas.html`
 

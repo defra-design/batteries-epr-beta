@@ -7,7 +7,7 @@
     regulator's Submission details: reporting period, file (Change), when it
     was uploaded, members, the quarter's total placed on the market in tonnes
     ("July to September (Q3) 2026 total": regulators asked whether figures
-    were for the quarter or the year), supporting documents (Change)
+    were for the quarter or the year), each figure's supporting document is on its card
   - Then the figures to check as the same summary cards schemes have just
     seen, each with a Change link back to that figure's page: the change
     pattern, but with summary cards. Could work for regulators too
@@ -27,8 +27,6 @@
 {% set fw = content("scheme/check-figures") %}
 {% set pageName = ("Error: " if declarationError else "") + words.heading %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
-
-{% set documentsHtml %}{% for d in documents %}{{ d }}{% if not loop.last %}<br>{% endif %}{% else %}{{ words.noDocuments }}{% endfor %}{% endset %}
 
 {% block content %}
 <div class="govuk-grid-row">
@@ -58,9 +56,6 @@
       { key: { text: words.members }, value: { text: totals.members } },
       { key: { text: quarterText + " " + words.placedOnTheMarket }, value: { text: totals.placedOnMarket + " " + words.tonnes } }
     ), fileRows) %}
-    {% if anyDocument %}
-      {% set fileRows = (fileRows.push({ key: { text: words.supportingDocuments }, value: { html: documentsHtml }, actions: { items: [{ href: "/scheme/supporting-documents", text: words.change, visuallyHiddenText: words.supportingDocuments | lower }] } }), fileRows) %}
-    {% endif %}
     {{ govukSummaryList({ rows: fileRows }) }}
 
     <h2 class="govuk-heading-m">{{ words.figuresHeading }}</h2>

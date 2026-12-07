@@ -1,0 +1,35 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Add check and submit, and sent for approval, lined up with Submit (EB-453)" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/compliance-schemes/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">7 December 2026</span>
+<h1 class="govuk-heading-l">Add check and submit, and sent for approval, lined up with Submit (EB-453)</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--green">New</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">Once the file has no errors, the scheme checks what it's sending and sends it to its approved person.</p>
+<p class="govuk-body"><strong>What changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Check and submit: the reporting period, file, who's submitting, members, the quarter's total and supporting documents, then each figure to check, with Change links</li><li>Submit's warning about enforcement, and its declaration, word for word. The declaration must be ticked</li><li>Sent for approval: a confirmation panel, the email we've sent, and what happens next. For now it goes to the approved person (Mak). Who can submit is still to agree with the team</li></ul>
+<p class="govuk-body"><strong>Different from Submit</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>We show the figures to check on the same page, with Change, so the scheme can see its reasons before sending</li><li>The uploaded file has no Change link: to change it, the scheme uploads again</li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/scheme/check-and-submit">Check and submit</a></li>
+<li><a class="govuk-link" href="/scheme/sent-for-approval">Sent for approval</a></li>
+</ul>
+</div>
+</div>
+
+{% endblock %}

@@ -1,7 +1,9 @@
 {% extends "layouts/areas.html" %}
 
 {#
-  Patterns: the shared components and patterns we align with, and the ones
+  Regulators, Patterns (/regulators/patterns). Was /patterns until 7 December
+  2026, when the prototype was organised by area.
+  The shared components and patterns we align with, and the ones
   we use from outside the GOV.UK Design System.
   Updated 18 November 2026 for version 4 (EB-366 and EB-367), and Geoff
   Kaile's shared component library, Defra Internal Frontend.
@@ -9,8 +11,9 @@
   README, "Add-ons".
 #}
 
-{% set pageName = "Patterns" %}
-{% set area = "patterns" %}
+{% set pageName = "Regulator patterns" %}
+{% set area = "regulators" %}
+{% set section = "patterns" %}
 
 {% set libraryUrl = "https://github.com/DEFRA/waste-regulator-components-fe" %}
 {% set libraryDocs = "https://github.com/DEFRA/waste-regulator-components-fe/blob/main/docs/components/" %}
@@ -22,9 +25,10 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    <span class="govuk-caption-xl">Regulators</span>
     <h1 class="govuk-heading-xl">Patterns</h1>
 
-    <p class="govuk-body-l">The shared components we align with, and what we use from outside the GOV.UK Design System.</p>
+    <p class="govuk-body-l">Regulator pages align with the regulator toolkit, and use Defra Internal Frontend, the shared library of components. Anything new we design, we share back.</p>
 
     <h2 class="govuk-heading-m govuk-!-margin-top-8">Defra Internal Frontend</h2>
 
@@ -134,7 +138,7 @@
       <li>A checkbox column in a table, only as wide as the checkbox</li>
       <li>Remember a table's sort, when you come back to the page</li>
       <li>Save ticks as you go, so you can tick on Flags and Members before making a decision</li>
-      <li>Record a change: the <a href="/changes" class="govuk-link">What's changed</a> pages, with screenshots and journey diagrams</li>
+      <li>Record a change: the <a href="/regulators/changes" class="govuk-link">What's changed</a> pages, with screenshots and journey diagrams</li>
     </ul>
 
   </div>

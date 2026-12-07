@@ -1,0 +1,36 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Add uploading a quarter's file, fixing errors and looking at figures to check (EB-453)" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/compliance-schemes/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">7 December 2026</span>
+<h1 class="govuk-heading-l">Add uploading a quarter's file, fixing errors and looking at figures to check (EB-453)</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--green">New</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">A scheme uploads one CSV file a quarter, with all its members' figures. We check it, then the scheme fixes any errors and looks at any figures that seem unusual before sending it for approval.</p>
+<p class="govuk-body"><strong>What changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Upload: the template to download, the file rules, then the GOV.UK file upload. Supporting documents come later, only if there are figures to check</li><li>We're checking your file: says the checks usually take a few seconds and what we check, with a way out to Submissions if it's taking more than a minute. No spinner</li><li>Errors: the errors on the page, member first, with the row in the file. The scheme fixes the file and uploads it again</li><li>Figures to check: each unusual figure as a summary card. The scheme looks at each one, and can give a reason, or say it's in a supporting document. Reasons are optional, but the regulator may ask</li><li>Supporting documents: if the scheme says it'll explain a figure in a supporting document, the next page asks for it there and then, for that figure. Then on to the next figure. People forget which document goes with which figure if they upload them all at the end. Any format</li><li>A problem checking the file: says so, with a way to upload again and who to contact</li></ul>
+<p class="govuk-body"><strong>Prototype only</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The first upload has errors, the next has figures to check</li><li>We're checking your file moves on by itself after 15 seconds, to fake the check. Don't build this: automated checks flag a page that reloads itself (WCAG 2.2.1). Footer links show the result straight away, or a problem checking</li><li>Only the file name is sent, not the file</li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/scheme/upload">Upload your file</a></li>
+<li><a class="govuk-link" href="/scheme/errors">Errors in your file</a></li>
+<li><a class="govuk-link" href="/scheme/check-figures">Figures to check</a></li>
+</ul>
+</div>
+</div>
+
+{% endblock %}

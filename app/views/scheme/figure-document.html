@@ -1,0 +1,73 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Upload a supporting document for one figure (7 December 2026).
+  Shown straight after the scheme ticks "I'll explain this in a supporting
+  document" on a figure, so the document goes with the figure there and then
+  (Marie, 7 December: people forget which document is which if they're all
+  uploaded at the end). Then on to the next figure, or back to Check and
+  submit from a Change link.
+  - On its own page, not on the figure's page, so each figure page doesn't
+    have a big file upload on it
+  - "Figure 2 of 5" and the member as the caption, like the figure's page.
+    Kept short and generic (Marie, 7 December)
+  - The GOV.UK file upload, one file. A new file replaces the one before
+  - If they've already uploaded one (coming back with Back or Change), it
+    says so, and Save and continue keeps it. Save and continue, the same as
+    the figure's page
+  Any format for now ("the wild west" today, read by regulators). The aim is
+  reasons in the service, so schemes rely on documents less (Mak, 2 December).
+  Prototype only: only the file's name is sent.
+  The words: app/content/scheme/figure-document.md
+#}
+
+{% set wordsFile = "scheme/figure-document" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/check-figures") %}
+{% set cw = content("scheme/check-figure") %}
+{% set findingText %}{% include "scheme/_finding.html" %}{% endset %}
+{% set pageName = ("Error: " if error else "") + words.heading + " – " + w.chemistry + ": " + (findingText | lower) + " – " + w.member %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+{% set documents = answer.documents or [] %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: words.errorNoFile, href: "#supporting-document" }]
+      }) }}
+    {% endif %}
+
+    <p class="govuk-body govuk-!-margin-bottom-2">{{ cw.figure }} {{ w.number }} {{ cw.figureOf }} {{ total }}</p>
+    <span class="govuk-caption-l">{{ w.member }} ({{ w.bprn }})</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.intro | paragraphs }}
+
+    {% if documents.length %}
+      <p class="govuk-body">{{ words.alreadyUploaded }}</p>
+      <ul class="govuk-list">
+        {% for d in documents %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" action="/scheme/check-figures/{{ w.id }}/document{{ '?change=yes' if changing }}" novalidate>
+      {{ govukFileUpload({
+        id: "supporting-document",
+        name: "supportingDocuments",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        hint: { text: words.replaceHint } if documents.length,
+        errorMessage: { text: words.errorNoFile } if error,
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction
+      }) }}
+      {{ govukButton({ text: words.saveAndContinueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

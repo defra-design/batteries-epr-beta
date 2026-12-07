@@ -6,6 +6,9 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Heading
 We're checking your file
 
+## Intro
+We're running some checks on your file. They usually take a few seconds.
+
 ## What we check intro
 We're checking that:
 
@@ -18,8 +21,8 @@ each member is registered, with the right battery producer number and Companies 
 ## Check 3
 your figures look right compared with last quarter and the same quarter last year
 
-## You do not need to wait (paragraphs welcome)
-This usually takes a few minutes. You do not need to stay on this page. We'll email you when we've finished, and you can see where it's at on your submissions.
+## If it takes too long (before the link)
+If you've waited more than a minute,
 
-## Go to submissions
-Go to your submissions
+## Go to submissions (the link)
+go to your submissions

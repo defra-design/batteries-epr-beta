@@ -1,0 +1,38 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Add the compliance scheme view: submissions, scheme details and indicative obligation (EB-453)" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/compliance-schemes/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">4 December 2026</span>
+<h1 class="govuk-heading-l">Add the compliance scheme view: submissions, scheme details and indicative obligation (EB-453)</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--green">New</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">EB-453: a compliance scheme reports its members' battery data each quarter. This is where a scheme lands when it signs in, and the 3 things it needs to see. Built from Rich's wireframes and the sessions with Mak and Jen on 2 and 3 December.</p>
+<p class="govuk-body"><strong>What changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Submissions is the first tab and the landing page, as in Submit. It shows every quarter in a year, with its status, and a year filter. No sorting: there are only 4 quarters</li><li>Scheme details: the scheme's registration details and how many members it has. Members and changes to details are in Manage account, so there's no Members tab</li><li>Indicative obligation: the same page as the regulators', with a year to choose</li><li>The 3 pages use the MOJ sub navigation, under the scheme's name</li><li>The statuses match Submit's where they mean the same thing</li></ul>
+<p class="govuk-body"><strong>Lined up with Submit</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Submit's header, stripped back, and its page layout. See <a href="/compliance-schemes/patterns" class="govuk-link">Patterns</a></li></ul>
+<p class="govuk-body"><strong>Prototype only</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The certificate button does nothing yet: we don't know what format the certificate is</li><li>The words are in <code>app/content/scheme/</code></li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/scheme/submissions">Submissions</a></li>
+<li><a class="govuk-link" href="/scheme/scheme-details">Scheme details</a></li>
+<li><a class="govuk-link" href="/scheme/indicative-obligation">Indicative obligation</a></li>
+</ul>
+</div>
+</div>
+
+{% endblock %}

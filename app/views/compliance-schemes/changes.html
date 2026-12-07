@@ -1,0 +1,33 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "What's changed: Compliance schemes" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-xl">Compliance schemes</span>
+<h1 class="govuk-heading-xl">What's changed</h1>
+<p class="govuk-body-l">Interaction design changes to the compliance scheme pages: what changed and why. Newest first.</p>
+<p class="govuk-body">Content changes aren't listed here. See every <a href="https://github.com/defra-design/batteries-epr-beta/commits/main/app/content" class="govuk-link" rel="noreferrer noopener" target="_blank">content change on GitHub (opens in new tab)</a>.</p>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">7 December 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-scheme-check-and-submit">Add check and submit, and sent for approval, lined up with Submit (EB-453)</a></h2>
+<p class="govuk-body">Once the file has no errors, the scheme checks what it's sending and sends it to its approved person.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">7 December 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-scheme-upload-and-check">Add uploading a quarter's file, fixing errors and looking at figures to check (EB-453)</a></h2>
+<p class="govuk-body">A scheme uploads one CSV file a quarter, with all its members' figures. We check it, then the scheme fixes any errors and looks at any figures that seem unusual before sending it for approval.</p>
+</div>
+<div class="govuk-!-margin-bottom-6">
+<p class="govuk-body-s govuk-!-margin-bottom-1">4 December 2026 <strong class="govuk-tag govuk-tag--green">New</strong></p>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-2"><a class="govuk-link" href="/changes/add-scheme-submissions-details-and-obligation">Add the compliance scheme view: submissions, scheme details and indicative obligation (EB-453)</a></h2>
+<p class="govuk-body">EB-453: a compliance scheme reports its members' battery data each quarter. This is where a scheme lands when it signs in, and the 3 things it needs to see. Built from Rich's wireframes and the sessions with Mak and Jen on 2 and 3 December.</p>
+</div>
+</div>
+</div>
+
+{% endblock %}
