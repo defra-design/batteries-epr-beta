@@ -1,4 +1,4 @@
-Page: We're checking your file, for a compliance scheme (EB-453). Shown while the service checks an uploaded file. It updates by itself, so there's no button.
+Page: We're checking your file, for a compliance scheme (EB-453). Shown after a file is uploaded, while the service checks it.
 
 Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
@@ -18,14 +18,8 @@ each member is registered, with the right battery producer number and Companies 
 ## Check 3
 your figures look right compared with last quarter and the same quarter last year
 
-## Updates by itself (paragraphs welcome)
-This page will update by itself when we've finished. You do not need to do anything.
-
-## Taking longer heading
-This is taking longer than usual
-
-## Taking longer (paragraphs welcome)
-You can keep waiting, or leave this page. We'll keep checking your file and email you when it's done.
+## You do not need to wait (paragraphs welcome)
+This usually takes a few minutes. You do not need to stay on this page. We'll email you when we've finished, and you can see where it's at on your submissions.
 
 ## Go to submissions
 Go to your submissions

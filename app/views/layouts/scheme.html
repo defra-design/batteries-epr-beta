@@ -41,6 +41,10 @@
 {% endblock %}
 
 {% block header %}
+  {# The <header> landmark: replacing the kit's header block drops the one the
+     GOV.UK template adds, so it's put back here (found in the code review,
+     7 December: without it the phase banner sat outside any landmark) #}
+  <header class="govuk-template__header">
   {#
     Add-on: Submit's header (4 December 2026). Your account and Sign out sit
     in the GOV.UK header, as on Submit, not in the service navigation. To
@@ -99,6 +103,7 @@
     tag: { text: headerWords.phaseTag },
     html: phaseBannerHtml
   }) }}
+  </header>
 {% endblock %}
 
 {% block beforeContent %}
@@ -108,6 +113,8 @@
 {% endblock %}
 
 {% block footer %}
+  {# The <footer> landmark, put back for the same reason as the header #}
+  <footer class="govuk-template__footer">
   {#
     Prototype only, not part of the design. Developers: don't build these links.
     A page adds:
@@ -133,4 +140,5 @@
   {% set footerLinks = footerLinks.concat([{ href: "/manage-prototype/clear-data", text: "Clear data" }]) %}
 
   {{ govukFooter({ meta: { items: footerLinks } }) }}
+  </footer>
 {% endblock %}

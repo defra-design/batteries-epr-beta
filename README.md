@@ -156,19 +156,11 @@ developers should build, and the ones that only make the prototype work.
 - **Added by:** Marie Moyles, 4 December 2026
 - **To remove:** delete the Sass file and its import, put back `govukHeader` in the layout, and add the 2 links to the service navigation
 
-#### A page that updates itself while a file is checked (to confirm with the devs)
-
-- **What it does:** "We're checking your file" reloads itself every 5 seconds until the check is done, using a standard HTML refresh in the page's head (`<meta http-equiv="refresh">`), so it works without JavaScript. After 15 seconds it says it's taking longer, with a way out
-- **Why:** no spinner and no "check if it's ready" button (people press it before it's ready, and loop). To ask the devs how long a check takes, and the accessibility audit whether a self-refreshing page is OK for screen reader users (WCAG 2.2.1)
-- **Where:** `app/views/scheme/checking.html` (the `head` block) and its route in `app/routes/scheme.js`
-- **Added by:** Marie Moyles, 7 December 2026
-- **To remove:** take out the `head` block, and send the upload straight to the result
-
 ### Prototype only: developers, don't build these
 
 #### Scheme upload demo
 
-- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. The first upload shows errors, the next shows figures to check. The check takes 20 seconds, so the "taking longer" words show. Footer links show the check taking longer (never finishing) or failing
+- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. The first upload shows errors, the next shows figures to check. On "We're checking your file", footer links show the result, or a problem checking
 - **Where:** `app/routes/scheme.js`, `app/data/scheme-checks.js`, and `prototypeLinks` in `app/views/scheme/checking.html` (shown in the footer by `app/views/layouts/scheme.html`)
 - **Added by:** Marie Moyles, 7 December 2026
 - **To remove:** not needed in the real service: developers build the real upload and check

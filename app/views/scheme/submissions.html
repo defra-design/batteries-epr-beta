@@ -55,8 +55,8 @@
 
     <h2 class="govuk-heading-m">{{ words.heading }}</h2>
 
-    {# The select and button in a row, lined up along the bottom: the same
-       add-on (app-filters) as the regulator's list. See application.scss #}
+    {# Add-on: app-filters. The select and button in a row, lined up along the
+       bottom, the same as the regulator's list. See the README, "Add-ons" #}
     <form method="get" action="/scheme/submissions" novalidate>
       <div class="app-filters">
         {{ govukSelect({ id: "year", name: "year", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "govuk-!-width-full", items: yearItems }) }}
@@ -66,6 +66,7 @@
       </div>
     </form>
 
+    {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns, so the table scrolls sideways on a phone instead of squashing. See the README, "Add-ons" #}
     <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }} {{ year }}">
       {{ govukTable({
         caption: words.tableCaption + " " + year,

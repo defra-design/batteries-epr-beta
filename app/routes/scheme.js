@@ -86,8 +86,7 @@ module.exports = function (router) {
       year,
       quarter,
       quarterText: data.quarterLabel(year, quarter),
-      backLink: '/scheme/submissions?year=' + year,
-      apiHref: notBuilt(req.originalUrl)
+      backLink: '/scheme/submissions?year=' + year
     })
   })
 
@@ -135,7 +134,6 @@ module.exports = function (router) {
         quarter: r.quarter,
         quarterText: quarterTextFor(r),
         backLink: '/scheme/submissions?year=' + r.year,
-        apiHref: notBuilt('/scheme/upload?year=' + r.year + '&quarter=' + r.quarter),
         fileError
       })
     }
@@ -143,45 +141,34 @@ module.exports = function (router) {
     r.fileName = fileName.split(/[\\/]/).pop()
     r.uploadedAt = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' at ', ', ').replace(' pm', 'pm').replace(' am', 'am')
     r.documents = []
-    r.checkStarted = Date.now()
-    r.checkMode = 'normal'
     r.reasons = {}
     res.redirect('/scheme/checking')
   })
 
-  // "We're checking your file" (Marie, 7 December). No spinner and no "check if
-  // it's ready" button: the page reloads itself every 5 seconds (a meta refresh
-  // in the page, so it works without JavaScript) until the check is done.
-  // After 15 seconds it says it's taking longer, and offers a way out.
-  // Prototype only: the check takes 20 seconds, so the "taking longer" words
-  // show for a few seconds before it moves on (Marie, 7 December: to demo it).
-  // ?demo=slow never finishes, and ?demo=failed fails after 5 seconds (links
-  // in the footer).
-  const CHECK_TAKES = 20000
-  const FAIL_AFTER = 5000
-  const TAKING_LONGER = 15000
-
+  // "We're checking your file" (Marie, 7 December). Kept simple and vanilla:
+  // no spinner, no "check if it's ready" button and no page that reloads
+  // itself (automated checks flag a timed reload as an accessibility failure).
+  // Just the words: what we're checking, that we'll email when it's done, and
+  // a way out to Submissions. How the real page moves on is for the devs:
+  // how long a check takes decides whether it's needed at all.
+  // Prototype only: footer links show the result, or a problem checking.
   router.get('/scheme/checking', (req, res) => {
     const r = report(req)
-    if (['slow', 'failed', 'normal'].includes(req.query.demo)) {
-      r.checkMode = req.query.demo
-      r.checkStarted = Date.now()
-      r.uploads = r.uploads || 1
-      return res.redirect('/scheme/checking')
-    }
-    if (!r.checkStarted) return res.redirect('/scheme/upload')
-    const elapsed = Date.now() - r.checkStarted
+    if (!r.uploads) return res.redirect('/scheme/upload')
+    res.render('scheme/checking', { quarterText: quarterTextFor(r) })
+  })
 
-    if (r.checkMode === 'failed' && elapsed >= FAIL_AFTER) {
-      return res.render('scheme/check-failed', { quarterText: quarterTextFor(r), year: r.year, quarter: r.quarter })
-    }
-    if (r.checkMode === 'normal' && elapsed >= CHECK_TAKES) {
-      return res.redirect(r.uploads > 1 ? '/scheme/check-figures' : '/scheme/errors')
-    }
-    res.render('scheme/checking', {
-      quarterText: quarterTextFor(r),
-      takingLonger: elapsed >= TAKING_LONGER
-    })
+  // Prototype only: the result of the check. The first upload has errors,
+  // the next has figures to check
+  router.get('/scheme/check-result', (req, res) => {
+    const r = report(req)
+    res.redirect((r.uploads || 1) > 1 ? '/scheme/check-figures' : '/scheme/errors')
+  })
+
+  // Prototype only: a problem checking the file
+  router.get('/scheme/check-failed', (req, res) => {
+    const r = report(req)
+    res.render('scheme/check-failed', { quarterText: quarterTextFor(r), year: r.year || data.LATEST_YEAR, quarter: r.quarter || '3' })
   })
 
   router.get('/scheme/errors', (req, res) => {

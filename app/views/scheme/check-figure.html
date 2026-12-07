@@ -41,6 +41,7 @@
     <span class="govuk-caption-l">{{ w.member }} ({{ w.bprn }})</span>
     <h1 class="govuk-heading-l">{{ w.chemistry }}: {{ findingText | lower }}</h1>
 
+    {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns, so the table scrolls sideways on a phone instead of squashing. See the README, "Add-ons" #}
     <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
       {{ govukTable({
         caption: words.tableCaption,

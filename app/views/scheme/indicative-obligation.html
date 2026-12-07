@@ -55,7 +55,7 @@
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {# The same year select and Show button as Submissions (add-on: app-filters) #}
+    {# Add-on: app-filters. The same year select and Show button as Submissions #}
     <form method="get" action="/scheme/indicative-obligation" novalidate>
       <div class="app-filters">
         {{ govukSelect({ id: "year", name: "year", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "govuk-!-width-full", items: yearItems }) }}
