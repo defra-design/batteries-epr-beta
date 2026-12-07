@@ -1,0 +1,39 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2, alternative view: Explain your warnings (Marie, 7 December). A summary card
+  per member, listing their warnings. The card's Explain link goes to that
+  member's page, then back here, and the card shows what they said (Change).
+  They can see what's done and what isn't, and go in any order. Best when
+  there are a handful of warnings. The alternative view is checkboxes (Switch to alternative version link)
+  The words: app/content/scheme/v2/warnings-members.md
+#}
+
+{% set wordsFile = "scheme/v2/warnings-members" %}
+{% set words = content(wordsFile) %}
+{% set mw = content("scheme/v2/member-cards") %}
+{% set fw = content("scheme/v2/check-figures") %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    {{ words.intro | paragraphs }}
+
+    {% set linkQuery = "" %}
+    {% set alwaysChange = false %}
+    {% include "scheme/v2/_member-cards.html" %}
+
+    {{ govukButton({ text: words.continueButton, href: "/scheme/v2/check-and-submit" }) }}
+
+    {# Prototype only, for research: switch to the alternative view of this
+       step, as on the regulator pages. Both carry on to the same member pages #}
+    <p class="govuk-body govuk-!-margin-top-8"><a href="/scheme/v2/warnings/choose?variant=a" class="govuk-link">{{ words.switchLink }}</a></p>
+
+  </div>
+</div>
+{% endblock %}

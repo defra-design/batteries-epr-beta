@@ -1,0 +1,9 @@
+Member name,Battery producer registration number (BPRN),Companies House number,Year,Quarter,Battery chemistry,Tonnes placed on the market,Status of data (actual or estimate),Row number,Issue,Message
+Brightline Retail Ltd,BPRN142001,07745120,2026,3,Lithium-ion,12.450,Actual,8,Warning,Up 204% on last quarter (4.100 tonnes). Check this figure is right
+Brightline Retail Ltd,BPRN142001,07745120,2026,3,Alkaline,3.200,Estimate,9,Warning,Marked as an estimate. Send the actual figure when you have it
+Carrow & Sons Ltd,BPRN139415,06231874,2026,3,Alkaline,0.000,Actual,22,Warning,"Nothing reported, after reporting 2.310 tonnes last quarter. Check this figure is right"
+Denholm Lighting Ltd,BPRN140772,08100456,2026,3,Nickel-cadmium,1.000,Actual,37,Warning,A whole number of tonnes. Check this is the exact figure
+Northpower Batteries Ltd,BPRN142037,09456781,2026,3,Other,17.000,Actual,90,Warning,Up 900% on last quarter (1.700 tonnes). Check this figure is right
+Northpower Batteries Ltd,BPRN142037,09456781,2026,3,Lead-acid,0.320,Estimate,91,Warning,Marked as an estimate. Send the actual figure when you have it
+Northpower Batteries Ltd,BPRN142037,09456781,2026,3,Lithium-ion,0.000,Actual,92,Warning,"Nothing reported, after reporting 5.840 tonnes last quarter. Check this figure is right"
+Northpower Batteries Ltd,BPRN142037,09456781,2026,3,Nickel-metal hydride,2.000,Actual,93,Warning,A whole number of tonnes. Check this is the exact figure

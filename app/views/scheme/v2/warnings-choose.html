@@ -1,0 +1,58 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: Which figures do you want to explain? (Marie, 7 December).
+  Plain GOV.UK checkboxes, one per warning, grouped under each member's name
+  (a fieldset per member), so names don't repeat. Then one page per member
+  with just the warnings they ticked. Best when there are lots of warnings
+  and they only want to explain a few. The alternative view is summary cards (Switch to alternative version link)
+  The words: app/content/scheme/v2/warnings-choose.md
+#}
+
+{% set wordsFile = "scheme/v2/warnings-choose" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/v2/check-figures") %}
+{% set pageName = ("Error: " if error else "") + words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if error %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#explain-" + groups[0].slug }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    <p class="govuk-hint">{{ words.hint }}</p>
+
+    <form method="post" action="/scheme/v2/warnings/choose" novalidate>
+      {% for g in groups %}
+        {% set items = [] %}
+        {% for w in g.warnings %}
+          {% set findingText %}{% include "scheme/v2/_finding.html" %}{% endset %}
+          {% set items = (items.push({ value: w.id, text: w.chemistry + ": " + (findingText | lower), checked: w.id in chosen }), items) %}
+        {% endfor %}
+        {{ govukCheckboxes({
+          name: "explain",
+          idPrefix: "explain-" + g.slug,
+          fieldset: { legend: { text: g.member + " (" + g.bprn + ")", classes: "govuk-fieldset__legend--s" } },
+          errorMessage: { text: words.error } if (error and loop.first),
+          classes: "govuk-checkboxes--small",
+          items: items
+        }) }}
+      {% endfor %}
+      {# No "Select all" (Marie, 7 December): GOV.UK checkboxes have an
+         exclusive "None" option, but no "All", and the MOJ multi-select's
+         Select all needs JavaScript. They tick them one by one #}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+
+    {# Prototype only, for research: switch to the alternative view of this
+       step, as on the regulator pages. Both carry on to the same member pages #}
+    <p class="govuk-body govuk-!-margin-top-8"><a href="/scheme/v2/warnings/members?variant=b" class="govuk-link">{{ words.switchLink }}</a></p>
+
+  </div>
+</div>
+{% endblock %}

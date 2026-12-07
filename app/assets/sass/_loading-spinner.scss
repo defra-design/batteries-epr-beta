@@ -1,0 +1,36 @@
+// Add-on: loading spinner (7 December 2026), for "We're checking your file"
+// in the scheme journey, version 2.
+// WHY: the GOV.UK Design System has no spinner yet. This follows the Home
+// Office Design System's loading spinner (hods-loading-spinner): the same
+// markup (a wrapper with role="status", the spinner, then the message as the
+// page's heading), and its rules: say what people are waiting for, never spin
+// for ever, and offer a way out if it takes too long.
+// https://design.homeoffice.gov.uk/design-system/components?name=Loading+spinner
+// HOW: CSS only, no JavaScript and no GIF, so it works with JavaScript off.
+// People who've asked their device for less motion get a still circle.
+// The spinner is decoration: screen readers hear the words in role="status".
+// FOR DEVELOPERS: build this, or the Home Office's own, once EPR agrees one
+// spinner for every service (Marie, 7 December: one for the patterns catch-up).
+.app-loading-spinner {
+  margin-bottom: govuk-spacing(4);
+}
+
+.app-loading-spinner__spinner {
+  width: 50px;
+  height: 50px;
+  margin-bottom: govuk-spacing(4);
+  border: 6px solid govuk-functional-colour("border");
+  border-top-color: govuk-functional-colour("brand");
+  border-radius: 50%;
+  animation: app-loading-spinner-turn 1s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes app-loading-spinner-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}

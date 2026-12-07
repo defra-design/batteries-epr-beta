@@ -1,0 +1,36 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: Upload your fixed file (7 December 2026). One thing on
+  the page (Marie). The GOV.UK file upload with its drop zone, as on Upload.
+  Prototype only: no error if no file is chosen, and the fixed file always
+  comes back with warnings
+  The words: app/content/scheme/v2/upload-fixed.md
+#}
+
+{% set wordsFile = "scheme/v2/upload-fixed" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="post" action="/scheme/v2/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
+      <input type="hidden" name="from" value="{{ from }}">
+      {{ govukFileUpload({
+        id: "battery-data-file",
+        name: "batteryDataFile",
+        label: { html: '<span class="govuk-caption-l">' + quarterText + '</span>' + words.heading, classes: "govuk-label--l", isPageHeading: true },
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction,
+        attributes: { accept: ".csv" }
+      }) }}
+      {{ govukButton({ text: words.uploadButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -23,6 +23,20 @@ const WARNINGS = [
   { id: '5', member: 'Northpower Batteries Ltd', bprn: 'BPRN142037', chemistry: 'Lead-acid', type: 'estimate', thisQuarter: 0.32, lastQuarter: 0.31, lastYear: 0.3 }
 ]
 
+// Version 2 (Marie, 7 December): more warnings for some members (Northpower
+// has 4, Brightline 2), to show why they're grouped in a summary card per
+// member. Version 1 keeps WARNINGS above
+const WARNINGS_V2 = [
+  { id: '1', member: 'Brightline Retail Ltd', bprn: 'BPRN142001', chemistry: 'Lithium-ion', type: 'variance', thisQuarter: 12.45, lastQuarter: 4.1, lastYear: 3.98 },
+  { id: '2', member: 'Brightline Retail Ltd', bprn: 'BPRN142001', chemistry: 'Alkaline', type: 'estimate', thisQuarter: 3.2, lastQuarter: 3.05, lastYear: 2.96 },
+  { id: '3', member: 'Carrow & Sons Ltd', bprn: 'BPRN139415', chemistry: 'Alkaline', type: 'nil', thisQuarter: 0, lastQuarter: 2.31, lastYear: 2.1 },
+  { id: '4', member: 'Denholm Lighting Ltd', bprn: 'BPRN140772', chemistry: 'Nickel-cadmium', type: 'wholeTonnes', thisQuarter: 1, lastQuarter: 0.642, lastYear: 0.618 },
+  { id: '5', member: 'Northpower Batteries Ltd', bprn: 'BPRN142037', chemistry: 'Other', type: 'variance', thisQuarter: 17, lastQuarter: 1.7, lastYear: 1.65 },
+  { id: '6', member: 'Northpower Batteries Ltd', bprn: 'BPRN142037', chemistry: 'Lead-acid', type: 'estimate', thisQuarter: 0.32, lastQuarter: 0.31, lastYear: 0.3 },
+  { id: '7', member: 'Northpower Batteries Ltd', bprn: 'BPRN142037', chemistry: 'Lithium-ion', type: 'nil', thisQuarter: 0, lastQuarter: 5.84, lastYear: 5.6 },
+  { id: '8', member: 'Northpower Batteries Ltd', bprn: 'BPRN142037', chemistry: 'Nickel-metal hydride', type: 'wholeTonnes', thisQuarter: 2, lastQuarter: 1.873, lastYear: 1.91 }
+]
+
 function tonnes (n) {
   return n.toLocaleString('en-GB', { minimumFractionDigits: 3, maximumFractionDigits: 3 })
 }
@@ -35,8 +49,9 @@ function change (now, before) {
   return { direction: diff > 0 ? 'up' : 'down', tonnes: tonnes(Math.abs(diff)), percent }
 }
 
-function warnings () {
-  return WARNINGS.map((w, i) => ({
+// warnings('v2') for version 2's set
+function warnings (version) {
+  return (version === 'v2' ? WARNINGS_V2 : WARNINGS).map((w, i) => ({
     ...w,
     number: i + 1,
     thisQuarterText: tonnes(w.thisQuarter),

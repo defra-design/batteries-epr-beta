@@ -164,7 +164,21 @@ developers should build, and the ones that only make the prototype work.
 
 ### Prototype only: developers, don't build these
 
-#### Scheme upload demo
+#### Loading spinner (scheme journey, version 2)
+
+- **What it does:** a spinning circle on "We're checking your file", made with CSS only (no JavaScript, no GIF). It follows the [Home Office loading spinner](https://design.homeoffice.gov.uk/design-system/components?name=Loading+spinner): `role="status"` round the spinner and the words, the words say what people are waiting for, and there's a way out if it takes too long. Still for people who ask their device for less motion
+- **Where:** `app/assets/sass/_loading-spinner.scss`, used in `app/views/scheme/v2/checking.html`
+- **Added by:** Marie Moyles, 7 December 2026
+- **To remove:** delete the file, its import in `application.scss`, and the wrapper in the page. One for the EPR patterns catch-up: one spinner for every service
+
+#### Scheme journey, version 2 (7 December 2026)
+
+- **What it is:** a copy of the compliance scheme journey at `/scheme/v2`, changed after the call with Submit. Version 1 at `/scheme` stays as it was
+- **Where:** `app/routes/scheme-v2.js`, `app/views/scheme/v2/`, `app/content/scheme/v2/` (its own words, so content design can change either version), and `app/assets/downloads/battery-data-errors.csv`, `battery-data-warnings.csv` and `battery-data-updated.csv`. What each error asks for, to fix it here: `ERROR_FIELDS` in the routes file
+- **Alternative view:** explaining warnings has 2 views, checkboxes grouped by member, or summary cards per member. "Switch to alternative version" at the bottom of each swaps them (`?variant=a` or `?variant=b`), and it's remembered
+- **Prototype only:** no error if no file is chosen. A file from the upload page has errors, the fixed file has warnings. Its answers are kept apart from version 1's (`schemeReportV2` in the session)
+
+
 
 - **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. A file uploaded from the upload page always shows errors. The fixed file, uploaded again from the errors page, shows figures to check. On "We're checking your file", the page moves on to the result after 5 seconds by itself (a meta refresh, to fake the check: automated accessibility checks flag a timed refresh, so don't build it), and footer links show the result straight away, or a problem checking
 - **Where:** `app/routes/scheme.js`, `app/data/scheme-checks.js`, and `prototypeLinks` in `app/views/scheme/checking.html` (shown in the footer by `app/views/layouts/scheme.html`)

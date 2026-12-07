@@ -1,0 +1,22 @@
+{
+  "title": "Version 2 of the compliance scheme journey, after the call with Submit (EB-453)",
+  "type": "change",
+  "area": "compliance-schemes",
+  "date": "2026-12-07",
+  "order": 2,
+  "why": "Marie went through both journeys with Chris Neale (Submit) on 7 December. Version 2 takes on some of what Submit does, so the two services line up more. Version 1 stays as it was, to show what changed.\n\n**What changed**\n\n- Submissions: no \"Help with reporting\" guidance under the table. Where help goes is for research, and for service design across EPR\n- Downloads stay grey buttons, like the regulator pages, but shorter, with the file type and size, for example \"Download errors (CSV, 1KB)\". Link or button is one for the EPR patterns catch-up\n- Upload: no \"What happens next\" paragraph\n- We're checking your file: shorter, still no spinner, with a way out to Submissions\n- Errors and warnings follow the same pattern: how many, then one question. No list pages, so nothing is repeated\n- Errors: Fix them here, one at a time (every error has to be fixed), or Download them and fix your file. Fixing here asks for the right value for each error, then checks the file again\n- Warnings: Explain some of them here, Download them and fix your file, or Send it as it is (back in)\n- Explaining is a member at a time: one page per member with their warnings, a reason for each, and one supporting document for the member\n- 2 views to compare: choose the warnings with checkboxes, grouped by member, or (the alternative view) a summary card per member with Explain, coming back to the cards. A Switch to alternative version link at the bottom swaps them, as on the regulator pages\n- Download them and fix your file: Submit's \"What you need to do\" steps, with the download as step 1, then Upload your fixed file\n- If they fixed errors here, Check and submit and the confirmation page offer the updated file, as their own file is out of date\n- We're checking your file: a CSS spinner, no JavaScript, after the Home Office pattern\n- Check and submit: only the figures they explained, with Change. If they sent it as it is, a line saying none were explained\n\n**Prototype only**\n\n- No error if no file is chosen, so you can click straight through when showing people\n- A file from the upload page always has errors. The fixed file always has warnings\n\n**Still to decide**\n\n- \"Warnings\" or \"figures to check\": one word across the service, for content design and Submit\n- Whether schemes want to explain figures in the service at all, or in their file (to test in research on 14 December)",
+  "pages": [
+    {
+      "label": "Submissions (version 2)",
+      "url": "/scheme/v2/submissions"
+    },
+    {
+      "label": "Your file has errors",
+      "url": "/scheme/v2/errors"
+    },
+    {
+      "label": "Your file has warnings",
+      "url": "/scheme/v2/warnings"
+    }
+  ]
+}

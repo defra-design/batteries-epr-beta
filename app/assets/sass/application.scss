@@ -17,6 +17,9 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 // assessors. See _scheme-header.scss
 @import "scheme-header";
 
+// Add-on: loading spinner, CSS only, after the Home Office one. See _loading-spinner.scss
+@import "loading-spinner";
+
 // Add extra styles here
 
 // Add-on: record a change. A border round the screenshots on change records

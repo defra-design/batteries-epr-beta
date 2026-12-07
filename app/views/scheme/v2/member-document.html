@@ -1,0 +1,54 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: upload a supporting document for one member, straight
+  after ticking "I'll explain these in a supporting document" (people forget
+  which document is which if they're all uploaded at the end). One document
+  per member. File types and a size limit up front (10MB is a placeholder).
+  Error messages: held off in the prototype for now, so it's quick to click
+  through. The real service needs the GOV.UK file upload messages: Select a
+  supporting document; The selected file must be a Word, Excel or PDF file;
+  The selected file must be smaller than 10MB; The selected file is empty;
+  The selected file contains a virus; The selected file is password
+  protected; The selected file could not be uploaded – try again
+  The words: app/content/scheme/v2/member-document.md
+#}
+
+{% set wordsFile = "scheme/v2/member-document" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading + " – " + m.member %}
+{% set documents = m.doc.documents or [] %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ m.member }} ({{ m.bprn }})</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.intro | paragraphs }}
+
+    {% if documents.length %}
+      <p class="govuk-body">{{ words.alreadyUploaded }}</p>
+      <ul class="govuk-list">
+        {% for d in documents %}<li>{{ d }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+
+    <form method="post" action="/scheme/v2/members/{{ m.slug }}/document{{ '?change=yes' if changing }}" novalidate>
+      {{ govukFileUpload({
+        id: "supporting-document",
+        name: "supportingDocuments",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        hint: { text: words.replaceHint } if documents.length,
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction
+      }) }}
+      {{ govukButton({ text: words.saveAndContinueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

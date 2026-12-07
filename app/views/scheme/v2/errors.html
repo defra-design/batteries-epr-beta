@@ -1,0 +1,45 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: Your file has errors (Marie, 7 December, after the call
+  with Submit). The same pattern as warnings: how many, then one question.
+  Fix them here (every error, one at a time, as they all have to be fixed),
+  or download them and fix the file. No list page: the errors are on their
+  own pages, or in the download
+  The words: app/content/scheme/v2/errors.md
+#}
+
+{% set wordsFile = "scheme/v2/errors" %}
+{% set words = content(wordsFile) %}
+{% set pageName = ("Error: " if error else "") + words.heading + " " + count + " " + words.errorsWord %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#how" }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ words.errorsWord }}</h1>
+
+    {{ words.cannotSend | paragraphs }}
+
+    <form method="post" action="/scheme/v2/errors" novalidate>
+      {{ govukRadios({
+        name: "how",
+        idPrefix: "how",
+        fieldset: { legend: { text: words.question, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.error } if error,
+        items: [
+          { value: "here", text: words.hereOption, hint: { text: words.hereHint }, checked: how == "here" },
+          { value: "download", text: words.downloadOption, checked: how == "download" }
+        ]
+      }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

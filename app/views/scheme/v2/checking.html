@@ -1,0 +1,54 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: We're checking your file (7 December 2026). Shown after Upload and check.
+
+  Kept simple and vanilla (Marie, 7 December): words, and a way out if it gets
+  stuck. Version 2: a CSS spinner (see below) and no "check if it's ready" button. How the real page
+  moves on is for the devs, once we know how long a check takes. To take to
+  the assessors with Submit, whose holding page has a spinner and needs
+  JavaScript to move on.
+
+  Prototype only, developers don't build this: after 3 seconds the page moves
+  on by itself to the result (a meta refresh in the head), so the demo keeps
+  going. Automated accessibility checks flag a timed refresh (WCAG 2.2.1), so
+  it's only here to fake the check. The footer links show the result straight
+  away, or a problem checking.
+  The words: app/content/scheme/checking.md
+#}
+
+{% set wordsFile = "scheme/v2/checking" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+{% set prototypeLinks = [
+  { href: "/scheme/v2/check-result", text: "Prototype: show the result" },
+  { href: "/scheme/v2/check-failed", text: "Prototype: show a problem checking" }
+] %}
+
+{# Prototype only: fakes the check finishing after 3 seconds #}
+{% block head %}
+  {{ super() }}
+  <meta http-equiv="refresh" content="3; url=/scheme/v2/check-result">
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {# Add-on: loading spinner (Marie, 7 December: back in, but no JavaScript
+       and accessible). The Home Office pattern: role="status" round the
+       spinner and the words, so screen readers hear them. CSS only, still for
+       people who ask for less motion. See _loading-spinner.scss #}
+    <div class="app-loading-spinner" role="status">
+      <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
+      <span class="govuk-caption-l">{{ quarterText }}</span>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+      <p class="govuk-body">{{ words.intro }}</p>
+    </div>
+
+    <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/v2/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>.</p>
+
+  </div>
+</div>
+{% endblock %}

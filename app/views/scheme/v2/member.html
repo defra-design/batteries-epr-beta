@@ -1,0 +1,59 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: one member's warnings (Marie, 7 December). Schemes
+  work in members, so everything for a member is on one page: each warning
+  with how it compares, one optional reason for them all, and one supporting
+  document for the member (uploaded on the next page, straight away).
+  With checkboxes it shows the warnings they ticked, "Member 1 of 2". In the alternative view (summary cards) it shows all
+  of the member's warnings, and goes back to the cards
+  The words: app/content/scheme/v2/member.md
+#}
+
+{% set wordsFile = "scheme/v2/member" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/v2/check-figures") %}
+{% set pageName = m.member %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if position %}
+      <p class="govuk-body govuk-!-margin-bottom-2">{{ words.member }} {{ position }} {{ words.of }} {{ total }}</p>
+    {% endif %}
+    <span class="govuk-caption-l">{{ m.bprn }}</span>
+    <h1 class="govuk-heading-l">{{ m.member }}</h1>
+    {{ words.intro | paragraphs }}
+
+    <form method="post" action="/scheme/v2/members/{{ m.slug }}{{ '?change=yes' if changing }}" novalidate>
+      {% for w in m.warnings %}
+        {% set findingText %}{% include "scheme/v2/_finding.html" %}{% endset %}
+        <h2 class="govuk-heading-s govuk-!-margin-top-6 govuk-!-margin-bottom-1">{{ w.chemistry }}: {{ findingText | lower }}</h2>
+        <p class="govuk-body">{{ words.thisQuarter }}: {{ w.thisQuarterText }} {{ words.tonnes }}. {{ words.lastQuarter | capitalize }}: {{ w.lastQuarterText }}. {{ words.sameQuarterLastYear | capitalize }}: {{ w.lastYearText }}.</p>
+      {% endfor %}
+
+      {# One reason for all of this member's warnings (Marie, 7 December) #}
+      {{ govukTextarea({
+        id: "reason",
+        name: "reason",
+        rows: 4,
+        value: m.reason,
+        classes: "govuk-!-margin-top-4",
+        label: { text: words.reasonLabel, classes: "govuk-label--m" }
+      }) }}
+
+      {{ govukCheckboxes({
+        name: "inDocument",
+        idPrefix: "inDocument",
+        classes: "govuk-!-margin-top-4",
+        items: [{ value: "yes", text: words.documentCheckbox, checked: m.doc.inDocument }]
+      }) }}
+
+      {{ govukButton({ text: words.saveButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

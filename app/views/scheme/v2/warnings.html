@@ -1,0 +1,52 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453 version 2: Your file has warnings (Marie, 7 December, after the call
+  with Submit). The same pattern as errors: how many, then one question.
+  Explain some of them here (they choose which on the next page, which is
+  also the list), download them and fix the file, or send it as it is (back
+  in: Marie and Chris). "Warnings": one word for these across the service,
+  for Jen and Submit to agree
+  The words: app/content/scheme/v2/warnings.md
+#}
+
+{% set wordsFile = "scheme/v2/warnings" %}
+{% set words = content(wordsFile) %}
+{% set pageName = ("Error: " if error else "") + words.heading + " " + count + " " + words.warningsWord %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if error %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#next" }] }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ words.warningsWord }}</h1>
+
+    {{ words.intro | paragraphs }}
+
+    {# Submit's warning, word for word, from its "Your file has warnings" page
+       (Marie, 7 December). To check with Mak and David: does batteries have a
+       resubmission fee? If not, Jen to change the words #}
+    {{ govukWarningText({ text: words.warning, iconFallbackText: "Warning" }) }}
+
+    <form method="post" action="/scheme/v2/warnings" novalidate>
+      {{ govukRadios({
+        name: "next",
+        idPrefix: "next",
+        fieldset: { legend: { text: words.question, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.error } if error,
+        items: [
+          { value: "explain", text: words.explainOption, hint: { text: words.explainHint }, checked: next == "explain" },
+          { value: "download", text: words.downloadOption, checked: next == "download" },
+          { value: "send", text: words.sendOption, checked: next == "send" }
+        ]
+      }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

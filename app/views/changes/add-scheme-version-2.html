@@ -1,0 +1,38 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Version 2 of the compliance scheme journey, after the call with Submit (EB-453)" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/compliance-schemes/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">7 December 2026</span>
+<h1 class="govuk-heading-l">Version 2 of the compliance scheme journey, after the call with Submit (EB-453)</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">Marie went through both journeys with Chris Neale (Submit) on 7 December. Version 2 takes on some of what Submit does, so the two services line up more. Version 1 stays as it was, to show what changed.</p>
+<p class="govuk-body"><strong>What changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Submissions: no &quot;Help with reporting&quot; guidance under the table. Where help goes is for research, and for service design across EPR</li><li>Downloads stay grey buttons, like the regulator pages, but shorter, with the file type and size, for example &quot;Download errors (CSV, 1KB)&quot;. Link or button is one for the EPR patterns catch-up</li><li>Upload: no &quot;What happens next&quot; paragraph</li><li>We're checking your file: shorter, still no spinner, with a way out to Submissions</li><li>Errors and warnings follow the same pattern: how many, then one question. No list pages, so nothing is repeated</li><li>Errors: Fix them here, one at a time (every error has to be fixed), or Download them and fix your file. Fixing here asks for the right value for each error, then checks the file again</li><li>Warnings: Explain some of them here, Download them and fix your file, or Send it as it is (back in)</li><li>Explaining is a member at a time: one page per member with their warnings, a reason for each, and one supporting document for the member</li><li>2 views to compare: choose the warnings with checkboxes, grouped by member, or (the alternative view) a summary card per member with Explain, coming back to the cards. A Switch to alternative version link at the bottom swaps them, as on the regulator pages</li><li>Download them and fix your file: Submit's &quot;What you need to do&quot; steps, with the download as step 1, then Upload your fixed file</li><li>If they fixed errors here, Check and submit and the confirmation page offer the updated file, as their own file is out of date</li><li>We're checking your file: a CSS spinner, no JavaScript, after the Home Office pattern</li><li>Check and submit: only the figures they explained, with Change. If they sent it as it is, a line saying none were explained</li></ul>
+<p class="govuk-body"><strong>Prototype only</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>No error if no file is chosen, so you can click straight through when showing people</li><li>A file from the upload page always has errors. The fixed file always has warnings</li></ul>
+<p class="govuk-body"><strong>Still to decide</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>&quot;Warnings&quot; or &quot;figures to check&quot;: one word across the service, for content design and Submit</li><li>Whether schemes want to explain figures in the service at all, or in their file (to test in research on 14 December)</li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/scheme/v2/submissions">Submissions (version 2)</a></li>
+<li><a class="govuk-link" href="/scheme/v2/errors">Your file has errors</a></li>
+<li><a class="govuk-link" href="/scheme/v2/warnings">Your file has warnings</a></li>
+</ul>
+</div>
+</div>
+
+{% endblock %}

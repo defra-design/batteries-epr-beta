@@ -233,6 +233,8 @@ require('./routes/indicative-obligation')(router)
 // Compliance scheme (external) view: report members' battery data (EB-453).
 // In its own file: app/routes/scheme.js
 require('./routes/scheme')(router)
+// Version 2 (7 December 2026, after the call with Chris Neale): /scheme/v2
+require('./routes/scheme-v2')(router)
 
 // A holding page for links to pages we haven't built yet
 router.get('/regulator/not-built', (req, res) => {

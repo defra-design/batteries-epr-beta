@@ -1,0 +1,30 @@
+{#
+  The Reason row is left blank if they gave no reason (Marie, 7 December).
+  The Supporting document row shows the file, if they uploaded one.
+  The members' warnings as summary cards, one card per member (version 2).
+  Used on "Explain your warnings" (the alternative view, where each card's link is Explain or
+  Change) and on Check and submit (Change). The card's link goes to that
+  member's page, so everything for a member is in one place.
+  Needs: members (each with warnings, doc and saved), mw (the words from
+  app/content/scheme/v2/member-cards.md), fw (check-figures.md, for what we
+  found), linkQuery ("?change=yes" or "") and alwaysChange.
+#}
+{% for m in members %}
+  {% set rows = [] %}
+  {% for w in m.warnings %}
+    {% set findingHtml %}{% include "scheme/v2/_finding.html" %}{% endset %}
+    {% set rows = (rows.push({ key: { text: w.chemistry }, value: { html: findingHtml } }), rows) %}
+  {% endfor %}
+  {% set rows = (rows.push({ key: { text: mw.reason }, value: { text: m.reason } }), rows) %}
+  {% if m.doc.documents and m.doc.documents.length %}
+    {% set docsHtml %}{% for d in m.doc.documents %}{{ d }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
+    {% set rows = (rows.push({ key: { text: mw.supportingDocument }, value: { html: docsHtml } }), rows) %}
+  {% endif %}
+  {{ govukSummaryList({
+    card: {
+      title: { text: m.member + " (" + m.bprn + ")", headingLevel: cardHeadingLevel or 2 },
+      actions: { items: [{ href: "/scheme/v2/members/" + m.slug + linkQuery, text: mw.change if (alwaysChange or m.saved) else mw.explain, visuallyHiddenText: mw.linkHidden }] }
+    },
+    rows: rows
+  }) }}
+{% endfor %}

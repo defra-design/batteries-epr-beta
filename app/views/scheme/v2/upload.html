@@ -1,0 +1,80 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Upload your members' battery data, for a compliance scheme (4 December 2026).
+  From Rich's K2, stripped back to one job: uploading the quarter's file.
+
+  Decided (Marie, 4 December):
+  - The template download is a secondary (grey) button, as for CSV downloads
+    elsewhere in the prototype. It's on this page, for people using it for the
+    first time, not on a page of its own
+  - No supporting documents here. Schemes are told they can upload them later,
+    if the check finds figures we need more information about (the warnings
+    step). One uploader per page
+  - No "What we check before you can submit"
+  - The GOV.UK file upload with its drop zone, as Submit. The file isn't
+    kept: the prototype goes on to the next page
+  - "Sending straight from your own system" stays, to test appetite for an API
+    (Mak, 2 December)
+  The template is a placeholder until the accessible template from EB-450.
+
+  The words: app/content/scheme/upload.md
+#}
+
+{% set wordsFile = "scheme/v2/upload" %}
+{% set words = content(wordsFile) %}
+{% set pageName = ("Error: " if fileError else "") + words.heading + " – " + quarterText %}
+
+{# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{# Version 2 (Marie, 7 December): no "What happens next" paragraph, and no
+   error if no file is chosen (prototype only, so you can click straight
+   through when showing people). The template download stays a grey button,
+   like the regulator pages, now short, with the file type and size #}
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.template | paragraphs }}
+
+    {{ govukButton({
+      text: words.templateButton,
+      href: "/public/downloads/battery-data-template.csv",
+      classes: "govuk-button--secondary",
+      attributes: { download: "" }
+    }) }}
+
+    {# No file rules (Marie, 7 December): 3 decimal places belongs in the
+       template's column heading, and "include January to June" is to check
+       with Mak (is an upload the quarter, or the year so far?) #}
+
+    {# A normal form, not a file upload form: the prototype only needs the file's
+       name, to check one was chosen (see app/routes/scheme.js) #}
+    <form method="post" action="/scheme/v2/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
+      <input type="hidden" name="from" value="upload">
+      {# The GOV.UK file upload with its drop zone (javascript: true), the same
+         as Submit's. Without JavaScript it's the plain file upload, so it
+         still works (Marie, 4 December) #}
+      {{ govukFileUpload({
+        id: "battery-data-file",
+        name: "batteryDataFile",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction,
+        attributes: { accept: ".csv" }
+      }) }}
+
+      {{ govukButton({ text: words.uploadButton }) }}
+    </form>
+
+    {{ words.api | paragraphs }}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Scheme details, for a compliance scheme (4 December 2026). Schemes now land
+  on Submissions instead (7 December), to line up with Submit.
+  From Rich's K0 ("My scheme"), lined up with the regulator's tested Scheme
+  details page: the same labels for the same things, and "Scheme details" on
+  both sides (Mak, Jen and Marie, 3 December).
+
+  Taken out of K0 (Mak, 2 December; Marie, 4 December):
+  - the indicative obligation: its own page, in the sub navigation
+  - View full evidence list: evidence notes come from treatment operators, not PoM
+  - Update scheme details: the details come from Companies House and
+    registration, so changes happen in Manage account
+  - compliance status, reporting period and number of members
+  Kept: Download scheme registration certificate (UN-018), a secondary button,
+  as for every download. It comes from registration, not this service (not built yet).
+  Members: just how many (current members), as there's no Members tab. To
+  see or change them, Manage account (Marie, 7 December).
+  "Admin" is gone. Roles use Submit's words (approved person, delegated
+  people) until Jen has a term.
+
+  The words: app/content/scheme/scheme-details.md
+#}
+
+{% set wordsFile = "scheme/v2/scheme-details" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+
+{# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set delegatedHtml %}
+  {% for person in scheme.delegatedPeople %}
+    <p class="govuk-body{% if loop.last %} govuk-!-margin-bottom-0{% endif %}">{{ person.name }}<br><a href="mailto:{{ person.email }}" class="govuk-link">{{ person.email }}</a></p>
+  {% endfor %}
+{% endset %}
+
+{% block content %}
+{% include "scheme/v2/_scheme-header.html" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: words.registeredName }, value: { text: scheme.name } },
+        { key: { text: words.registeredOfficeAddress }, value: { html: scheme.address | join("<br>") } },
+        { key: { text: words.companiesHouseNumber }, value: { text: scheme.companiesHouseNumber } },
+        { key: { text: words.bcsNumber }, value: { text: scheme.bcsNumber } },
+        { key: { text: words.complianceCategory }, value: { text: scheme.complianceCategory } },
+        { key: { text: words.approvedPerson }, value: { html: scheme.approvedPerson.name + '<br><a href="mailto:' + scheme.approvedPerson.email + '" class="govuk-link">' + scheme.approvedPerson.email + '</a>' } },
+        { key: { text: words.delegatedPeople }, value: { html: delegatedHtml } },
+        { key: { text: words.members }, value: { text: memberCount } },
+        { key: { text: words.lastUpdated }, value: { text: scheme.lastUpdated } }
+      ]
+    }) }}
+
+    {{ words.changeDetails | paragraphs }}
+
+    {# Downloads are secondary (grey) buttons (Marie, 4 December).
+       Prototype only: we don't have a certificate, so the button does nothing
+       (a plain button, not in a form). Live, it downloads the PDF #}
+    {{ govukButton({
+      text: words.certificateButton,
+      type: "button",
+      classes: "govuk-button--secondary"
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

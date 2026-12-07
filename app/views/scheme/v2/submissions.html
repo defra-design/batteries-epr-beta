@@ -1,0 +1,91 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Report your members' battery data, for a compliance scheme (4 December 2026).
+  Replaces Rich's K1 (quarter cards, grouped by year) and K1B (Before you start).
+
+  Decided (Marie, 4 December):
+  - A table, like Submit's "Report packaging data", not cards. Submit is moving
+    away from cards (Chris Neale, 3 December)
+  - One year at a time, 3 years back, with a Year select and a Show button (a plain GET form,
+    so it works without JavaScript, the same as the regulator's list). Only ever
+    4 rows, so no sorting. Past years replace "Your history"
+  - In the MOJ scrollable pane, with our 4 fixes, so it never squashes on a phone
+  - Guidance at the bottom, not "Before you start" at the top: experienced
+    schemes don't need it first (Mak and Jen, 2 to 3 December)
+  - No Before you start page (K1B): this page already shows what needs doing,
+    so "Report now" goes straight to the upload
+  - No "If you've missed a deadline" section: the status shows it. One line on
+    late returns stays, with the guidance
+  - Statuses: Not started and Cannot start yet before a file is uploaded (as
+    Submit), then the statuses from Mak's business rules. See app/data/scheme.js
+
+  The words: app/content/scheme/submissions.md
+#}
+
+{% set wordsFile = "scheme/v2/submissions" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+
+{# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set yearItems = [] %}
+{% for y in years %}
+  {% set yearItems = (yearItems.push({ value: y, text: y, selected: y == year }), yearItems) %}
+{% endfor %}
+
+{% set tableRows = [] %}
+{% for row in rows %}
+  {% set statusHtml %}<strong class="govuk-tag {{ row.statusClasses }}">{{ row.status }}</strong>{% endset %}
+  {% set actionHtml %}{% if row.action %}<a href="{{ row.action.href }}" class="govuk-link">{{ words[row.action.key] }}<span class="govuk-visually-hidden">, {{ row.label }}</span></a>{% endif %}{% endset %}
+  {% set tableRows = (tableRows.push([
+    { text: row.label, classes: "app-table-cell--wrap" },
+    { text: row.deadline },
+    { html: statusHtml },
+    { html: actionHtml, classes: "govuk-!-text-align-right" }
+  ]), tableRows) %}
+{% endfor %}
+
+{# Version 2 (Marie, 7 December, after the call with Chris): no "Help with
+   reporting" guidance under the table. Too much on the page, and where help
+   goes (right at the start, or nowhere for people who know what they're
+   doing) is for research, and for Barry and Rich across the service #}
+{% block content %}
+{% include "scheme/v2/_scheme-header.html" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+
+    {# Add-on: app-filters. The select and button in a row, lined up along the
+       bottom, the same as the regulator's list. See the README, "Add-ons" #}
+    <form method="get" action="/scheme/v2/submissions" novalidate>
+      <div class="app-filters">
+        {{ govukSelect({ id: "year", name: "year", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "govuk-!-width-full", items: yearItems }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({ text: words.showButton }) }}
+        </div>
+      </div>
+    </form>
+
+    {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns, so the table scrolls sideways on a phone instead of squashing. See the README, "Add-ons" #}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }} {{ year }}">
+      {{ govukTable({
+        caption: words.tableCaption + " " + year,
+        captionClasses: "govuk-visually-hidden",
+        head: [
+          { text: words.quarterColumn, classes: "app-table-cell--wrap" },
+          { text: words.deadlineColumn },
+          { text: words.statusColumn },
+          { html: '<span class="govuk-visually-hidden">' + words.actionColumn + '</span>' }
+        ],
+        rows: tableRows
+      }) }}
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Check and submit, for a compliance scheme (7 December 2026). From Rich's K5.
+  Decided (Marie, 7 December):
+  - The file's details in a summary list, with the same labels as the
+    regulator's Submission details: reporting period, file (Change), when it
+    was uploaded, members, the quarter's total placed on the market in tonnes
+    ("July to September (Q3) 2026 total": regulators asked whether figures
+    were for the quarter or the year), each figure's supporting document is on its card
+  - Then the figures to check as the same summary cards schemes have just
+    seen, each with a Change link back to that figure's page: the change
+    pattern, but with summary cards. Could work for regulators too
+  - Lined up with Submit's Check your upload (Marie, 7 December): Submitted
+    by and the enforcement warning text. The declaration follows the GOV.UK
+    Check answers pattern instead: the words above an Accept and send button,
+    no checkbox (Marie, 7 December: Submit's checkbox can be left unticked,
+    and a checkbox carries no more weight than the button). Different on purpose: no Change on the file
+    (a new file means a new check, and losing the reasons), and the figures to
+    check as summary cards (Submit has no reasons, just "Warnings: None")
+  - Everyone gets the Submit button. For now it goes to the approved person to
+    check and submit (Mak, 3 December). To confirm with the team: EB-453 says
+    delegated people can submit
+  The words: app/content/scheme/check-and-submit.md
+#}
+
+{% set wordsFile = "scheme/v2/check-and-submit" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/v2/check-figures") %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    <h2 class="govuk-heading-m">{{ words.fileHeading }}</h2>
+
+    {# Version 2 (Marie, 7 December): just the reporting period, the file and
+       the quarter's total. Not who's submitting (they know, and the approved
+       person is emailed), when it was uploaded (just now) or how many members #}
+    {% set fileRows = [
+      { key: { text: words.reportingPeriod }, value: { text: quarterText } },
+      { key: { text: words.uploadedFile }, value: { text: fileName } },
+      { key: { text: words.totalPlacedOnTheMarket }, value: { text: totals.placedOnMarket + " " + words.tonnes } }
+    ] %}
+    {{ govukSummaryList({ rows: fileRows }) }}
+
+    {# Fixed here (Marie, 7 December): their own file is out of date, so
+       offer the updated one. A grey button, like every download #}
+    {% if fixedInService %}
+      <p class="govuk-body">{{ words.updatedFile }}</p>
+      {{ govukButton({
+        text: words.updatedFileButton,
+        href: "/public/downloads/battery-data-updated.csv",
+        classes: "govuk-button--secondary",
+        attributes: { download: "" }
+      }) }}
+    {% endif %}
+
+    {# No warnings section if the file has none (prototype: fixed after
+       downloading the warnings) #}
+    {% if not noWarnings %}
+    <h2 class="govuk-heading-m">{{ words.figuresHeading }}</h2>
+    {# Version 2: only the figures they chose to explain, with Change. If they
+       sent it as it is, a line saying so #}
+    {% if members.length %}
+      <p class="govuk-body">{{ words.youExplained }} {{ explained }} {{ words.of }} {{ count }} {{ words.warningsWord }}.</p>
+      {% set mw = content("scheme/v2/member-cards") %}
+      {% set linkQuery = "?change=yes" %}
+      {% set alwaysChange = true %}
+      {% set cardHeadingLevel = 3 %}
+      {% include "scheme/v2/_member-cards.html" %}
+    {% else %}
+      <p class="govuk-body">{{ words.noneExplained }} {{ count }} {{ words.warningsWord }}.</p>
+    {% endif %}
+    {% endif %}
+
+    {# The declaration as the GOV.UK Check answers pattern has it (Marie,
+       7 December): the words above an "Accept and send" button, no checkbox.
+       Pressing the button is the agreement. Submit's enforcement warning
+       stays, word for word. Version 2 (Marie, 7 December): no declaration
+       sentence either, just the warning and the button #}
+    <h2 class="govuk-heading-m">{{ words.sendHeading }}</h2>
+    {{ govukWarningText({ text: words.enforcementWarning, iconFallbackText: "Warning" }) }}
+
+    <form method="post" action="/scheme/v2/check-and-submit" novalidate>
+      {{ govukButton({ text: words.acceptAndSendButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}
