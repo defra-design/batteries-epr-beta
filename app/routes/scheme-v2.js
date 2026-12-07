@@ -162,7 +162,9 @@ module.exports = function (router) {
   router.get('/scheme/v2/checking', (req, res) => {
     const r = report(req)
     if (!r.uploads) return res.redirect('/scheme/v2/upload')
-    res.render('scheme/v2/checking', { quarterText: quarterTextFor(r) })
+    // After fixing errors here, the file is being updated, not uploaded (Marie,
+    // 7 December): "We're updating your file"
+    res.render('scheme/v2/checking', { quarterText: quarterTextFor(r), updating: r.uploadedFrom === 'fixed' && r.fixedInService })
   })
 
   // Prototype only: the result of the check

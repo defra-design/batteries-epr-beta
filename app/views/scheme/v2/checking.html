@@ -20,7 +20,7 @@
 
 {% set wordsFile = "scheme/v2/checking" %}
 {% set words = content(wordsFile) %}
-{% set pageName = words.heading %}
+{% set pageName = words.updatingHeading if updating else words.heading %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 {% set prototypeLinks = [
   { href: "/scheme/v2/check-result", text: "Prototype: show the result" }
@@ -43,7 +43,7 @@
     <div class="app-loading-spinner" role="status">
       <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
       <span class="govuk-caption-l">{{ quarterText }}</span>
-      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+      <h1 class="govuk-heading-l">{{ words.updatingHeading if updating else words.heading }}</h1>
       <p class="govuk-body">{{ words.intro }}</p>
     </div>
 
