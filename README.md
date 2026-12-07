@@ -41,6 +41,7 @@ version, with its date, status and Jira ticket.
 
 | Version | What | Pages | Words | Addresses start |
 |---|---|---|---|---|
+| Scheme 1 | Compliance schemes report their members' battery data each quarter (EB-453, started 4 December 2026): Submissions (where schemes land), Scheme details, Indicative obligation, upload, checking the file, errors, figures to check, supporting documents, check and submit, sent for approval | `app/views/scheme/`, layout `app/views/layouts/scheme.html`, routes `app/routes/scheme.js`, dummy data `app/data/scheme.js` and `app/data/scheme-checks.js` | `app/content/scheme/` | `/scheme` |
 | 3 | The placed on the market submissions journey, as played back on 16 November 2026 (EB-324 to EB-326) | `app/views/regulator/pom-submissions/` and `app/views/regulator/pom-submission/` | `app/content/regulator/` | `/regulator/pom-submissions/latest-quarter`, `/regulator/pom-submissions/brief/` |
 | 3B | An alternative to version 3: every quarter on one list, and a fuller submission page. Was called "full" (version 3 was "brief") | the same folders as version 3 (`all-submissions.html`, `full.html`) | `app/content/regulator/` (the `-full` files) | `/regulator/pom-submissions/all-submissions`, `/regulator/pom-submissions/full/` |
 | 4 | EB-366 and EB-367: checking a member's figures, and the journey to them. A copy of version 3, with one link per row on the list, the flags first on the submission, and two new pages: member figures (every member, with their biggest change by chemistry) and one member (their details, flags and figures by chemistry) | `app/views/regulator/v4/` | `app/content/regulator/v4/` | `/regulator/pom-submissions/v4` |
@@ -139,7 +140,38 @@ developers should build, and the ones that only make the prototype work.
 - **Added by:** Marie Moyles, November 2026
 - **To remove:** remove the `app-filters` wrapper and the style: the dropdowns and button then stack, one under the other
 
+#### Download on the right of a heading
+
+- **What it does:** puts a grey Download button on the right, level with a page's heading, with the heading taking the rest of the line. When there isn't room, the button drops underneath, full width on a phone
+- **Why:** the download is secondary but always in the same place, so people know where to get the data (regulator pages, 23 November). The GOV.UK way would be a button under the heading
+- **Where:** the `app-heading-row` style in `app/assets/sass/application.scss`. Used on the regulator's Flags, Members, Submission details and member pages (version 5)
+- **Added by:** Marie Moyles, November 2026
+- **To remove:** swap `app-heading-row` back to a GOV.UK grid row with two columns
+
+#### Submit's header (compliance scheme pages): to check with the assessors
+
+- **What it does:** puts Your account and Sign out on the right of the GOV.UK header, as Submit (EPR for packaging) does, instead of in the service navigation
+- **Why:** to line up with Submit, so schemes see the same header in both services. EPR signs in with Defra ID, not GOV.UK One Login, so there's no One Login header to use. The Design System says the GOV.UK header is only for the GOV.UK logo and GOV.UK-wide tools, so we'll ask the assessors. If they push back, both services move the links into the service navigation
+- **Where:** `app/views/layouts/scheme.html` (the header) and `app/assets/sass/_scheme-header.scss`, imported in `app/assets/sass/application.scss`. Copied from Chris Neale's page layout (submit-epr-templates branch)
+- **Added by:** Marie Moyles, 4 December 2026
+- **To remove:** delete the Sass file and its import, put back `govukHeader` in the layout, and add the 2 links to the service navigation
+
+#### A page that updates itself while a file is checked (to confirm with the devs)
+
+- **What it does:** "We're checking your file" reloads itself every 5 seconds until the check is done, using a standard HTML refresh in the page's head (`<meta http-equiv="refresh">`), so it works without JavaScript. After 15 seconds it says it's taking longer, with a way out
+- **Why:** no spinner and no "check if it's ready" button (people press it before it's ready, and loop). To ask the devs how long a check takes, and the accessibility audit whether a self-refreshing page is OK for screen reader users (WCAG 2.2.1)
+- **Where:** `app/views/scheme/checking.html` (the `head` block) and its route in `app/routes/scheme.js`
+- **Added by:** Marie Moyles, 7 December 2026
+- **To remove:** take out the `head` block, and send the upload straight to the result
+
 ### Prototype only: developers, don't build these
+
+#### Scheme upload demo
+
+- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. The first upload shows errors, the next shows figures to check. The check takes 20 seconds, so the "taking longer" words show. Footer links show the check taking longer (never finishing) or failing
+- **Where:** `app/routes/scheme.js`, `app/data/scheme-checks.js`, and `prototypeLinks` in `app/views/scheme/checking.html` (shown in the footer by `app/views/layouts/scheme.html`)
+- **Added by:** Marie Moyles, 7 December 2026
+- **To remove:** not needed in the real service: developers build the real upload and check
 
 #### Words-only content files
 

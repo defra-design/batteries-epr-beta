@@ -1,0 +1,15 @@
+{#
+  What we found about one figure, in words, for example "Up 204% on last
+  quarter". Used on Check these figures and on each figure's page.
+  Needs: w (a figure from app/data/scheme-checks.js) and fw (the words from
+  app/content/scheme/check-figures.md).
+#}
+{%- if w.type == "variance" -%}
+  {{ fw.up if w.vsLastQuarter.direction == "up" else fw.down }} {{ w.vsLastQuarter.percent }}% {{ fw.variance }}
+{%- elif w.type == "nil" -%}
+  {{ fw.nil }}
+{%- elif w.type == "wholeTonnes" -%}
+  {{ fw.wholeTonnes }}
+{%- else -%}
+  {{ fw.estimate }}
+{%- endif -%}

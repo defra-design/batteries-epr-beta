@@ -1,7 +1,8 @@
 {% extends "layouts/scheme.html" %}
 
 {#
-  EB-453: Scheme details, the first page a compliance scheme sees (4 December 2026).
+  EB-453: Scheme details, for a compliance scheme (4 December 2026). Schemes now land
+  on Submissions instead (7 December), to line up with Submit.
   From Rich's K0 ("My scheme"), lined up with the regulator's tested Scheme
   details page: the same labels for the same things, and "Scheme details" on
   both sides (Mak, Jen and Marie, 3 December).
@@ -14,6 +15,8 @@
   - compliance status, reporting period and number of members
   Kept: Download scheme registration certificate (UN-018), a secondary button,
   as for every download. It comes from registration, not this service (not built yet).
+  Members: just how many (current members), as there's no Members tab. To
+  see or change them, Manage account (Marie, 7 December).
   "Admin" is gone. Roles use Submit's words (approved person, delegated
   people) until Jen has a term.
 
@@ -50,6 +53,7 @@
         { key: { text: words.complianceCategory }, value: { text: scheme.complianceCategory } },
         { key: { text: words.approvedPerson }, value: { html: scheme.approvedPerson.name + '<br><a href="mailto:' + scheme.approvedPerson.email + '" class="govuk-link">' + scheme.approvedPerson.email + '</a>' } },
         { key: { text: words.delegatedPeople }, value: { html: delegatedHtml } },
+        { key: { text: words.members }, value: { text: memberCount } },
         { key: { text: words.lastUpdated }, value: { text: scheme.lastUpdated } }
       ]
     }) }}

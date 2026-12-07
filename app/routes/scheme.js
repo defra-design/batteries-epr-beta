@@ -6,6 +6,7 @@
 //
 
 const data = require('../data/scheme')
+const checks = require('../data/scheme-checks')
 
 // Only keep a value we offer: anything else falls back to the default
 function pick (value, allowed, fallback) {
@@ -17,25 +18,30 @@ function notBuilt (back) {
   return '/scheme/not-built?back=' + encodeURIComponent(back)
 }
 
-// The sub navigation on every scheme page (Marie, 4 December). Members isn't
-// built yet: its page keeps the sub navigation and says so under the heading.
+// The sub navigation on every scheme page (Marie, 4 December).
+// Submissions first, and the page a scheme lands on, to line up with Submit,
+// whose landing page is its reporting table (Marie, 7 December).
+// No Members tab (Marie, 7 December): schemes can't do anything with the list
+// here, and members are viewed and changed in Manage account. Scheme details
+// says how many there are instead.
 function subNavigation (current) {
   return [
-    { key: 'scheme-details', href: '/scheme/scheme-details' },
     { key: 'submissions', href: '/scheme/submissions' },
-    { key: 'members', href: '/scheme/members' },
+    { key: 'scheme-details', href: '/scheme/scheme-details' },
     { key: 'indicative-obligation', href: '/scheme/indicative-obligation' }
   ].map(item => ({ ...item, active: item.key === current }))
 }
 
 module.exports = function (router) {
+  // Schemes land on Submissions (Marie, 7 December)
   router.get('/scheme', (req, res) => {
-    res.redirect('/scheme/scheme-details')
+    res.redirect('/scheme/submissions')
   })
 
   router.get('/scheme/scheme-details', (req, res) => {
     res.render('scheme/scheme-details', {
       scheme: data.scheme,
+      memberCount: data.members().filter(m => m.current).length,
       subNav: subNavigation('scheme-details')
     })
   })
@@ -59,10 +65,6 @@ module.exports = function (router) {
       year,
       rows
     })
-  })
-
-  router.get('/scheme/members', (req, res) => {
-    res.render('scheme/members', { scheme: data.scheme, subNav: subNavigation('members') })
   })
 
   // One year at a time, 3 years back, the same as Submissions (Marie, 4 December)
@@ -89,9 +91,238 @@ module.exports = function (router) {
     })
   })
 
-  // Checking the file (errors and warnings) is the next page to build
+  // ---------------------------------------------------------------------------
+  // Upload, check, errors and figures to check (7 December 2026)
+  // The quarter being reported and the answers are kept in the kit's session
+  // data, so Back and the "not built yet" page come back to them, and Clear
+  // data, in the footer, starts again.
+  // ---------------------------------------------------------------------------
+
+  function report (req) {
+    req.session.data = req.session.data || {}
+    req.session.data.schemeReport = req.session.data.schemeReport || {}
+    return req.session.data.schemeReport
+  }
+
+  function quarterTextFor (r) {
+    return data.quarterLabel(r.year || data.LATEST_YEAR, r.quarter || '3')
+  }
+
+  // Prototype only: the first upload has errors; the next (the "fixed" file)
+  // has no errors, only figures to check. Reasons start empty each upload.
+  //
+  // Checking a file was chosen (Marie, 7 December): the form is a normal form,
+  // not a file upload form (no enctype="multipart/form-data"), so the browser
+  // sends just the file's name, and the prototype never holds the file. If
+  // there's no name, or it isn't a CSV, the page comes back with a GOV.UK
+  // error message. The upload page and the errors page both post here: "from"
+  // says which page to show the error on.
   router.post('/scheme/upload', (req, res) => {
-    res.redirect(notBuilt('/scheme/upload?year=' + (req.query.year || '') + '&quarter=' + (req.query.quarter || '')))
+    const r = report(req)
+    r.year = data.YEARS.includes(req.query.year) ? req.query.year : (r.year || data.LATEST_YEAR)
+    r.quarter = ['1', '2', '3', '4'].includes(req.query.quarter) ? req.query.quarter : (r.quarter || '3')
+    const body = req.body || {}
+    const fileName = String(body.batteryDataFile || '').trim()
+    const fileError = !fileName ? 'none' : (!/\.csv$/i.test(fileName) ? 'notCsv' : null)
+    if (fileError) {
+      if (body.from === 'errors') {
+        return res.render('scheme/errors', {
+          quarterText: quarterTextFor(r), year: r.year, quarter: r.quarter, errors: checks.ERRORS, fileError
+        })
+      }
+      return res.render('scheme/upload', {
+        year: r.year,
+        quarter: r.quarter,
+        quarterText: quarterTextFor(r),
+        backLink: '/scheme/submissions?year=' + r.year,
+        apiHref: notBuilt('/scheme/upload?year=' + r.year + '&quarter=' + r.quarter),
+        fileError
+      })
+    }
+    r.uploads = (r.uploads || 0) + 1
+    r.fileName = fileName.split(/[\\/]/).pop()
+    r.uploadedAt = new Date().toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(' at ', ', ').replace(' pm', 'pm').replace(' am', 'am')
+    r.documents = []
+    r.checkStarted = Date.now()
+    r.checkMode = 'normal'
+    r.reasons = {}
+    res.redirect('/scheme/checking')
+  })
+
+  // "We're checking your file" (Marie, 7 December). No spinner and no "check if
+  // it's ready" button: the page reloads itself every 5 seconds (a meta refresh
+  // in the page, so it works without JavaScript) until the check is done.
+  // After 15 seconds it says it's taking longer, and offers a way out.
+  // Prototype only: the check takes 20 seconds, so the "taking longer" words
+  // show for a few seconds before it moves on (Marie, 7 December: to demo it).
+  // ?demo=slow never finishes, and ?demo=failed fails after 5 seconds (links
+  // in the footer).
+  const CHECK_TAKES = 20000
+  const FAIL_AFTER = 5000
+  const TAKING_LONGER = 15000
+
+  router.get('/scheme/checking', (req, res) => {
+    const r = report(req)
+    if (['slow', 'failed', 'normal'].includes(req.query.demo)) {
+      r.checkMode = req.query.demo
+      r.checkStarted = Date.now()
+      r.uploads = r.uploads || 1
+      return res.redirect('/scheme/checking')
+    }
+    if (!r.checkStarted) return res.redirect('/scheme/upload')
+    const elapsed = Date.now() - r.checkStarted
+
+    if (r.checkMode === 'failed' && elapsed >= FAIL_AFTER) {
+      return res.render('scheme/check-failed', { quarterText: quarterTextFor(r), year: r.year, quarter: r.quarter })
+    }
+    if (r.checkMode === 'normal' && elapsed >= CHECK_TAKES) {
+      return res.redirect(r.uploads > 1 ? '/scheme/check-figures' : '/scheme/errors')
+    }
+    res.render('scheme/checking', {
+      quarterText: quarterTextFor(r),
+      takingLonger: elapsed >= TAKING_LONGER
+    })
+  })
+
+  router.get('/scheme/errors', (req, res) => {
+    const r = report(req)
+    res.render('scheme/errors', {
+      quarterText: quarterTextFor(r),
+      year: r.year || data.LATEST_YEAR,
+      quarter: r.quarter || '3',
+      errors: checks.ERRORS
+    })
+  })
+
+  // Figures to check: one summary card per member, then what to do next
+  router.get('/scheme/check-figures', (req, res) => {
+    const r = report(req)
+    const reasons = r.reasons || {}
+    const list = checks.warnings().map(w => ({ ...w, answer: reasons[w.id] }))
+    res.render('scheme/check-figures', {
+      quarterText: quarterTextFor(r),
+      backLink: '/scheme/upload?year=' + (r.year || data.LATEST_YEAR) + '&quarter=' + (r.quarter || '3'),
+      count: list.length,
+      members: checks.byMember(list),
+      answered: list.filter(w => w.answer && (w.answer.reason || w.answer.inDocument)).length,
+      next: r.next,
+      error: req.query.error === 'next'
+    })
+  })
+
+  router.post('/scheme/check-figures', (req, res) => {
+    const r = report(req)
+    const next = (req.body || {}).next
+    r.next = next
+    if (next === 'reasons') return res.redirect('/scheme/check-figures/1')
+    if (next === 'fix') return res.redirect('/scheme/upload?year=' + (r.year || '') + '&quarter=' + (r.quarter || ''))
+    res.redirect('/scheme/check-figures?error=next')
+  })
+
+  // After the figures: supporting documents, only if a figure is to be
+  // explained in one. Otherwise on to Check and submit (not built yet).
+  function afterFigures (r) {
+    const reasons = r.reasons || {}
+    const anyDocument = Object.values(reasons).some(a => a && a.inDocument)
+    return anyDocument ? '/scheme/supporting-documents' : '/scheme/check-and-submit'
+  }
+
+  // One figure per page (Marie, 7 December), "Figure 2 of 5"
+  router.get('/scheme/check-figures/:id', (req, res) => {
+    const r = report(req)
+    const list = checks.warnings()
+    const w = list.find(x => x.id === req.params.id)
+    if (!w) return res.redirect('/scheme/check-figures')
+    const i = list.findIndex(x => x.id === w.id)
+    // From Check and submit (?change=yes): Back and Save go back there
+    const changing = req.query.change === 'yes'
+    res.render('scheme/check-figure', {
+      quarterText: quarterTextFor(r),
+      changing,
+      // Back goes to the figure before, or to Check these figures from the first
+      backLink: changing ? '/scheme/check-and-submit' : (i > 0 ? '/scheme/check-figures/' + list[i - 1].id : '/scheme/check-figures'),
+      w,
+      total: list.length,
+      answer: (r.reasons || {})[w.id] || {}
+    })
+  })
+
+  router.post('/scheme/check-figures/:id', (req, res) => {
+    const r = report(req)
+    const list = checks.warnings()
+    const i = list.findIndex(x => x.id === req.params.id)
+    if (i < 0) return res.redirect('/scheme/check-figures')
+    r.reasons = r.reasons || {}
+    r.reasons[req.params.id] = {
+      reason: String((req.body || {}).reason || '').trim(),
+      inDocument: [].concat((req.body || {}).inDocument || []).includes('yes')
+    }
+    if (req.query.change === 'yes') return res.redirect('/scheme/check-and-submit')
+    // After the last figure, on to the next step (Marie, 7 December: schemes
+    // look at every figure, then carry on)
+    const nextFigure = list[i + 1]
+    res.redirect(nextFigure ? '/scheme/check-figures/' + nextFigure.id : afterFigures(r))
+  })
+
+  router.get('/scheme/supporting-documents', (req, res) => {
+    const r = report(req)
+    const reasons = r.reasons || {}
+    res.render('scheme/supporting-documents', {
+      quarterText: quarterTextFor(r),
+      figures: checks.warnings().filter(w => reasons[w.id] && reasons[w.id].inDocument)
+    })
+  })
+
+  // The prototype keeps just the documents' names, to list on Check and submit
+  router.post('/scheme/supporting-documents', (req, res) => {
+    const r = report(req)
+    r.documents = [].concat((req.body || {}).supportingDocuments || []).filter(Boolean)
+    res.redirect('/scheme/check-and-submit')
+  })
+
+  // Check and submit (7 December 2026). The file's details in a summary list,
+  // then the figures to check as summary cards, each with a Change link
+  function checkAndSubmit (req, res, declarationError) {
+    const r = report(req)
+    const reasons = r.reasons || {}
+    const list = checks.warnings().map(w => ({ ...w, answer: reasons[w.id] }))
+    res.render('scheme/check-and-submit', {
+      quarterText: quarterTextFor(r),
+      backLink: '/scheme/check-figures',
+      fileName: r.fileName || 'IronWave_Q3_2026.csv',
+      uploadedAt: r.uploadedAt,
+      upload: '/scheme/upload?year=' + (r.year || data.LATEST_YEAR) + '&quarter=' + (r.quarter || '3'),
+      totals: checks.TOTALS,
+      count: list.length,
+      withReason: list.filter(w => w.answer && (w.answer.reason || w.answer.inDocument)).length,
+      members: checks.byMember(list),
+      documents: r.documents || [],
+      anyDocument: Object.values(reasons).some(a => a && a.inDocument),
+      scheme: data.scheme,
+      declarationError
+    })
+  }
+
+  router.get('/scheme/check-and-submit', (req, res) => checkAndSubmit(req, res, false))
+
+  // The declaration must be ticked. Then, for now, the submission goes to the
+  // approved person to check and submit (Mak, 3 December: a delegated person
+  // can't submit). To confirm with the team: EB-453 says they can
+  router.post('/scheme/check-and-submit', (req, res) => {
+    const ticked = [].concat((req.body || {}).declaration || []).includes('yes')
+    if (!ticked) return checkAndSubmit(req, res, true)
+    report(req).sent = true
+    res.redirect('/scheme/sent-for-approval')
+  })
+
+  router.get('/scheme/sent-for-approval', (req, res) => {
+    const r = report(req)
+    res.render('scheme/sent-for-approval', {
+      quarterText: quarterTextFor(r),
+      year: r.year || data.LATEST_YEAR,
+      scheme: data.scheme,
+      sender: data.scheme.delegatedPeople[0]
+    })
   })
 
   // A holding page for links to scheme pages we haven't built yet

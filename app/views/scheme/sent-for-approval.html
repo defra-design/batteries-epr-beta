@@ -1,0 +1,42 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Battery data sent for approval, for a compliance scheme (7 December 2026).
+  From Rich's K6, changed (Marie, 7 December): for now, whoever submits, the
+  data goes to the scheme's approved person to check and submit to the
+  regulator (Mak, 3 December). This is the end of the journey for the person
+  who uploaded it. A talking point: is that approval step needed? EB-453 says
+  delegated people can submit, so to confirm with the team.
+  - No "Download receipt (PDF)": it's emailed (Marie, 7 December)
+  - What happens next, and a way back to the submissions
+  - No reference number yet: it would come when it's submitted to the regulator
+  The approved person's journey isn't built yet.
+  The words: app/content/scheme/sent-for-approval.md
+#}
+
+{% set wordsFile = "scheme/sent-for-approval" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.panelTitle %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: words.panelTitle,
+      text: quarterText
+    }) }}
+
+    <p class="govuk-body">{{ words.emailed }} {{ scheme.approvedPerson.name }}, {{ words.emailedEnd }}</p>
+    <p class="govuk-body">{{ words.copy }} {{ sender.email }}.</p>
+
+    <h2 class="govuk-heading-m">{{ words.whatHappensNextHeading }}</h2>
+    {{ words.next1 | paragraphs }}
+    {{ words.next2 | paragraphs }}
+
+    <p class="govuk-body"><a href="/scheme/submissions?year={{ year }}" class="govuk-link">{{ words.returnLink }}</a></p>
+
+  </div>
+</div>
+{% endblock %}

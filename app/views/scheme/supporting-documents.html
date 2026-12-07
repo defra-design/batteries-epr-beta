@@ -1,0 +1,53 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Upload supporting documents, for a compliance scheme (7 December 2026).
+  Only shown if the scheme ticked "I'll explain this in a supporting document"
+  for a figure. Supporting documents only come up at this step, not on the
+  data upload page: one uploader per page (Marie, 4 December).
+  Any format for now ("the wild west" today, read by regulators). The aim is
+  reasons in the service, so schemes rely on documents less (Mak, 2 December).
+  The GOV.UK file upload, taking several files, with its drop zone. The files
+  aren't kept: Continue goes on to Check and submit (not built yet).
+  The words: app/content/scheme/supporting-documents.md
+#}
+
+{% set wordsFile = "scheme/supporting-documents" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/check-figures") %}
+{% set pageName = words.heading %}
+{% set backLink = "/scheme/check-figures" %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.intro | paragraphs }}
+    <ul class="govuk-list govuk-list--bullet">
+      {% for w in figures %}
+        <li>{{ w.member }}, {{ w.chemistry }}: {% include "scheme/_finding.html" %}</li>
+      {% endfor %}
+    </ul>
+
+    {{ words.anyFormat | paragraphs }}
+
+    <form method="post" action="/scheme/supporting-documents" novalidate>
+      {{ govukFileUpload({
+        id: "supporting-documents",
+        name: "supportingDocuments",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        javascript: true,
+        multiple: true,
+        chooseFilesButtonText: words.chooseFilesButton,
+        dropInstructionText: words.dropInstruction
+      }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

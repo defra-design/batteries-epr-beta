@@ -1,0 +1,64 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: We're checking your file (7 December 2026). Shown while the service
+  checks an uploaded file.
+
+  Decided (Marie, 7 December), after looking at other teams' patterns (Home
+  Office loading spinner, GOV.UK One Login spinner, the GOV.UK Design System
+  backlog, DWP file upload): no spinner, and no "check if it's ready" button
+  (people read the heading and press the button before it's ready, and loop).
+  - The page reloads itself every 5 seconds (a meta refresh in the page's
+    head), so it works without JavaScript. Something to read while they wait:
+    what we're checking
+  - After 15 seconds: "This is taking longer than usual", with a way out
+    (Go to your submissions) and an email when it's done
+  - If it fails or times out: the "problem checking your file" page
+  To check with the accessibility audit: a page that refreshes itself can
+  interrupt screen reader users (WCAG 2.2.1). The words tell people it will.
+  To ask the devs: how long a check really takes, and whether it needs this
+  page at all. A status for "being checked" brings back "processing", which
+  Mak dropped (to raise with him).
+
+  Prototype only: the check takes 5 seconds. Footer links show it taking longer
+  (never finishes) or failing.
+  The words: app/content/scheme/checking.md
+#}
+
+{% set wordsFile = "scheme/checking" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.takingLongerHeading if takingLonger else words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+{% set prototypeLinks = [
+  { href: "/scheme/checking?demo=slow", text: "Prototype: show it taking longer" },
+  { href: "/scheme/checking?demo=failed", text: "Prototype: show it failing" }
+] %}
+
+{% block head %}
+  {{ super() }}
+  <meta http-equiv="refresh" content="5">
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.takingLongerHeading if takingLonger else words.heading }}</h1>
+
+    {% if takingLonger %}
+      {{ words.takingLonger | paragraphs }}
+      <p class="govuk-body"><a href="/scheme/submissions" class="govuk-link">{{ words.goToSubmissions }}</a></p>
+    {% else %}
+      <p class="govuk-body">{{ words.whatWeCheckIntro }}</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>{{ words.check1 }}</li>
+        <li>{{ words.check2 }}</li>
+        <li>{{ words.check3 }}</li>
+      </ul>
+      {{ words.updatesByItself | paragraphs }}
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

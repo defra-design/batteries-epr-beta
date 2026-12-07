@@ -4,9 +4,9 @@
   regulator's submission pages, so both sides look and work alike (decided
   2 to 3 December: MOJ sub navigation, not tabs, on both sides).
 
-  Members and Indicative obligation aren't built yet: they go to the "not
-  built yet" page (Marie, 4 December). The page you're on is marked for
-  screen readers (aria-current).
+  Submissions, Scheme details and Indicative obligation. No Members tab
+  (Marie, 7 December): see app/routes/scheme.js. The page you're on is
+  marked for screen readers (aria-current).
 
   Needs from the route (app/routes/scheme.js): scheme and subNav.
   The words: app/content/scheme/scheme-header.md
@@ -15,7 +15,6 @@
 {% set navText = {
   "scheme-details": hw.schemeDetails,
   "submissions": hw.submissions,
-  "members": hw.members,
   "indicative-obligation": hw.indicativeObligation
 } %}
 {% set navItems = [] %}

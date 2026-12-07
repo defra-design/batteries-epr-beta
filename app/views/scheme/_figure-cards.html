@@ -1,0 +1,24 @@
+{#
+  The figures to check, one summary card per member (EB-453, 7 December 2026).
+  Used on Check these figures (no links) and on Check and submit, where each
+  figure has a Change link to its own page (Marie, 7 December: the change
+  pattern, but with summary cards, so schemes see the same format they've
+  just used. Could work for regulators too).
+  Needs: members (from checks.byMember), words (app/content/scheme/check-figures.md),
+  fw (the same words, for what we found) and showChange.
+#}
+{% for m in members %}
+  {% set rows = [] %}
+  {% for w in m.warnings %}
+    {% set findingHtml %}{% include "scheme/_finding.html" %}<br>{{ words.reason }}: {% if w.answer and w.answer.reason %}{{ words.reasonAdded }}{% elif w.answer and w.answer.inDocument %}{{ words.explainInDocument }}{% elif w.answer %}{{ words.noReasonGiven }}{% else %}{{ words.notLookedAt }}{% endif %}{% endset %}
+    {% set rows = (rows.push({
+      key: { text: w.chemistry },
+      value: { html: findingHtml },
+      actions: { items: [{ href: "/scheme/check-figures/" + w.id + "?change=yes", text: words.changeLink, visuallyHiddenText: "reason for " + w.chemistry }] } if showChange
+    }), rows) %}
+  {% endfor %}
+  {{ govukSummaryList({
+    card: { title: { text: m.member + " (" + m.bprn + ")", headingLevel: cardHeadingLevel or 2 } },
+    rows: rows
+  }) }}
+{% endfor %}

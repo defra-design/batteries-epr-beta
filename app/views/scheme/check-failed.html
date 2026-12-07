@@ -1,0 +1,38 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: There was a problem checking your file (7 December 2026).
+  If checking fails or times out, say so, say nothing was sent, and give one
+  way to try again. If it happens again, a person to contact, so people don't
+  loop (Marie, 7 December). The devs are alerted to failures automatically,
+  so schemes don't have to report them.
+  The contact details are the Environment Agency's batteries team, from
+  GOV.UK's waste batteries guidance: to confirm.
+  The words: app/content/scheme/check-failed.md
+#}
+
+{% set wordsFile = "scheme/check-failed" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.notChecked | paragraphs }}
+
+    {{ govukButton({
+      text: words.uploadAgainButton,
+      href: "/scheme/upload?year=" + year + "&quarter=" + quarter
+    }) }}
+
+    <h2 class="govuk-heading-m">{{ words.ifItHappensAgainHeading }}</h2>
+    {{ words.contact | paragraphs }}
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Check and submit, for a compliance scheme (7 December 2026). From Rich's K5.
+  Decided (Marie, 7 December):
+  - The file's details in a summary list, with the same labels as the
+    regulator's Submission details: reporting period, file (Change), when it
+    was uploaded, members, the quarter's total placed on the market in tonnes
+    ("July to September (Q3) 2026 total": regulators asked whether figures
+    were for the quarter or the year), supporting documents (Change)
+  - Then the figures to check as the same summary cards schemes have just
+    seen, each with a Change link back to that figure's page: the change
+    pattern, but with summary cards. Could work for regulators too
+  - No enforcement warning text. Just the declaration, which must be ticked
+  - Everyone gets the Submit button. For now it goes to the approved person to
+    check and submit (Mak, 3 December). To confirm with the team: EB-453 says
+    delegated people can submit
+  The words: app/content/scheme/check-and-submit.md
+#}
+
+{% set wordsFile = "scheme/check-and-submit" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/check-figures") %}
+{% set pageName = ("Error: " if declarationError else "") + words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set documentsHtml %}{% for d in documents %}{{ d }}{% if not loop.last %}<br>{% endif %}{% else %}{{ words.noDocuments }}{% endfor %}{% endset %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if declarationError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: words.declarationError, href: "#declaration" }]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    <h2 class="govuk-heading-m">{{ words.fileHeading }}</h2>
+
+    {% set fileRows = [
+      { key: { text: words.reportingPeriod }, value: { text: quarterText } },
+      { key: { text: words.uploadedFile }, value: { text: fileName } }
+    ] %}
+    {% if uploadedAt %}
+      {% set fileRows = (fileRows.push({ key: { text: words.uploaded }, value: { text: uploadedAt } }), fileRows) %}
+    {% endif %}
+    {% set fileRows = (fileRows.push(
+      { key: { text: words.members }, value: { text: totals.members } },
+      { key: { text: quarterText + " " + words.placedOnTheMarket }, value: { text: totals.placedOnMarket + " " + words.tonnes } }
+    ), fileRows) %}
+    {% if anyDocument %}
+      {% set fileRows = (fileRows.push({ key: { text: words.supportingDocuments }, value: { html: documentsHtml }, actions: { items: [{ href: "/scheme/supporting-documents", text: words.change, visuallyHiddenText: words.supportingDocuments | lower }] } }), fileRows) %}
+    {% endif %}
+    {{ govukSummaryList({ rows: fileRows }) }}
+
+    <h2 class="govuk-heading-m">{{ words.figuresHeading }}</h2>
+    <p class="govuk-body">{{ count }} {{ words.figuresSummary }} {{ withReason }} {{ words.withAReason }}</p>
+
+    {% set words = fw %}
+    {% set showChange = true %}
+    {% set cardHeadingLevel = 3 %}
+    {% include "scheme/_figure-cards.html" %}
+    {% set words = content(wordsFile) %}
+
+    <form method="post" action="/scheme/check-and-submit" novalidate>
+      {{ govukCheckboxes({
+        name: "declaration",
+        idPrefix: "declaration",
+        fieldset: { legend: { text: words.declarationHeading, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.declarationError } if declarationError,
+        items: [{ value: "yes", text: words.declaration + " " + scheme.name + " " + words.declarationEnd }]
+      }) }}
+      {{ govukButton({ text: words.submitButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

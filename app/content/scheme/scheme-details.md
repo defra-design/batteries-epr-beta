@@ -28,11 +28,14 @@ Approved person
 ## Delegated people
 Delegated people
 
+## Members (the number of current members)
+Members
+
 ## Last updated
 Last updated
 
 ## Change details (paragraphs welcome. Links: [link text](address))
-To change these details, go to [Manage account](/scheme/not-built?back=/scheme/scheme-details).
+To see your members or change these details, go to [Manage account](/scheme/not-built?back=/scheme/scheme-details).
 
 ## Certificate button
 Download scheme registration certificate

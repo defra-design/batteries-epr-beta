@@ -11,8 +11,5 @@ Scheme details
 ## Submissions
 Submissions
 
-## Members
-Members
-
 ## Indicative obligation
 Indicative obligation

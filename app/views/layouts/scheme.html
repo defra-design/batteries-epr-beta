@@ -125,6 +125,11 @@
       attributes: { target: "_blank", rel: "noreferrer noopener" }
     }]) %}
   {% endif %}
+  {# Prototype only: extra links a page needs for a demo, like showing a slow
+     check. A page adds: {% set prototypeLinks = [{ href: "...", text: "..." }] %} #}
+  {% if prototypeLinks %}
+    {% set footerLinks = footerLinks.concat(prototypeLinks) %}
+  {% endif %}
   {% set footerLinks = footerLinks.concat([{ href: "/manage-prototype/clear-data", text: "Clear data" }]) %}
 
   {{ govukFooter({ meta: { items: footerLinks } }) }}

@@ -23,7 +23,7 @@
 
 {% set wordsFile = "scheme/upload" %}
 {% set words = content(wordsFile) %}
-{% set pageName = words.heading + " – " + quarterText %}
+{% set pageName = ("Error: " if fileError else "") + words.heading + " – " + quarterText %}
 
 {# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
@@ -31,6 +31,13 @@
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
+
+    {% if fileError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: words.errorNoFile if fileError == "none" else words.errorNotCsv, href: "#battery-data-file" }]
+      }) }}
+    {% endif %}
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }}</h1>
@@ -50,7 +57,10 @@
       <li>{{ words.rule2 }}</li>
     </ul>
 
-    <form method="post" action="/scheme/upload?year={{ year }}&amp;quarter={{ quarter }}" enctype="multipart/form-data" novalidate>
+    {# A normal form, not a file upload form: the prototype only needs the file's
+       name, to check one was chosen (see app/routes/scheme.js) #}
+    <form method="post" action="/scheme/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
+      <input type="hidden" name="from" value="upload">
       {# The GOV.UK file upload with its drop zone (javascript: true), the same
          as Submit's. Without JavaScript it's the plain file upload, so it
          still works (Marie, 4 December) #}
@@ -61,7 +71,8 @@
         javascript: true,
         chooseFilesButtonText: words.chooseFileButton,
         dropInstructionText: words.dropInstruction,
-        attributes: { accept: ".csv" }
+        attributes: { accept: ".csv" },
+        errorMessage: { text: words.errorNoFile if fileError == "none" else words.errorNotCsv } if fileError
       }) }}
 
       {{ words.whatHappensNext | paragraphs }}

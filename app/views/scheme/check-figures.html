@@ -1,0 +1,68 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Check these figures (the warnings), for a compliance scheme (7 December 2026).
+  From Rich's K4, reworked (Marie, 7 December):
+  - One summary card per member (the same pattern as the regulator view), as
+    each figure has too much to compare for a table row: member, BPRN,
+    chemistry, what we found, this quarter, last quarter, same quarter last
+    year and the changes, and the reason. Stacked, not in a grid
+  - Each figure is one row: the chemistry, what we found, and whether a reason
+    is added. No links on the rows: the only things to do are the 3 choices
+    at the bottom (Marie, 7 December)
+  - Then one question: look at each figure, or fix the file and upload it
+    again (Marie, 7 December: no "continue without". Schemes look at every
+    figure, one per page, though a reason stays optional, so it isn't a
+    blocker. To test in research). Fixing the file means a new check, so reasons aren't kept
+    (to confirm with the devs). It's asked here, once, not on each figure
+  - Reasons are optional, but every figure is looked at (Marie, 7 December)
+  - The heading is a placeholder: Jen to find softer words than "warnings"
+  - How many figures a scheme gets is still unknown (could be 1 or 200: Mak to
+    estimate, and ask schemes on 14 December). With many, this page needs
+    grouping or paging
+  The words: app/content/scheme/check-figures.md
+#}
+
+{% set wordsFile = "scheme/check-figures" %}
+{% set words = content(wordsFile) %}
+{% set fw = words %}
+{% set pageName = ("Error: " if error else "") + words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: words.error, href: "#next" }]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    <p class="govuk-body">{{ words.intro }} {{ count }} {{ words.introEnd }}</p>
+    {{ words.why | paragraphs }}
+
+    {% set showChange = false %}
+    {% include "scheme/_figure-cards.html" %}
+
+    <form method="post" action="/scheme/check-figures" novalidate>
+      {{ govukRadios({
+        name: "next",
+        idPrefix: "next",
+        fieldset: { legend: { text: words.whatNextLegend, classes: "govuk-fieldset__legend--m" } },
+        errorMessage: { text: words.error } if error,
+        items: [
+          { value: "reasons", text: words.reviewOption, hint: { text: words.reviewHint }, checked: next == "reasons" },
+          { value: "fix", text: words.fixOption, hint: { text: words.fixHint }, checked: next == "fix" }
+        ]
+      }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

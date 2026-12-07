@@ -1,0 +1,90 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: Your file has errors (7 December 2026). From Rich's K3.
+  Decided (Mak, Jen and Marie, 3 December; Marie, 7 December):
+  - Errors in a table, member first, like the regulator's Flags. The Row
+    column stays, to help schemes find the line in their file. No "How to
+    fix" column: it repeated the problem, and schemes have done this for years
+  - Errors are fixed in the file and the whole file uploaded again. Fixing
+    in the service is after MVP
+  - A download of the errors (CSV) for now, to help schemes move over (Mak),
+    as a grey secondary button, like every download
+  - The table is in the MOJ scrollable pane, with our fixes, so it never
+    squashes on a phone
+  The words: app/content/scheme/errors.md
+#}
+
+{% set wordsFile = "scheme/errors" %}
+{% set words = content(wordsFile) %}
+{% set uw = content("scheme/upload") %}
+{% set pageName = ("Error: " if fileError else "") + words.heading + " " + errors.length + " " + words.errorsWord %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set tableRows = [] %}
+{% for e in errors %}
+  {% set tableRows = (tableRows.push([
+    { text: e.member, classes: "app-table-cell--wrap" },
+    { text: e.row, format: "numeric" },
+    { text: e.problem, classes: "app-table-cell--wrap" }
+  ]), tableRows) %}
+{% endfor %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if fileError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [{ text: uw.errorNoFile if fileError == "none" else uw.errorNotCsv, href: "#battery-data-file" }]
+      }) }}
+    {% endif %}
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }} {{ errors.length }} {{ words.errorsWord }}</h1>
+    {{ words.fixInFile | paragraphs }}
+  </div>
+</div>
+
+<div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
+  {{ govukTable({
+    caption: words.tableCaption,
+    captionClasses: "govuk-visually-hidden",
+    head: [
+      { text: words.memberColumn, classes: "app-table-cell--wrap" },
+      { text: words.rowColumn, format: "numeric" },
+      { text: words.problemColumn, classes: "app-table-cell--wrap" }
+    ],
+    rows: tableRows
+  }) }}
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukButton({
+      text: words.downloadButton,
+      href: "/public/downloads/battery-data-errors.csv",
+      classes: "govuk-button--secondary",
+      attributes: { download: "" }
+    }) }}
+
+    <h2 class="govuk-heading-m">{{ words.uploadAgainHeading }}</h2>
+
+    <form method="post" action="/scheme/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
+      <input type="hidden" name="from" value="errors">
+      {{ govukFileUpload({
+        id: "battery-data-file",
+        name: "batteryDataFile",
+        label: { text: words.fileLabel, classes: "govuk-label--s" },
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction,
+        attributes: { accept: ".csv" },
+        errorMessage: { text: uw.errorNoFile if fileError == "none" else uw.errorNotCsv } if fileError
+      }) }}
+      {{ govukButton({ text: words.uploadButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -131,4 +131,38 @@ function returnsFor (year) {
   })
 }
 
-module.exports = { QUARTERS, STATUSES, YEARS, LATEST_YEAR, scheme, obligationFor, quarterLabel, returnsFor }
+// The scheme's members (7 December 2026), for the count on Scheme details: 127, as in Rich's wireframes (his
+// K0 said 42: 127 used). 127 current, matching the 127 members in the uploaded file, and 4 who left this year. The members
+// already seen in this journey (errors and figures to check) are among them.
+// Names made the same way as the regulator data. Made-up registration numbers:
+// the real format is to check.
+const NAME_START = ['Acorn', 'Beacon', 'Bright', 'Cedar', 'Delta', 'Ember', 'Falcon', 'Granite', 'Harbour', 'Iris', 'Juniper', 'Kestrel', 'Lumen', 'Maple', 'Nova', 'Orchard', 'Pioneer', 'Quartz', 'Riverside', 'Summit', 'Thistle', 'Upland', 'Vale', 'Willow', 'Yarrow', 'Zenith']
+const NAME_MIDDLE = ['Valley', 'Bridge', 'Point', 'Field', 'Gate', 'Park', 'Hill', 'Cross', 'Green', 'Moor', 'Way', 'Works']
+const NAME_END = ['Batteries Ltd', 'Power Ltd', 'Energy Ltd', 'Cells Ltd', 'Electrical Ltd', 'Trading Ltd', 'Retail Ltd', 'Supplies Ltd']
+const KNOWN = [
+  { name: 'Brightline Retail Ltd', bprn: 'BPRN142001' },
+  { name: 'Carrow & Sons Ltd', bprn: 'BPRN139415' },
+  { name: 'Denholm Lighting Ltd', bprn: 'BPRN140772' },
+  { name: 'Northpower Batteries Ltd', bprn: 'BPRN142037' },
+  { name: 'Halton Power Ltd', bprn: 'BPRN138204' },
+  { name: 'Northgate Tools Ltd', bprn: 'BPRN141563' }
+]
+const LEFT = ['31 March 2026', '30 June 2026', '30 June 2026', '30 September 2026']
+
+function members () {
+  const list = KNOWN.map(m => ({ ...m, current: true }))
+  const names = new Set(list.map(m => m.name))
+  for (let n = 7; list.length < 127; n += 7) {
+    const name = NAME_START[n % 26] + ' ' + NAME_MIDDLE[Math.floor(n / 26) % 12] + ' ' + NAME_END[(Math.floor(n / 312) + n) % 8]
+    if (names.has(name)) continue
+    names.add(name)
+    list.push({ name, bprn: 'BPRN' + String(130000 + n * 13), current: true })
+  }
+  for (let i = 0; i < 4; i++) {
+    const n = 2000 + i * 53
+    list.push({ name: NAME_START[n % 26] + ' ' + NAME_MIDDLE[(n + 5) % 12] + ' ' + NAME_END[(n + 3) % 8], bprn: 'BPRN' + String(120000 + n), current: false, left: LEFT[i] })
+  }
+  return list.sort((a, b) => a.name.localeCompare(b.name))
+}
+
+module.exports = { QUARTERS, STATUSES, YEARS, LATEST_YEAR, scheme, members, obligationFor, quarterLabel, returnsFor }

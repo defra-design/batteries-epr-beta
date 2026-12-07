@@ -1,0 +1,83 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  EB-453: One figure to check, for a compliance scheme (7 December 2026).
+  One figure per page (Marie, 7 December), "Figure 2 of 5", then on to the
+  next, and back to Check these figures after the last.
+  - The heading says what we found. The caption is the member
+  - A small table (3 columns, so it fits a phone): this quarter, last quarter
+    and the same quarter last year, and how this quarter compares. The same
+    comparison the regulator sees (research: P2, P3, P4)
+  - A reason is optional (Marie, 7 December). Or tick to explain it in a
+    supporting document: those are uploaded on one page at the end
+  - No "the figure's wrong, I'll fix my file" here: that's asked once, on
+    Check these figures
+  - From Check and submit (?change=yes), Back and Save and continue go back
+    there, like the GOV.UK change pattern
+  - Just Save and continue. Back (at the top) goes to the figure before
+    (Marie, 7 December). A normal-size checkbox
+  The words: app/content/scheme/check-figure.md (and check-figures.md for
+  what we found)
+#}
+
+{% set wordsFile = "scheme/check-figure" %}
+{% set words = content(wordsFile) %}
+{% set fw = content("scheme/check-figures") %}
+{% set findingText %}{% include "scheme/_finding.html" %}{% endset %}
+{% set pageName = w.chemistry + ": " + (findingText | lower) + " – " + w.member %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% macro compared(c) -%}
+  {%- if c.direction == "same" -%}{{ words.noChange }}{%- else -%}
+  {{ c.tonnes }} {{ words.tonnes }} {{ words.more if c.direction == "up" else words.less }}{% if c.percent %} ({{ fw.up | lower if c.direction == "up" else fw.down | lower }} {{ c.percent }}%){% endif %}
+  {%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <p class="govuk-body govuk-!-margin-bottom-2">{{ words.figure }} {{ w.number }} {{ words.figureOf }} {{ total }}</p>
+    <span class="govuk-caption-l">{{ w.member }} ({{ w.bprn }})</span>
+    <h1 class="govuk-heading-l">{{ w.chemistry }}: {{ findingText | lower }}</h1>
+
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
+      {{ govukTable({
+        caption: words.tableCaption,
+        captionClasses: "govuk-visually-hidden",
+        firstCellIsHeader: true,
+        head: [
+          { text: words.periodColumn },
+          { text: words.tonnesColumn, format: "numeric" },
+          { text: words.changeColumn, classes: "app-table-cell--wrap" }
+        ],
+        rows: [
+          [{ text: words.thisQuarter + " (" + quarterText + ")", classes: "app-table-cell--wrap" }, { text: w.thisQuarterText, format: "numeric" }, { text: "" }],
+          [{ text: words.lastQuarter, classes: "app-table-cell--wrap" }, { text: w.lastQuarterText, format: "numeric" }, { text: compared(w.vsLastQuarter), classes: "app-table-cell--wrap" }],
+          [{ text: words.sameQuarterLastYear, classes: "app-table-cell--wrap" }, { text: w.lastYearText, format: "numeric" }, { text: compared(w.vsLastYear), classes: "app-table-cell--wrap" }]
+        ]
+      }) }}
+    </div>
+
+    <form method="post" action="/scheme/check-figures/{{ w.id }}{{ '?change=yes' if changing }}" novalidate>
+      {{ govukCharacterCount({
+        name: "reason",
+        id: "reason",
+        maxlength: 500,
+        label: { text: words.reasonLabel, classes: "govuk-label--m" },
+        hint: { text: words.reasonHint },
+        value: answer.reason
+      }) }}
+
+      {{ govukCheckboxes({
+        name: "inDocument",
+        idPrefix: "inDocument",
+        items: [{ value: "yes", text: words.documentCheckbox, checked: answer.inDocument }]
+      }) }}
+
+      {{ govukButton({ text: words.saveButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

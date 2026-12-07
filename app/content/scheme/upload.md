@@ -30,6 +30,12 @@ Choose CSV file
 ## Drop instruction
 or drop CSV file
 
+## Error no file
+Select a CSV file to upload
+
+## Error not CSV
+The selected file must be a CSV
+
 ## Upload button
 Upload and check
 
