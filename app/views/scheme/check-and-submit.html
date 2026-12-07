@@ -11,7 +11,11 @@
   - Then the figures to check as the same summary cards schemes have just
     seen, each with a Change link back to that figure's page: the change
     pattern, but with summary cards. Could work for regulators too
-  - No enforcement warning text. Just the declaration, which must be ticked
+  - Lined up with Submit's Check your upload (Marie, 7 December): Submitted
+    by, the enforcement warning text, the same declaration (must be ticked)
+    and the same kind of button. Different on purpose: no Change on the file
+    (a new file means a new check, and losing the reasons), and the figures to
+    check as summary cards (Submit has no reasons, just "Warnings: None")
   - Everyone gets the Submit button. For now it goes to the approved person to
     check and submit (Mak, 3 December). To confirm with the team: EB-453 says
     delegated people can submit
@@ -50,6 +54,7 @@
       {% set fileRows = (fileRows.push({ key: { text: words.uploaded }, value: { text: uploadedAt } }), fileRows) %}
     {% endif %}
     {% set fileRows = (fileRows.push(
+      { key: { text: words.submittedBy }, value: { text: sender.name + ", " + words.delegatedPerson } },
       { key: { text: words.members }, value: { text: totals.members } },
       { key: { text: quarterText + " " + words.placedOnTheMarket }, value: { text: totals.placedOnMarket + " " + words.tonnes } }
     ), fileRows) %}
@@ -67,13 +72,16 @@
     {% include "scheme/_figure-cards.html" %}
     {% set words = content(wordsFile) %}
 
+    {# The same warning, declaration and button as Submit's Check your upload
+       (Marie, 7 December: lined up with Submit) #}
+    {{ govukWarningText({ text: words.enforcementWarning, iconFallbackText: "Warning" }) }}
+
     <form method="post" action="/scheme/check-and-submit" novalidate>
       {{ govukCheckboxes({
         name: "declaration",
         idPrefix: "declaration",
-        fieldset: { legend: { text: words.declarationHeading, classes: "govuk-fieldset__legend--m" } },
         errorMessage: { text: words.declarationError } if declarationError,
-        items: [{ value: "yes", text: words.declaration + " " + scheme.name + " " + words.declarationEnd }]
+        items: [{ value: "yes", text: words.declaration }]
       }) }}
       {{ govukButton({ text: words.submitButton }) }}
     </form>

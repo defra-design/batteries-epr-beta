@@ -19,6 +19,12 @@ Uploaded file
 ## Uploaded
 Date and time uploaded
 
+## Submitted by
+Submitted by
+
+## Delegated person (after the name)
+delegated person
+
 ## Members
 Members
 
@@ -46,14 +52,11 @@ figures,
 ## With a reason
 with a reason
 
-## Declaration heading
-Declaration
+## Enforcement warning (the same words as Submit)
+Your organisation may face enforcement action if the data you submit is inaccurate.
 
-## Declaration (before the scheme's name)
-I confirm this data for
-
-## Declaration end (after the scheme's name)
-is accurate to the best of my knowledge.
+## Declaration (the same words as Submit)
+I confirm that the data I am submitting is accurate to the best of my knowledge.
 
 ## Declaration error
 Confirm the data is accurate

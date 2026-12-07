@@ -6,14 +6,15 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Panel title
 Battery data sent for approval
 
+## Confirmation email (the same words as Submit)
+We have sent you a confirmation email.
+
 ## Emailed (before the approved person's name)
 We've emailed
 
 ## Emailed end
 your approved person, to check and submit it to the regulator.
 
-## Copy (before the email address)
-We've also sent a copy to
 
 ## What happens next heading
 What happens next

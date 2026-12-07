@@ -299,6 +299,7 @@ module.exports = function (router) {
       documents: r.documents || [],
       anyDocument: Object.values(reasons).some(a => a && a.inDocument),
       scheme: data.scheme,
+      sender: data.scheme.delegatedPeople[0],
       declarationError
     })
   }
