@@ -13,7 +13,8 @@
   on by itself to the result (a meta refresh in the head), so the demo keeps
   going. Automated accessibility checks flag a timed refresh (WCAG 2.2.1), so
   it's only here to fake the check. The footer links show the result straight
-  away, or a problem checking.
+  away. (The "problem checking your file" page was removed on 7 December, so
+  nobody builds it from here: what happens if a check fails is still to design.)
   The words: app/content/scheme/checking.md
 #}
 
@@ -22,8 +23,7 @@
 {% set pageName = words.heading %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 {% set prototypeLinks = [
-  { href: "/scheme/v2/check-result", text: "Prototype: show the result" },
-  { href: "/scheme/v2/check-failed", text: "Prototype: show a problem checking" }
+  { href: "/scheme/v2/check-result", text: "Prototype: show the result" }
 ] %}
 
 {# Prototype only: fakes the check finishing after 3 seconds #}

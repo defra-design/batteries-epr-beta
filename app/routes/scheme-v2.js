@@ -172,12 +172,6 @@ module.exports = function (router) {
     res.redirect(r.uploadedFrom === 'fixed' ? '/scheme/v2/warnings' : '/scheme/v2/errors')
   })
 
-  // Prototype only: a problem checking the file
-  router.get('/scheme/v2/check-failed', (req, res) => {
-    const r = report(req)
-    res.render('scheme/v2/check-failed', { quarterText: quarterTextFor(r), year: r.year || data.LATEST_YEAR, quarter: r.quarter || '3' })
-  })
-
   // Errors, version 2 (Marie, 7 December, after the call with Submit). The
   // same pattern as warnings: how many, then how they want to deal with them.
   // Fix them here (one at a time: every error has to be fixed before they can

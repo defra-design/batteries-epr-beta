@@ -180,7 +180,7 @@ developers should build, and the ones that only make the prototype work.
 
 
 
-- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. A file uploaded from the upload page always shows errors. The fixed file, uploaded again from the errors page, shows figures to check. On "We're checking your file", the page moves on to the result after 5 seconds by itself (a meta refresh, to fake the check: automated accessibility checks flag a timed refresh, so don't build it), and footer links show the result straight away, or a problem checking
+- **What it does:** the file upload forms are normal forms, so the browser sends only the file's name: enough to check a CSV was chosen, without the prototype holding the file. A file uploaded from the upload page always shows errors. The fixed file, uploaded again from the errors page, shows figures to check. On "We're checking your file", the page moves on to the result after 5 seconds by itself (a meta refresh, to fake the check: automated accessibility checks flag a timed refresh, so don't build it), and a footer link shows the result straight away
 - **Where:** `app/routes/scheme.js`, `app/data/scheme-checks.js`, and `prototypeLinks` in `app/views/scheme/checking.html` (shown in the footer by `app/views/layouts/scheme.html`)
 - **Added by:** Marie Moyles, 7 December 2026
 - **To remove:** not needed in the real service: developers build the real upload and check

@@ -152,7 +152,7 @@ module.exports = function (router) {
   // Just the words: what we're checking, and a way out to Submissions if it
   // gets stuck. How the real page moves on is for the devs.
   // Prototype only: the page moves on to the result after 5 seconds (see
-  // the page), and footer links show the result, or a problem checking.
+  // the page), and a footer link shows the result.
   router.get('/scheme/checking', (req, res) => {
     const r = report(req)
     if (!r.uploads) return res.redirect('/scheme/upload')
@@ -166,12 +166,6 @@ module.exports = function (router) {
   router.get('/scheme/check-result', (req, res) => {
     const r = report(req)
     res.redirect(r.uploadedFrom === 'errors' ? '/scheme/check-figures' : '/scheme/errors')
-  })
-
-  // Prototype only: a problem checking the file
-  router.get('/scheme/check-failed', (req, res) => {
-    const r = report(req)
-    res.render('scheme/check-failed', { quarterText: quarterTextFor(r), year: r.year || data.LATEST_YEAR, quarter: r.quarter || '3' })
   })
 
   router.get('/scheme/errors', (req, res) => {
