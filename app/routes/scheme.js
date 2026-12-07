@@ -292,7 +292,7 @@ module.exports = function (router) {
 
   // Check and submit (7 December 2026). The file's details in a summary list,
   // then the figures to check as summary cards, each with a Change link
-  function checkAndSubmit (req, res, declarationError) {
+  function checkAndSubmit (req, res) {
     const r = report(req)
     const reasons = r.reasons || {}
     const list = checks.warnings().map(w => ({ ...w, answer: reasons[w.id] }))
@@ -308,18 +308,16 @@ module.exports = function (router) {
       members: checks.byMember(list),
       scheme: data.scheme,
       sender: data.scheme.delegatedPeople[0],
-      declarationError
     })
   }
 
-  router.get('/scheme/check-and-submit', (req, res) => checkAndSubmit(req, res, false))
+  router.get('/scheme/check-and-submit', (req, res) => checkAndSubmit(req, res))
 
-  // The declaration must be ticked. Then, for now, the submission goes to the
-  // approved person to check and submit (Mak, 3 December: a delegated person
-  // can't submit). To confirm with the team: EB-453 says they can
+  // Accept and send (the GOV.UK Check answers pattern: pressing the button is
+  // the declaration). Then, for now, the submission goes to the approved
+  // person to check and submit (Mak, 3 December: a delegated person can't
+  // submit). To confirm with the team: EB-453 says they can
   router.post('/scheme/check-and-submit', (req, res) => {
-    const ticked = [].concat((req.body || {}).declaration || []).includes('yes')
-    if (!ticked) return checkAndSubmit(req, res, true)
     report(req).sent = true
     res.redirect('/scheme/sent-for-approval')
   })

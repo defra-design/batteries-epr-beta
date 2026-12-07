@@ -12,8 +12,10 @@
     seen, each with a Change link back to that figure's page: the change
     pattern, but with summary cards. Could work for regulators too
   - Lined up with Submit's Check your upload (Marie, 7 December): Submitted
-    by, the enforcement warning text, the same declaration (must be ticked)
-    and the same kind of button. Different on purpose: no Change on the file
+    by and the enforcement warning text. The declaration follows the GOV.UK
+    Check answers pattern instead: the words above an Accept and send button,
+    no checkbox (Marie, 7 December: Submit's checkbox can be left unticked,
+    and a checkbox carries no more weight than the button). Different on purpose: no Change on the file
     (a new file means a new check, and losing the reasons), and the figures to
     check as summary cards (Submit has no reasons, just "Warnings: None")
   - Everyone gets the Submit button. For now it goes to the approved person to
@@ -25,19 +27,13 @@
 {% set wordsFile = "scheme/check-and-submit" %}
 {% set words = content(wordsFile) %}
 {% set fw = content("scheme/check-figures") %}
-{% set pageName = ("Error: " if declarationError else "") + words.heading %}
+{% set pageName = words.heading %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
-    {% if declarationError %}
-      {{ govukErrorSummary({
-        titleText: "There is a problem",
-        errorList: [{ text: words.declarationError, href: "#declaration" }]
-      }) }}
-    {% endif %}
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }}</h1>
@@ -67,18 +63,16 @@
     {% include "scheme/_figure-cards.html" %}
     {% set words = content(wordsFile) %}
 
-    {# The same warning, declaration and button as Submit's Check your upload
-       (Marie, 7 December: lined up with Submit) #}
+    {# The declaration as the GOV.UK Check answers pattern has it (Marie,
+       7 December): the words above an "Accept and send" button, no checkbox.
+       Pressing the button is the agreement. Submit's enforcement warning
+       stays, word for word #}
+    <h2 class="govuk-heading-m">{{ words.sendHeading }}</h2>
     {{ govukWarningText({ text: words.enforcementWarning, iconFallbackText: "Warning" }) }}
+    {{ words.declaration | paragraphs }}
 
     <form method="post" action="/scheme/check-and-submit" novalidate>
-      {{ govukCheckboxes({
-        name: "declaration",
-        idPrefix: "declaration",
-        errorMessage: { text: words.declarationError } if declarationError,
-        items: [{ value: "yes", text: words.declaration }]
-      }) }}
-      {{ govukButton({ text: words.submitButton }) }}
+      {{ govukButton({ text: words.acceptAndSendButton }) }}
     </form>
 
   </div>

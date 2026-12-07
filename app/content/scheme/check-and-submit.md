@@ -1,4 +1,4 @@
-Page: Check and submit, for a compliance scheme (EB-453). The file's details, then the figures to check, each with a Change link, then the declaration.
+Page: Check and submit, for a compliance scheme (EB-453). The file's details, then the figures to check, each with a Change link, then the declaration and the Accept and send button.
 
 Change the words under each label. Don't change the labels (lines starting ##).
 The figures are dummy data: ask Marie to change those.
@@ -46,11 +46,11 @@ with a reason
 ## Enforcement warning (the same words as Submit)
 Your organisation may face enforcement action if the data you submit is inaccurate.
 
-## Declaration (the same words as Submit)
-I confirm that the data I am submitting is accurate to the best of my knowledge.
+## Send heading
+Now send your battery data
 
-## Declaration error
-Confirm the data is accurate
+## Declaration (paragraphs welcome)
+By sending this data, you're confirming that it's accurate to the best of your knowledge.
 
-## Submit button
-Submit battery data
+## Accept and send button
+Accept and send
