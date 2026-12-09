@@ -20,10 +20,10 @@ Companies House number
 BCS number
 
 ## Compliance category
-Compliance category
+Category
 
-## Approved person
-Approved person
+## Appropriate person
+Appropriate person
 
 ## Delegated people
 Delegated people
