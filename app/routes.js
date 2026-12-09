@@ -235,6 +235,8 @@ require('./routes/indicative-obligation')(router)
 require('./routes/scheme')(router)
 // Version 2 (7 December 2026, after the call with Chris Neale): /scheme/v2
 require('./routes/scheme-v2')(router)
+// Version C (9 December 2026): stripped back for EB-436, the happy path: /scheme/c
+require('./routes/scheme-c')(router)
 
 // A holding page for links to pages we haven't built yet
 router.get('/regulator/not-built', (req, res) => {

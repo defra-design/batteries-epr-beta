@@ -1,0 +1,64 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Version C (9 December 2026): stripped back for EB-436, BCS submits quarterly
+  PoM data, no errors, no supporting documents.
+  https://eaflood.atlassian.net/browse/EB-436
+
+  The page to start the submission from (the ticket: "some page to launch
+  the submission from"). From version 2's Submissions page, with less:
+  - This year only: no Year select (not in the ticket)
+  - No sub navigation, Scheme details or Indicative obligation: they need
+    Manage account, which isn't in private beta
+  - Statuses: Not started, Cannot start yet and Submitted only. The open
+    quarter has Report now. Other actions (View) are later tickets
+  - In the MOJ scrollable pane, so it never squashes on a phone
+
+  The words: app/content/scheme/c/submissions.md
+#}
+
+{% set wordsFile = "scheme/c/submissions" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+
+{# Prototype only, not part of the design: a link back to the Compliance schemes page, in the footer #}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set tableRows = [] %}
+{% for row in rows %}
+  {% set statusHtml %}<strong class="govuk-tag {{ row.statusClasses }}">{{ row.status }}</strong>{% endset %}
+  {# Empty action cells look blank: hidden text says why for screen readers (Not applicable, as regulator tooling) #}
+  {% set actionHtml %}{% if row.action %}<a href="{{ row.action.href }}" class="govuk-link">{{ words.reportNow }}<span class="govuk-visually-hidden">, {{ row.label }}</span></a>{% else %}<span class="govuk-visually-hidden">Not applicable</span>{% endif %}{% endset %}
+  {% set tableRows = (tableRows.push([
+    { text: row.label, classes: "app-table-cell--wrap" },
+    { text: row.deadline },
+    { html: statusHtml },
+    { html: actionHtml, classes: "govuk-!-text-align-right" }
+  ]), tableRows) %}
+{% endfor %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    <span class="govuk-caption-l">{{ scheme.name }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns. See the README, "Add-ons" #}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }} {{ year }}">
+      {{ govukTable({
+        caption: words.tableCaption + " " + year,
+        captionClasses: "govuk-visually-hidden",
+        head: [
+          { text: words.quarterColumn, classes: "app-table-cell--wrap" },
+          { text: words.deadlineColumn },
+          { text: words.statusColumn },
+          { html: '<span class="govuk-visually-hidden">' + words.actionColumn + '</span>' }
+        ],
+        rows: tableRows
+      }) }}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

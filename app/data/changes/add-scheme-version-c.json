@@ -1,0 +1,56 @@
+{
+  "title": "Version C of the compliance scheme journey, for developers (EB-436)",
+  "type": "new",
+  "area": "compliance-schemes",
+  "date": "2026-12-09",
+  "order": 1,
+  "why": "This page is the starting point for developers picking up [EB-436, BCS submits quarterly PoM data](https://eaflood.atlassian.net/browse/EB-436). Version C is the compliance scheme journey stripped back to that ticket only, so it's clear which pages are in it. At refinement on 9 December, the developers asked to see exactly what the ticket covers before writing its acceptance criteria. Version 2 is still the fuller design, and it's the one going to research with schemes, in sessions starting on 14 December.\n\n**Please read this first: the design isn't finished**\n\nWe're still working out what this journey should be, so this went to refinement before it was ready. None of these pages have been through an accessibility check yet, and content design hasn't reviewed any of the words. Both would normally happen before a ticket is ready for development. We'll do them, but until then, treat the words and some of the details as likely to change.\n\n**What the journey does**\n\nA scheme uploads one quarter's file of its members' data, with no errors in the data, no warnings and no estimates (every row's status is actual). The file is sent as soon as it's uploaded. There is no page that plays the data back to the scheme: the scheme checks its own CSV before it uploads it. The system doesn't show what's in the file. In the fuller design, the system checks the file and only shows errors and warnings.\n\n**The pages in this ticket**\n\n- Submissions: this year's quarters, to start from. The open quarter has Report now. There's no Year select, sub navigation, Scheme details or Indicative obligation, as those need Manage account\n- Upload your members' battery data: the template download, the file upload and an Upload and send button. If no file is chosen, or it isn't a CSV, the GOV.UK error summary and error message show. The other file errors (empty, too big, a virus) are listed in a comment in the routes file\n- Battery data sent: the quarter, a reference and the confirmation email, then what happens next and a link back to Submissions. There's no download on this page\n- Anyone who signs in can send the data. There's no approval step in the first release\n\n**Not in this ticket (later tickets)**\n\nChecking the file, errors in the data, warnings, estimates, supporting documents and the approval step.\n\n**Where to look**\n\n- The repo's README, the section called [Building from the prototype (developers)](https://github.com/defra-design/batteries-epr-beta#building-from-the-prototype-developers). It explains how to read the prototype for build\n- Components: every page uses GOV.UK Design System components, through their Nunjucks macros. The pages are in app/views/scheme/c/\n- Add-ons: anything that isn't standard GOV.UK is listed in the README under Add-ons, split into what to build and what's only there to make the prototype work. Search the repo for \"Add-on:\" to find each one\n- Words: each page's words are in app/content/scheme/c/, not in the pages\n- Why each page is like this: the comment at the top of each page, and this change log\n- The routes: app/routes/scheme-c.js. They fake the upload with the kit's session data. The real service uses the CDP uploader\n\n**Prototype only**\n\n- Sending doesn't change the Submissions page, so you can go round again. The real service shows the quarter as Submitted\n\n**Not agreed yet**\n\n- The words: content design hasn't reviewed the scheme journey\n- Statuses: to review, and to line up with Submit\n- The quarter label: the months then the quarter, as now, or the quarter first\n- The template: there's no agreed template yet, and it's something to look at in research\n- Whether schemes need a declaration before they send their data\n- Battery data sent: the confirmation email, a reference, or both, and whether a submission gets an ID to show",
+  "pages": [
+    {
+      "label": "Submissions (version C)",
+      "url": "/scheme/c/submissions"
+    },
+    {
+      "label": "Upload your members' battery data",
+      "url": "/scheme/c/upload?quarter=3"
+    },
+    {
+      "label": "Battery data sent",
+      "url": "/scheme/c/submitted"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submissions, desktop (1020 pixels wide)",
+      "after": "changes/add-scheme-version-c/after--submissions-1020-pixels.png"
+    },
+    {
+      "label": "Submissions, 320 pixels wide",
+      "after": "changes/add-scheme-version-c/after--submissions-320-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, desktop (1020 pixels wide)",
+      "after": "changes/add-scheme-version-c/after--upload-1020-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, 320 pixels wide",
+      "after": "changes/add-scheme-version-c/after--upload-320-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, with an error, desktop (1020 pixels wide)",
+      "after": "changes/add-scheme-version-c/after--upload-error-1020-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, with an error, 320 pixels wide",
+      "after": "changes/add-scheme-version-c/after--upload-error-320-pixels.png"
+    },
+    {
+      "label": "Battery data sent, desktop (1020 pixels wide)",
+      "after": "changes/add-scheme-version-c/after--battery-data-sent-1020-pixels.png"
+    },
+    {
+      "label": "Battery data sent, 320 pixels wide",
+      "after": "changes/add-scheme-version-c/after--battery-data-sent-320-pixels.png"
+    }
+  ]
+}

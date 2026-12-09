@@ -41,6 +41,7 @@ version, with its date, status and Jira ticket.
 | Version | What | Pages | Words | Addresses start |
 |---|---|---|---|---|
 | Scheme 1 | Compliance schemes report their members' battery data each quarter (EB-453, started 4 December 2026): Submissions (where schemes land), Scheme details, Indicative obligation, upload, checking the file, errors, figures to check, supporting documents, check and submit, sent for approval | `app/views/scheme/`, layout `app/views/layouts/scheme.html`, routes `app/routes/scheme.js`, dummy data `app/data/scheme.js` and `app/data/scheme-checks.js` | `app/content/scheme/` | `/scheme` |
+| Scheme C | Stripped back for EB-436 (9 December 2026), so developers can see what's in the ticket: Submissions, upload and send (with its error messages), Battery data sent. Happy path only | `app/views/scheme/c/`, routes `app/routes/scheme-c.js` | `app/content/scheme/c/` | `/scheme/c` |
 | 3 | The placed on the market submissions journey, as played back on 16 November 2026 (EB-324 to EB-326) | `app/views/regulator/pom-submissions/` and `app/views/regulator/pom-submission/` | `app/content/regulator/` | `/regulator/pom-submissions/latest-quarter`, `/regulator/pom-submissions/brief/` |
 | 3B | An alternative to version 3: every quarter on one list, and a fuller submission page. Was called "full" (version 3 was "brief") | the same folders as version 3 (`all-submissions.html`, `full.html`) | `app/content/regulator/` (the `-full` files) | `/regulator/pom-submissions/all-submissions`, `/regulator/pom-submissions/full/` |
 | 4 | EB-366 and EB-367: checking a member's figures, and the journey to them. A copy of version 3, with one link per row on the list, the flags first on the submission, and two new pages: member figures (every member, with their biggest change by chemistry) and one member (their details, flags and figures by chemistry) | `app/views/regulator/v4/` | `app/content/regulator/v4/` | `/regulator/pom-submissions/v4` |
@@ -51,6 +52,21 @@ To start a new version: copy the last version's pages and words into new
 `app/routes/v6-decision.js`, called from `app/routes.js`), and add it to the top of the list on the Regulators page.
 Version 3 and 3B keep their old addresses (with "brief" and "full" in them),
 as people already have links to them.
+
+## Building from the prototype (developers)
+
+Draft (Marie, 9 December 2026): the first time a journey goes from this prototype into build. To agree with the team.
+
+At the moment, pages haven't been through an accessibility check or a content review before refinement. Check the ticket's change log page for what's not agreed yet.
+
+1. **Start from the ticket.** Each ticket links to the version of the prototype it's for, and says which pages are in it. Version C (`/scheme/c`) is EB-436, and its What's changed page (`/changes/add-scheme-version-c`) is the place to start: what's in the ticket, screenshots, and what's not agreed yet. If a page isn't in the ticket, don't build it yet
+2. **Components:** every page uses GOV.UK Design System components through their Nunjucks macros, set up the way the Design System website shows them. Copy the macro calls from the page in `app/views/`
+3. **Add-ons:** read "Add-ons" below. "Part of the design" are things to build. "Prototype only" are there to make the prototype work: don't build them. Search the repo for `Add-on:` to find every one
+4. **Words:** the words are in `app/content/`, not in the pages. Use those files, as content design edits them there. Content design hasn't reviewed the scheme journey yet
+5. **Why it's like this:** each page starts with a comment saying what was decided and why. The What's changed log (`/compliance-schemes/changes` and `/regulators/changes`) has the history
+6. **Not built in the prototype:** the real file check (the CDP uploader), saving data, emails, sign in. The prototype fakes these with the kit's session data
+7. **Accessibility:** every page works without JavaScript and at 320 pixels wide. Keep it that way, and run the automated checks
+8. **Questions:** ask Marie (interaction design) or Jen (content)
 
 ## Updating the content
 

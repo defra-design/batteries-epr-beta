@@ -1,0 +1,68 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Version C (9 December 2026): stripped back for EB-436.
+  https://eaflood.atlassian.net/browse/EB-436
+
+  Upload one quarter's file, and it's sent (Marie, 9 December). There's no
+  Check your data page: we don't show schemes what's in their file, so they
+  check their own CSV before they upload it. The button says what happens. The same as version 2, without the API line
+  (a nod to the future, not being built). The template download is a grey
+  button, like every download. The real service uses the CDP uploader.
+  The template is a placeholder until the accessible template is agreed.
+
+  Errors (9 December, back on for building): no file chosen, or not a CSV,
+  with the GOV.UK error summary and error message. The other file errors are
+  listed in app/routes/scheme-c.js. To see it work, choose a .csv file: any
+  CSV goes through (happy path).
+
+  The words: app/content/scheme/c/upload.md
+#}
+
+{% set wordsFile = "scheme/c/upload" %}
+{% set words = content(wordsFile) %}
+{% set pageName = ("Error: " if error else "") + words.heading + " – " + quarterText %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if error %}
+      {{ govukErrorSummary({
+        titleText: words.errorSummaryTitle,
+        errorList: [{ text: words[error], href: "#battery-data-file" }]
+      }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    {{ words.template | paragraphs }}
+
+    {{ govukButton({
+      text: words.templateButton,
+      href: "/public/downloads/battery-data-template.csv",
+      classes: "govuk-button--secondary",
+      attributes: { download: "" }
+    }) }}
+
+    {# A normal form, not a file upload form: the prototype only needs the file's name #}
+    <form method="post" action="/scheme/c/upload" novalidate>
+      {{ govukFileUpload({
+        id: "battery-data-file",
+        name: "batteryDataFile",
+        label: { text: words.fileLabel, classes: "govuk-label--m" },
+        javascript: true,
+        chooseFilesButtonText: words.chooseFileButton,
+        dropInstructionText: words.dropInstruction,
+        attributes: { accept: ".csv" },
+        errorMessage: { text: words[error] } if error else undefined
+      }) }}
+
+      {{ govukButton({ text: words.uploadButton }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Version C of the compliance scheme journey, for developers (EB-436)" %}
+{% set area = "compliance-schemes" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/compliance-schemes/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">9 December 2026</span>
+<h1 class="govuk-heading-l">Version C of the compliance scheme journey, for developers (EB-436)</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--green">New</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">This page is the starting point for developers picking up <a href="https://eaflood.atlassian.net/browse/EB-436" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-436, BCS submits quarterly PoM data (opens in new tab)</a>. Version C is the compliance scheme journey stripped back to that ticket only, so it's clear which pages are in it. At refinement on 9 December, the developers asked to see exactly what the ticket covers before writing its acceptance criteria. Version 2 is still the fuller design, and it's the one going to research with schemes, in sessions starting on 14 December.</p>
+<p class="govuk-body"><strong>Please read this first: the design isn't finished</strong></p>
+<p class="govuk-body">We're still working out what this journey should be, so this went to refinement before it was ready. None of these pages have been through an accessibility check yet, and content design hasn't reviewed any of the words. Both would normally happen before a ticket is ready for development. We'll do them, but until then, treat the words and some of the details as likely to change.</p>
+<p class="govuk-body"><strong>What the journey does</strong></p>
+<p class="govuk-body">A scheme uploads one quarter's file of its members' data, with no errors in the data, no warnings and no estimates (every row's status is actual). The file is sent as soon as it's uploaded. There is no page that plays the data back to the scheme: the scheme checks its own CSV before it uploads it. The system doesn't show what's in the file. In the fuller design, the system checks the file and only shows errors and warnings.</p>
+<p class="govuk-body"><strong>The pages in this ticket</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Submissions: this year's quarters, to start from. The open quarter has Report now. There's no Year select, sub navigation, Scheme details or Indicative obligation, as those need Manage account</li><li>Upload your members' battery data: the template download, the file upload and an Upload and send button. If no file is chosen, or it isn't a CSV, the GOV.UK error summary and error message show. The other file errors (empty, too big, a virus) are listed in a comment in the routes file</li><li>Battery data sent: the quarter, a reference and the confirmation email, then what happens next and a link back to Submissions. There's no download on this page</li><li>Anyone who signs in can send the data. There's no approval step in the first release</li></ul>
+<p class="govuk-body"><strong>Not in this ticket (later tickets)</strong></p>
+<p class="govuk-body">Checking the file, errors in the data, warnings, estimates, supporting documents and the approval step.</p>
+<p class="govuk-body"><strong>Where to look</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The repo's README, the section called <a href="https://github.com/defra-design/batteries-epr-beta#building-from-the-prototype-developers" class="govuk-link" rel="noreferrer noopener" target="_blank">Building from the prototype (developers) (opens in new tab)</a>. It explains how to read the prototype for build</li><li>Components: every page uses GOV.UK Design System components, through their Nunjucks macros. The pages are in app/views/scheme/c/</li><li>Add-ons: anything that isn't standard GOV.UK is listed in the README under Add-ons, split into what to build and what's only there to make the prototype work. Search the repo for &quot;Add-on:&quot; to find each one</li><li>Words: each page's words are in app/content/scheme/c/, not in the pages</li><li>Why each page is like this: the comment at the top of each page, and this change log</li><li>The routes: app/routes/scheme-c.js. They fake the upload with the kit's session data. The real service uses the CDP uploader</li></ul>
+<p class="govuk-body"><strong>Prototype only</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Sending doesn't change the Submissions page, so you can go round again. The real service shows the quarter as Submitted</li></ul>
+<p class="govuk-body"><strong>Not agreed yet</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The words: content design hasn't reviewed the scheme journey</li><li>Statuses: to review, and to line up with Submit</li><li>The quarter label: the months then the quarter, as now, or the quarter first</li><li>The template: there's no agreed template yet, and it's something to look at in research</li><li>Whether schemes need a declaration before they send their data</li><li>Battery data sent: the confirmation email, a reference, or both, and whether a submission gets an ID to show</li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/scheme/c/submissions">Submissions (version C)</a></li>
+<li><a class="govuk-link" href="/scheme/c/upload?quarter=3">Upload your members' battery data</a></li>
+<li><a class="govuk-link" href="/scheme/c/submitted">Battery data sent</a></li>
+</ul>
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--submissions-1020-pixels.png" alt="Submissions, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--submissions-320-pixels.png" alt="Submissions, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Upload your members' battery data, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--upload-1020-pixels.png" alt="Upload your members' battery data, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Upload your members' battery data, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--upload-320-pixels.png" alt="Upload your members' battery data, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Upload your members' battery data, with an error, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--upload-error-1020-pixels.png" alt="Upload your members' battery data, with an error, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Upload your members' battery data, with an error, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--upload-error-320-pixels.png" alt="Upload your members' battery data, with an error, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Battery data sent, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--battery-data-sent-1020-pixels.png" alt="Battery data sent, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Battery data sent, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/add-scheme-version-c/after--battery-data-sent-320-pixels.png" alt="Battery data sent, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+
+{% endblock %}

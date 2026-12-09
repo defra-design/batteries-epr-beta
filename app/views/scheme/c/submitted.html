@@ -1,0 +1,43 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Version C (9 December 2026): stripped back for EB-436.
+  https://eaflood.atlassian.net/browse/EB-436
+
+  The end of the journey: the data has gone to the regulator.
+  - A confirmation panel with the quarter and a reference
+  - The confirmation email (the same words as Submit)
+  - No download on the confirmation page (Marie, 9 December): we never put
+    downloads on a success page. The email is the record. The ticket asked
+    for a download: to agree with the team
+  - The reference: made up for now. Email, reference or both: to agree
+  - What happens next, and back to Submissions. Prototype only: Submissions
+    doesn't change, so you can go round again
+
+  The words: app/content/scheme/c/submitted.md
+#}
+
+{% set wordsFile = "scheme/c/submitted" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.panelTitle %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: words.panelTitle,
+      html: quarterText + "<br>" + words.reference + "<br><strong>" + reference + "</strong>"
+    }) }}
+
+    <p class="govuk-body">{{ words.confirmationEmail }}</p>
+
+    <h2 class="govuk-heading-m">{{ words.whatHappensNextHeading }}</h2>
+    {{ words.next | paragraphs }}
+
+    <p class="govuk-body"><a href="/scheme/c/submissions" class="govuk-link">{{ words.returnLink }}</a></p>
+
+  </div>
+</div>
+{% endblock %}
