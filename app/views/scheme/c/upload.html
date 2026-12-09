@@ -7,8 +7,9 @@
   Upload one quarter's file, and it's sent (Marie, 9 December). There's no
   Check your data page: we don't show schemes what's in their file, so they
   check their own CSV before they upload it. The button says what happens. The same as version 2, without the API line
-  (a nod to the future, not being built). The template download is a grey
-  button, like every download. The real service uses the CDP uploader.
+  (a nod to the future, not being built). The template download is a link,
+  with the file type and size (9 December: downloads on scheme pages are
+  links, as the GOV.UK Design System does. Regulator pages keep grey buttons). The real service uses the CDP uploader.
   The template is a placeholder until the accessible template is agreed.
 
   Errors (9 December, back on for building): no file chosen, or not a CSV,
@@ -40,12 +41,7 @@
 
     {{ words.template | paragraphs }}
 
-    {{ govukButton({
-      text: words.templateButton,
-      href: "/public/downloads/battery-data-template.csv",
-      classes: "govuk-button--secondary",
-      attributes: { download: "" }
-    }) }}
+    <p class="govuk-body"><a href="/public/downloads/battery-data-template.csv" class="govuk-link" download>{{ words.templateButton }}</a></p>
 
     {# A normal form, not a file upload form: the prototype only needs the file's name #}
     <form method="post" action="/scheme/c/upload" novalidate>
