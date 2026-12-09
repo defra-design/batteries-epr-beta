@@ -22,7 +22,7 @@ BCS number
 ## Compliance category
 Category
 
-## Appropriate person
+## Approved person
 Appropriate person
 
 ## Delegated people
