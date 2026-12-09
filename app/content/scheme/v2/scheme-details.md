@@ -35,7 +35,7 @@ Members
 Last updated
 
 ## Change details (paragraphs welcome. Links: [link text](address))
-To see your members or change these details, go to [Manage account](/scheme/v2/not-built?back=/scheme/v2/scheme-details).
+Update these details in [Manage account](/scheme/v2/not-built?back=/scheme/v2/scheme-details).
 
 ## Certificate button
 Download certificate (PDF)
