@@ -9,7 +9,10 @@
   marked for screen readers (aria-current).
 
   Needs from the route (app/routes/scheme.js): scheme and subNav.
-  The words: app/content/scheme/scheme-header.md
+  The words: app/content/scheme/v2/scheme-header.md
+  9 December 2026: content design can set a heading in the words file. If
+  they do, the scheme's name becomes a caption above it. If it's empty, the
+  scheme's name is the heading, as before.
 #}
 {% set hw = content("scheme/v2/scheme-header") %}
 {% set navText = {
@@ -22,7 +25,12 @@
   {% set navItems = (navItems.push({ text: navText[item.key], href: item.href, active: item.active }), navItems) %}
 {% endfor %}
 
+{% if hw.heading %}
+<span class="govuk-caption-l">{{ scheme.name }}</span>
+<h1 class="govuk-heading-l">{{ hw.heading }}</h1>
+{% else %}
 <h1 class="govuk-heading-l">{{ scheme.name }}</h1>
+{% endif %}
 
 {{ mojSubNavigation({
   label: hw.subNavigationLabel,
