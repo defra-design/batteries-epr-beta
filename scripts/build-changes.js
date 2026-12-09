@@ -218,7 +218,7 @@ records.forEach(function (r) {
     ;[['Before', before], ['After', after]].forEach(function (side) {
       body += '<div class="govuk-grid-column-one-half">\n<h3 class="govuk-heading-s">' + side[0] + '</h3>\n' +
         (side[1] ? '<img src="' + side[1] + '" alt="' + side[0] + ': ' + esc(pair.label) + '" class="app-change-screenshot"' + screenshotWidth(side[1]) + '>\n'
-          : '<p class="govuk-body">' + (side[0] === 'Before' ? 'No before: this is new' : 'No screenshot') + '</p>\n') + '</div>\n'
+          : '<p class="govuk-body">' + (side[0] === 'Before' ? 'No before: this is new' : (pair.removed ? 'Removed: this page no longer exists' : 'No screenshot')) + '</p>\n') + '</div>\n'
     })
     body += '</div>\n'
   })

@@ -38,7 +38,8 @@
 {% set tableRows = [] %}
 {% for row in rows %}
   {% set statusHtml %}<strong class="govuk-tag {{ row.statusClasses }}">{{ row.status }}</strong>{% endset %}
-  {% set actionHtml %}{% if row.action %}<a href="{{ row.action.href }}" class="govuk-link">{{ words[row.action.key] }}<span class="govuk-visually-hidden">, {{ row.label }}</span></a>{% endif %}{% endset %}
+  {# Empty action cells look blank: hidden text says why, for screen readers (as regulator tooling) #}
+  {% set actionHtml %}{% if row.action %}<a href="{{ row.action.href }}" class="govuk-link">{{ words[row.action.key] }}<span class="govuk-visually-hidden">, {{ row.label }}</span></a>{% else %}<span class="govuk-visually-hidden">Not applicable</span>{% endif %}{% endset %}
   {% set tableRows = (tableRows.push([
     { text: row.label, classes: "app-table-cell--wrap" },
     { text: row.deadline },

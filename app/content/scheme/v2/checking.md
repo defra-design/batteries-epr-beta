@@ -15,5 +15,3 @@ If you've waited more than a minute,
 ## Go to submissions (the link)
 go to your submissions
 
-## Updating heading (after they've fixed errors here)
-We're updating your file

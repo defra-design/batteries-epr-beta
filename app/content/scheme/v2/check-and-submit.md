@@ -49,23 +49,11 @@ warnings
 ## None explained (the number goes in, for example "You have not explained any of the 5 warnings.")
 You have not explained any of the
 
-## Enforcement warning (the same words as Submit)
-Your organisation may face enforcement action if the data you submit is inaccurate.
-
-## Send heading
-Now send your battery data
-
 ## Declaration (paragraphs welcome)
 By sending this data, you're confirming that it's accurate to the best of your knowledge.
 
 ## Accept and send button
 Accept and send
-
-## Updated file (only shown if they fixed errors here)
-You fixed some errors here, so your own file is now out of date. Download the updated file to keep your records right.
-
-## Updated file button
-Download updated file (CSV, 1KB)
 
 ## Total placed on the market (version 2: the reporting period is in the row above)
 Total placed on the market

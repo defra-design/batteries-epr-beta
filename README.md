@@ -190,7 +190,8 @@ developers should build, and the ones that only make the prototype work.
 #### Scheme journey, version 2 (7 December 2026)
 
 - **What it is:** a copy of the compliance scheme journey at `/scheme/v2`, changed after the call with Submit. Version 1 at `/scheme` stays as it was
-- **Where:** `app/routes/scheme-v2.js`, `app/views/scheme/v2/`, `app/content/scheme/v2/` (its own words, so content design can change either version), and `app/assets/downloads/battery-data-errors.csv`, `battery-data-warnings.csv` and `battery-data-updated.csv`. What each error asks for, to fix it here: `ERROR_FIELDS` in the routes file
+- **Where:** `app/routes/scheme-v2.js`, `app/views/scheme/v2/` and `app/content/scheme/v2/` (its own words, so content design can change either version)
+- **Changed 9 December 2026, after the session with Submit:** errors are listed on the page and fixed in the scheme's own file (no fixing them in the service, no error or warning files to download), no resubmission fee or enforcement warnings, downloads are links on scheme pages, and the spinner sits under the words
 - **Alternative view:** explaining warnings has 2 views, checkboxes grouped by member, or summary cards per member. "Switch to alternative version" at the bottom of each swaps them (`?variant=a` or `?variant=b`), and it's remembered
 - **Prototype only:** no error if no file is chosen. A file from the upload page has errors, the fixed file has warnings. Its answers are kept apart from version 1's (`schemeReportV2` in the session)
 

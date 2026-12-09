@@ -60,14 +60,10 @@
 
     {{ words.changeDetails | paragraphs }}
 
-    {# Downloads are secondary (grey) buttons (Marie, 4 December).
-       Prototype only: we don't have a certificate, so the button does nothing
-       (a plain button, not in a form). Live, it downloads the PDF #}
-    {{ govukButton({
-      text: words.certificateButton,
-      type: "button",
-      classes: "govuk-button--secondary"
-    }) }}
+    {# Downloads on scheme pages are links (9 December, session with Submit).
+       Prototype only: we don't have a certificate, so the link goes to "not
+       built yet". Live, it downloads the PDF #}
+    <p class="govuk-body"><a href="/scheme/v2/not-built?back=/scheme/v2/scheme-details" class="govuk-link">{{ words.certificateButton }}</a></p>
 
   </div>
 </div>

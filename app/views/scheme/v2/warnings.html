@@ -1,6 +1,9 @@
 {% extends "layouts/scheme.html" %}
 
 {#
+  Changed 9 December 2026: no resubmission fee warning, "Fix my file and
+  upload it again" instead of downloading the warnings, and no "Send it as
+  it is" (taken out after the session with Submit).
   EB-453 version 2: Your file has warnings (Marie, 7 December, after the call
   with Submit). The same pattern as errors: how many, then one question.
   Explain some of them here (they choose which on the next page, which is
@@ -27,10 +30,7 @@
 
     {{ words.intro | paragraphs }}
 
-    {# Submit's warning, word for word, from its "Your file has warnings" page
-       (Marie, 7 December). To check with Mak and David: does batteries have a
-       resubmission fee? If not, Jen to change the words #}
-    {{ govukWarningText({ text: words.warning, iconFallbackText: "Warning" }) }}
+    {# No resubmission fee warning (9 December): batteries has no resubmission fee (Mak) #}
 
     <form method="post" action="/scheme/v2/warnings" novalidate>
       {{ govukRadios({
@@ -40,8 +40,7 @@
         errorMessage: { text: words.error } if error,
         items: [
           { value: "explain", text: words.explainOption, hint: { text: words.explainHint }, checked: next == "explain" },
-          { value: "download", text: words.downloadOption, checked: next == "download" },
-          { value: "send", text: words.sendOption, checked: next == "send" }
+          { value: "fix", text: words.fixOption, checked: next == "fix" }
         ]
       }) }}
       {{ govukButton({ text: words.continueButton }) }}

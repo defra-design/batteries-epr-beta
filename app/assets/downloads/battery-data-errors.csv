@@ -1,3 +1,0 @@
-Member name,Battery producer registration number (BPRN),Companies House number,Year,Quarter,Battery chemistry,Tonnes placed on the market,Status of data (actual or estimate),Row number,Issue,Message
-Halton Power Ltd,BPRN-2021-0442,08812345,2026,3,Lithium-ion,4.210,Actual,14,Error,BPRN-2021-0442 is not a registered battery producer number
-Northgate Tools Ltd,BPRN141876,0912344,2026,3,Alkaline,2.050,Actual,61,Error,Companies House number 0912344 does not match this member's registration

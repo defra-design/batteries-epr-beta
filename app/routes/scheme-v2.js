@@ -124,10 +124,9 @@ module.exports = function (router) {
 
   // ---------------------------------------------------------------------------
   // Version 2 (7 December 2026, after the call with Chris Neale, Submit).
-  // Errors and warnings follow the same pattern: a page that says how many
-  // there are and what to do (Chris's "What you need to do" steps, with the
-  // download), the list on a page of its own (Marie: one action a page, no
-  // show and hide), then one thing to do.
+  // Changed 9 December, after the session with Submit: errors are listed on
+  // the page and fixed in the scheme's own file. Warnings: how many, then one
+  // question. No error or warning files to download.
   // ---------------------------------------------------------------------------
 
   // Prototype only: no error if no file is chosen, so you can click straight
@@ -152,8 +151,6 @@ module.exports = function (router) {
     r.memberDocs = {}
     r.memberReasons = {}
     r.savedMembers = []
-    r.fixes = {}
-    r.fixedInService = false
     res.redirect('/scheme/v2/checking')
   })
 
@@ -162,9 +159,7 @@ module.exports = function (router) {
   router.get('/scheme/v2/checking', (req, res) => {
     const r = report(req)
     if (!r.uploads) return res.redirect('/scheme/v2/upload')
-    // After fixing errors here, the file is being updated, not uploaded (Marie,
-    // 7 December): "We're updating your file"
-    res.render('scheme/v2/checking', { quarterText: quarterTextFor(r), updating: r.uploadedFrom === 'fixed' && r.fixedInService })
+    res.render('scheme/v2/checking', { quarterText: quarterTextFor(r) })
   })
 
   // Prototype only: the result of the check
@@ -174,88 +169,21 @@ module.exports = function (router) {
     res.redirect(r.uploadedFrom === 'fixed' ? '/scheme/v2/warnings' : '/scheme/v2/errors')
   })
 
-  // Errors, version 2 (Marie, 7 December, after the call with Submit). The
-  // same pattern as warnings: how many, then how they want to deal with them.
-  // Fix them here (one at a time: every error has to be fixed before they can
-  // send), or download them and fix the file. No separate list page: the
-  // errors are on their own pages, or in the download.
-  // Prototype only: what each error asks for, to fix it here
-  const ERROR_FIELDS = [
-    { label: 'Battery producer number', hint: 'For example, BPRN142001', heading: 'Enter the right battery producer number', error: 'Enter the battery producer number' },
-    { label: 'Companies House number', hint: '8 characters, for example 09123445', heading: 'Enter the right Companies House number', error: 'Enter the Companies House number' }
-  ]
-  const ERROR_VALUES = ['BPRN-2021-0442', '0912344']
-  function errorList () {
-    return checks.ERRORS.map((e, i) => ({ ...e, id: String(i + 1), value: ERROR_VALUES[i], ...ERROR_FIELDS[i] }))
-  }
-
-  function errorsPage (req, res, error) {
+  // Errors (9 December 2026, after the session with Submit). Every error is
+  // listed on the page, member first. Schemes fix their own file and upload
+  // it again. Agreed with Mak, Jen and Phil: no fixing errors in the service
+  // for now, and no error file to download (that's legacy packaging
+  // behaviour). Later, the aim is for schemes to fix errors in the service.
+  // A scheme can have about 250 members, so the real list needs paging, at
+  // 30 a page, like the regulator's Members page
+  router.get('/scheme/v2/errors', (req, res) => {
     const r = report(req)
     res.render('scheme/v2/errors', {
       quarterText: quarterTextFor(r),
       backLink: '/scheme/v2/upload?year=' + (r.year || data.LATEST_YEAR) + '&quarter=' + (r.quarter || '3'),
       count: checks.ERRORS.length,
-      how: r.errorsHow,
-      error
+      errors: checks.ERRORS
     })
-  }
-
-  router.get('/scheme/v2/errors', (req, res) => errorsPage(req, res, false))
-
-  router.post('/scheme/v2/errors', (req, res) => {
-    const r = report(req)
-    const how = (req.body || {}).how
-    if (!['here', 'download'].includes(how)) return errorsPage(req, res, true)
-    r.errorsHow = how
-    res.redirect(how === 'here' ? '/scheme/v2/errors/1' : '/scheme/v2/errors/download')
-  })
-
-  // Download the errors and fix the file: Submit's "What you need to do" steps
-  router.get('/scheme/v2/errors/download', (req, res) => {
-    const r = report(req)
-    res.render('scheme/v2/errors-download', {
-      quarterText: quarterTextFor(r),
-      backLink: '/scheme/v2/errors',
-      count: checks.ERRORS.length
-    })
-  })
-
-  // Fix one error here, "Error 1 of 2". After the last, the file is checked
-  // again (prototype only: it then has warnings)
-  function fixPage (req, res, error) {
-    const r = report(req)
-    const list = errorList()
-    const i = list.findIndex(e => e.id === req.params.id)
-    if (i < 0) return res.redirect('/scheme/v2/errors')
-    res.render('scheme/v2/error-fix', {
-      quarterText: quarterTextFor(r),
-      backLink: i > 0 ? '/scheme/v2/errors/' + list[i - 1].id : '/scheme/v2/errors',
-      e: list[i],
-      position: i + 1,
-      total: list.length,
-      value: error ? '' : ((r.fixes || {})[list[i].id] || list[i].value),
-      error
-    })
-  }
-
-  router.get('/scheme/v2/errors/:id', (req, res) => fixPage(req, res, false))
-
-  router.post('/scheme/v2/errors/:id', (req, res) => {
-    const r = report(req)
-    const list = errorList()
-    const i = list.findIndex(e => e.id === req.params.id)
-    if (i < 0) return res.redirect('/scheme/v2/errors')
-    const value = String((req.body || {}).value || '').trim()
-    if (!value) return fixPage(req, res, true)
-    r.fixes = r.fixes || {}
-    r.fixes[req.params.id] = value
-    const next = list[i + 1]
-    if (next) return res.redirect('/scheme/v2/errors/' + next.id)
-    // All fixed here: check the file again. Their own file is now out of date,
-    // so Check and submit offers the updated file (Marie, 7 December)
-    r.fixedInService = true
-    r.uploadedFrom = 'fixed'
-    res.redirect('/scheme/v2/checking')
   })
 
   // Upload the fixed file: one thing on the page
@@ -263,7 +191,7 @@ module.exports = function (router) {
     const r = report(req)
     res.render('scheme/v2/upload-fixed', {
       quarterText: quarterTextFor(r),
-      backLink: req.query.from === 'warnings' ? '/scheme/v2/warnings/download' : '/scheme/v2/errors/download',
+      backLink: req.query.from === 'warnings' ? '/scheme/v2/warnings' : '/scheme/v2/errors',
       year: r.year || data.LATEST_YEAR,
       quarter: r.quarter || '3',
       from: req.query.from === 'warnings' ? 'fixedWarnings' : 'fixed'
@@ -271,13 +199,13 @@ module.exports = function (router) {
   })
 
   // Warnings: how many, then what they want to do. Explain some of them here,
-  // download them and fix the file, or send it as it is (back in: Marie and
-  // Chris, 7 December)
+  // fix the file and upload it again, or send it as it is (back in: Marie and
+  // Chris, 7 December). No warnings file to download (9 December)
   function warningsPage (req, res, error) {
     const r = report(req)
     res.render('scheme/v2/warnings', {
       quarterText: quarterTextFor(r),
-      backLink: r.fixedInService ? '/scheme/v2/errors/' + errorList().length : '/scheme/v2/upload-fixed',
+      backLink: '/scheme/v2/upload-fixed',
       count: checks.warnings('v2').length,
       next: r.next,
       error
@@ -289,28 +217,11 @@ module.exports = function (router) {
   router.post('/scheme/v2/warnings', (req, res) => {
     const r = report(req)
     const next = (req.body || {}).next
-    if (!['explain', 'download', 'send'].includes(next)) return warningsPage(req, res, true)
+    // "Send it as it is" taken out on 9 December, after the session with Submit
+    if (!['explain', 'fix'].includes(next)) return warningsPage(req, res, true)
     r.next = next
-    if (next === 'send') {
-      r.toExplain = []
-      r.reasons = {}
-      r.memberDocs = {}
-      r.memberReasons = {}
-      r.savedMembers = []
-      return res.redirect('/scheme/v2/check-and-submit')
-    }
-    if (next === 'download') return res.redirect('/scheme/v2/warnings/download')
+    if (next === 'fix') return res.redirect('/scheme/v2/upload-fixed?from=warnings')
     res.redirect(isB(r) ? '/scheme/v2/warnings/members' : '/scheme/v2/warnings/choose')
-  })
-
-  // Download the warnings and fix the file
-  router.get('/scheme/v2/warnings/download', (req, res) => {
-    const r = report(req)
-    res.render('scheme/v2/warnings-download', {
-      quarterText: quarterTextFor(r),
-      backLink: '/scheme/v2/warnings',
-      count: checks.warnings('v2').length
-    })
   })
 
   // ---------------------------------------------------------------------------
@@ -467,8 +378,7 @@ module.exports = function (router) {
       explained,
       members,
       // Prototype only: a file fixed after downloading the warnings has none
-      noWarnings: r.uploadedFrom === 'fixedWarnings',
-      fixedInService: r.fixedInService
+      noWarnings: r.uploadedFrom === 'fixedWarnings'
     })
   }
 
@@ -487,7 +397,6 @@ module.exports = function (router) {
     const r = report(req)
     res.render('scheme/v2/sent-for-approval', {
       quarterText: quarterTextFor(r),
-      fixedInService: r.fixedInService,
       year: r.year || data.LATEST_YEAR,
       scheme: data.scheme,
       sender: data.scheme.delegatedPeople[0]

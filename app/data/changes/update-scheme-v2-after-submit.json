@@ -1,0 +1,118 @@
+{
+  "title": "Compliance scheme version 2 updated after the session with Submit (EB-453)",
+  "type": "change",
+  "area": "compliance-schemes",
+  "date": "2026-12-09",
+  "order": 2,
+  "why": "Version 2 is the version going to research with compliance schemes, in sessions starting on 14 December. We changed it in place, after the session with the Submit team (packaging EPR) on 9 December.\n\nWhat changed:\n\n- **Errors:** every error is listed on the page in a table (member, row in the file, what's wrong). Schemes fix their own file and upload it again. There's no fixing errors in the service for now, so the scheme's file and our data never get out of step\n- **Warnings:** the options are explain some here, or fix my file and upload it again. \"Send it as it is\" has gone\n- **No files to download for errors or warnings**, and no \"Download updated file\". The old pages are kept below as screenshots, so we can bring them back if research says so\n- **No resubmission fee warning and no enforcement warning:** they come from packaging and aren't right for batteries\n- **Check and submit:** no \"Now send your battery data\" heading above the Accept and send button\n- **Downloads on scheme pages are links**, with the file type and size, as the GOV.UK Design System does. Regulator pages keep grey buttons\n- **Checking your file:** the spinner sits under the words, as Submit has it. It keeps our CSS spinner and the way out link, so it works without JavaScript\n- **Submissions:** empty cells in the actions column have hidden text, \"Not applicable\", for screen readers\n\nContent design hasn't reviewed the new words on the errors and warnings pages yet.",
+  "pages": [
+    {
+      "label": "Upload your battery data",
+      "url": "/scheme/v2/upload?year=2026&quarter=3"
+    },
+    {
+      "label": "Your file has errors",
+      "url": "/scheme/v2/errors"
+    },
+    {
+      "label": "Your file has warnings",
+      "url": "/scheme/v2/warnings"
+    },
+    {
+      "label": "Check and submit",
+      "url": "/scheme/v2/check-and-submit"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Upload your battery data, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--upload-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--upload-1020-pixels.png"
+    },
+    {
+      "label": "Upload your battery data, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--upload-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--upload-320-pixels.png"
+    },
+    {
+      "label": "We're checking your file, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--checking-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--checking-1020-pixels.png"
+    },
+    {
+      "label": "We're checking your file, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--checking-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--checking-320-pixels.png"
+    },
+    {
+      "label": "Your file has errors, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--errors-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--errors-1020-pixels.png"
+    },
+    {
+      "label": "Your file has errors, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--errors-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--errors-320-pixels.png"
+    },
+    {
+      "label": "Your file has warnings, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--warnings-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--warnings-1020-pixels.png"
+    },
+    {
+      "label": "Your file has warnings, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--warnings-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--warnings-320-pixels.png"
+    },
+    {
+      "label": "Check and submit, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--check-and-submit-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--check-and-submit-1020-pixels.png"
+    },
+    {
+      "label": "Check and submit, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--check-and-submit-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--check-and-submit-320-pixels.png"
+    },
+    {
+      "label": "Scheme details, desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--scheme-details-1020-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--scheme-details-1020-pixels.png"
+    },
+    {
+      "label": "Scheme details, mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--scheme-details-320-pixels.png",
+      "after": "changes/update-scheme-v2-after-submit/after--scheme-details-320-pixels.png"
+    },
+    {
+      "label": "Fix an error here (removed), desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--error-fix-1020-pixels.png",
+      "removed": true
+    },
+    {
+      "label": "Fix an error here (removed), mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--error-fix-320-pixels.png",
+      "removed": true
+    },
+    {
+      "label": "Download your errors (removed), desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--errors-download-1020-pixels.png",
+      "removed": true
+    },
+    {
+      "label": "Download your errors (removed), mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--errors-download-320-pixels.png",
+      "removed": true
+    },
+    {
+      "label": "Download your warnings (removed), desktop (1020 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--warnings-download-1020-pixels.png",
+      "removed": true
+    },
+    {
+      "label": "Download your warnings (removed), mobile (320 pixels wide)",
+      "before": "changes/update-scheme-v2-after-submit/before--warnings-download-320-pixels.png",
+      "removed": true
+    }
+  ]
+}

@@ -12,9 +12,6 @@ warnings
 ## Intro (paragraphs welcome)
 Warnings are figures that look unusual. You can still send your file.
 
-## Warning (Submit's words. To check: does batteries have a resubmission fee?)
-If you submit your data and need to correct it later, you may have to pay a resubmission fee.
-
 ## Question
 What do you want to do?
 
@@ -24,11 +21,8 @@ Explain some of them here
 ## Explain hint
 The regulator may ask about any you do not explain.
 
-## Download option
-Download them and fix your file
-
-## Send option
-Send it as it is
+## Fix option
+Fix my file and upload it again
 
 ## Continue button
 Continue

@@ -1,45 +1,68 @@
 {% extends "layouts/scheme.html" %}
 
 {#
-  EB-453 version 2: Your file has errors (Marie, 7 December, after the call
-  with Submit). The same pattern as warnings: how many, then one question.
-  Fix them here (every error, one at a time, as they all have to be fixed),
-  or download them and fix the file. No list page: the errors are on their
-  own pages, or in the download
+  EB-453 version 2: Your file has errors.
+  Changed 9 December 2026, after the session with Submit: every error is
+  listed on the page, member first, so schemes can fix their own file and
+  upload it again. Agreed with Mak, Jen and Phil:
+  - no fixing errors in the service for now. Schemes keep their own file up
+    to date, and nothing is out of step
+  - no error file to download (legacy packaging behaviour)
+  Before 9 December: fix them here one at a time, or download them. The
+  change log has screenshots.
+  - The table is in the MOJ scrollable pane, so it never squashes on a phone
+  - For developers: a scheme can have about 250 members, so page the list at
+    30, like the regulator's Members page
   The words: app/content/scheme/v2/errors.md
 #}
 
 {% set wordsFile = "scheme/v2/errors" %}
 {% set words = content(wordsFile) %}
-{% set pageName = ("Error: " if error else "") + words.heading + " " + count + " " + words.errorsWord %}
+{% set pageName = words.heading + " " + count + " " + words.errorsWord %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+
+{% set errorRows = [] %}
+{% for e in errors %}
+  {% set errorRows = (errorRows.push([
+    { text: e.member, classes: "app-table-cell--wrap" },
+    { text: e.row, format: "numeric" },
+    { text: e.problem, classes: "app-table-cell--wrap" }
+  ]), errorRows) %}
+{% endfor %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {% if error %}
-      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#how" }] }) }}
-    {% endif %}
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ words.errorsWord }}</h1>
 
     {{ words.cannotSend | paragraphs }}
 
-    <form method="post" action="/scheme/v2/errors" novalidate>
-      {{ govukRadios({
-        name: "how",
-        idPrefix: "how",
-        fieldset: { legend: { text: words.question, classes: "govuk-fieldset__legend--m" } },
-        errorMessage: { text: words.error } if error,
-        items: [
-          { value: "here", text: words.hereOption, hint: { text: words.hereHint }, checked: how == "here" },
-          { value: "download", text: words.downloadOption, checked: how == "download" }
-        ]
-      }) }}
-      {{ govukButton({ text: words.continueButton }) }}
-    </form>
+  </div>
+</div>
 
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns. See the README, "Add-ons" #}
+    <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
+      {{ govukTable({
+        caption: words.tableCaption,
+        captionClasses: "govuk-table__caption--m",
+        head: [
+          { text: words.memberColumn, classes: "app-table-cell--wrap" },
+          { text: words.rowColumn, format: "numeric" },
+          { text: words.problemColumn, classes: "app-table-cell--wrap" }
+        ],
+        rows: errorRows
+      }) }}
+    </div>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukButton({ text: words.uploadFixedButton, href: "/scheme/v2/upload-fixed" }) }}
   </div>
 </div>
 {% endblock %}

@@ -42,12 +42,11 @@
 
     {{ words.template | paragraphs }}
 
-    {{ govukButton({
-      text: words.templateButton,
-      href: "/public/downloads/battery-data-template.csv",
-      classes: "govuk-button--secondary",
-      attributes: { download: "" }
-    }) }}
+    {# Downloads on scheme pages are links, as the GOV.UK Design System does
+       (9 December, session with Submit). Scheme pages are an external
+       service. Regulator pages are internal, and keep grey buttons like
+       regulator tooling. The file type and size are in the link text #}
+    <p class="govuk-body"><a href="/public/downloads/battery-data-template.csv" class="govuk-link" download>{{ words.templateButton }}</a></p>
 
     {# No file rules (Marie, 7 December): 3 decimal places belongs in the
        template's column heading, and "include January to June" is to check

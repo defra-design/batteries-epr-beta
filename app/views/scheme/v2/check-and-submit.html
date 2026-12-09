@@ -50,18 +50,6 @@
     ] %}
     {{ govukSummaryList({ rows: fileRows }) }}
 
-    {# Fixed here (Marie, 7 December): their own file is out of date, so
-       offer the updated one. A grey button, like every download #}
-    {% if fixedInService %}
-      <p class="govuk-body">{{ words.updatedFile }}</p>
-      {{ govukButton({
-        text: words.updatedFileButton,
-        href: "/public/downloads/battery-data-updated.csv",
-        classes: "govuk-button--secondary",
-        attributes: { download: "" }
-      }) }}
-    {% endif %}
-
     {# No warnings section if the file has none (prototype: fixed after
        downloading the warnings) #}
     {% if not noWarnings %}
@@ -82,11 +70,10 @@
 
     {# The declaration as the GOV.UK Check answers pattern has it (Marie,
        7 December): the words above an "Accept and send" button, no checkbox.
-       Pressing the button is the agreement. Submit's enforcement warning
-       stays, word for word. Version 2 (Marie, 7 December): no declaration
-       sentence either, just the warning and the button #}
-    <h2 class="govuk-heading-m">{{ words.sendHeading }}</h2>
-    {{ govukWarningText({ text: words.enforcementWarning, iconFallbackText: "Warning" }) }}
+       Pressing the button is the agreement. No enforcement warning
+       (9 December). Version 2 (Marie, 7 December): no declaration
+       sentence either. 9 December: no enforcement warning (it isn't right for
+       batteries) and no "Now send your battery data" heading, just the button #}
 
     <form method="post" action="/scheme/v2/check-and-submit" novalidate>
       {{ govukButton({ text: words.acceptAndSendButton }) }}

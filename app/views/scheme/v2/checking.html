@@ -20,7 +20,7 @@
 
 {% set wordsFile = "scheme/v2/checking" %}
 {% set words = content(wordsFile) %}
-{% set pageName = words.updatingHeading if updating else words.heading %}
+{% set pageName = words.heading %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 {% set prototypeLinks = [
   { href: "/scheme/v2/check-result", text: "Prototype: show the result" }
@@ -40,11 +40,13 @@
        and accessible). The Home Office pattern: role="status" round the
        spinner and the words, so screen readers hear them. CSS only, still for
        people who ask for less motion. See _loading-spinner.scss #}
+    {# 9 December: the spinner under the words, as Submit has it (Chris
+       Neale's v1.0.1). Calmer, and better on a phone #}
     <div class="app-loading-spinner" role="status">
-      <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
       <span class="govuk-caption-l">{{ quarterText }}</span>
-      <h1 class="govuk-heading-l">{{ words.updatingHeading if updating else words.heading }}</h1>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
       <p class="govuk-body">{{ words.intro }}</p>
+      <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
     </div>
 
     <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/v2/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>.</p>
