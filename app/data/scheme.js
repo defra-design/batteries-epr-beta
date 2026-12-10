@@ -106,10 +106,11 @@ function obligationFor (year) {
   }
 }
 
-// "July to September (Q3) 2026": the months, then the quarter in brackets
-// (research), then the year (Marie, 4 December: the Q reads oddly after the year)
+// "July to September 2026 (Q3)": the months, then the year, then the quarter
+// in brackets (research). Content design decision (Jen, 10 December). Before
+// that the quarter came before the year (Marie, 4 December)
 function quarterLabel (year, number) {
-  return QUARTERS[number - 1].name + ' (Q' + number + ') ' + year
+  return QUARTERS[number - 1].name + ' ' + year + ' (Q' + number + ')'
 }
 
 // The deadline is the month after the quarter ends, so Q4's is next year
