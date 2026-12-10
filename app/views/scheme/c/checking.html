@@ -1,0 +1,57 @@
+{% extends "layouts/scheme.html" %}
+
+{#
+  Version C (10 December 2026): stripped back for EB-436.
+  https://eaflood.atlassian.net/browse/EB-436
+
+  Checking your file: shown after Upload and send, while the CDP uploader
+  checks the file for viruses (refinement, 10 December: there will be a wait,
+  so there's a spinner). The same pattern as version 2's checking page.
+  Only the virus check happens here: checking the data is a later ticket.
+
+  Add-on: loading spinner. role="status" round the spinner and the words, so
+  screen readers hear them. CSS only, and still for people who ask for less
+  motion. See app/assets/sass/_loading-spinner.scss and the README, "Add-ons".
+
+  Prototype only, developers don't build this: after 3 seconds the page moves
+  on by itself to Battery data sent (a meta refresh in the head), so the demo
+  keeps going. Automated accessibility checks flag a timed refresh (WCAG
+  2.2.1). How the real page moves on (the uploader is polled) is for the
+  developers.
+
+  The words: app/content/scheme/c/checking.md
+#}
+
+{# Standard GOV.UK header, with Sign out in the service navigation (10 December). See layouts/scheme.html #}
+{% set standardHeader = true %}
+{% set wordsFile = "scheme/c/checking" %}
+{% set words = content(wordsFile) %}
+{% set pageName = words.heading %}
+{% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+{% set prototypeLinks = [
+  { href: "/scheme/c/submitted", text: "Prototype: show the result" }
+] %}
+
+{# Prototype only: fakes the check finishing after 3 seconds #}
+{% block head %}
+  {{ super() }}
+  <meta http-equiv="refresh" content="3; url=/scheme/c/submitted">
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {# Add-on: loading spinner, under the words, as version 2 and Submit #}
+    <div class="app-loading-spinner" role="status">
+      <span class="govuk-caption-l">{{ quarterText }}</span>
+      <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+      <p class="govuk-body">{{ words.intro }}</p>
+      <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
+    </div>
+
+    <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/c/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>.</p>
+
+  </div>
+</div>
+{% endblock %}

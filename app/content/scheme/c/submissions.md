@@ -24,3 +24,6 @@ Action
 
 ## Report now
 Report now
+
+## No status (only screen readers hear this, for a quarter that can't be started yet)
+No status yet

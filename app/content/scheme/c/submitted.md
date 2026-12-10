@@ -9,9 +9,6 @@ Battery data sent
 ## Reference (before the reference)
 Your reference
 
-## Confirmation email (the same words as Submit)
-We have sent you a confirmation email.
-
 ## What happens next heading
 What happens next
 

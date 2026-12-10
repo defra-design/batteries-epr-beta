@@ -32,3 +32,6 @@ Select a CSV file
 
 ## Not CSV (error: the file isn't a CSV)
 The selected file must be a CSV
+
+## Upload failed (error: the upload itself didn't work)
+The selected file could not be uploaded – try again

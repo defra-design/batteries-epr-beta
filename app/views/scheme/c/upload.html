@@ -13,17 +13,28 @@
   The template is a placeholder until the accessible template is agreed.
 
   Errors (9 December, back on for building): no file chosen, or not a CSV,
-  with the GOV.UK error summary and error message. The other file errors are
+  with the GOV.UK error summary and error message. 10 December: and the
+  standard error if the upload itself fails (see it with the footer link).
+  After Upload and send, Checking your file shows while the file is checked
+  for viruses, then Battery data sent.
+
+  The file upload is the GOV.UK Design System's file upload with
+  javascript: true, which adds the drop zone. Without JavaScript it's the
+  standard file input. No custom code. The other file errors are
   listed in app/routes/scheme-c.js. To see it work, choose a .csv file: any
   CSV goes through (happy path).
 
   The words: app/content/scheme/c/upload.md
 #}
 
+{# Standard GOV.UK header, with Sign out in the service navigation (10 December). See layouts/scheme.html #}
+{% set standardHeader = true %}
 {% set wordsFile = "scheme/c/upload" %}
 {% set words = content(wordsFile) %}
 {% set pageName = ("Error: " if error else "") + words.heading + " – " + quarterText %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
+{# Prototype only: shows the error for when the upload itself fails #}
+{% set prototypeLinks = [{ href: "/scheme/c/upload?quarter=" + quarter + "&error=uploadFailed", text: "Prototype: show the upload failed error" }] %}
 
 {% block content %}
 <div class="govuk-grid-row">

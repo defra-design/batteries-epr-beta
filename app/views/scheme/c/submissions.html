@@ -10,13 +10,17 @@
   - This year only: no Year select (not in the ticket)
   - No sub navigation, Scheme details or Indicative obligation: they need
     Manage account, which isn't in private beta
-  - Statuses: Not started, Cannot start yet and Submitted only. The open
-    quarter has Report now. Other actions (View) are later tickets
+  - Statuses (10 December, refinement): Accepted (green) and Not started
+    (blue) only. A quarter that can't be started yet has no status: screen
+    readers hear "No status yet". The open quarter has Report now. Other
+    actions (View) are later tickets
   - In the MOJ scrollable pane, so it never squashes on a phone
 
   The words: app/content/scheme/c/submissions.md
 #}
 
+{# Standard GOV.UK header, with Sign out in the service navigation (10 December). See layouts/scheme.html #}
+{% set standardHeader = true %}
 {% set wordsFile = "scheme/c/submissions" %}
 {% set words = content(wordsFile) %}
 {% set pageName = words.heading %}
@@ -26,7 +30,7 @@
 
 {% set tableRows = [] %}
 {% for row in rows %}
-  {% set statusHtml %}<strong class="govuk-tag {{ row.statusClasses }}">{{ row.status }}</strong>{% endset %}
+  {% set statusHtml %}{% if row.status %}<strong class="govuk-tag {{ row.statusClasses }}">{{ row.status }}</strong>{% else %}<span class="govuk-visually-hidden">{{ words.noStatus }}</span>{% endif %}{% endset %}
   {# Empty action cells look blank: hidden text says why for screen readers (Not applicable, as regulator tooling) #}
   {% set actionHtml %}{% if row.action %}<a href="{{ row.action.href }}" class="govuk-link">{{ words.reportNow }}<span class="govuk-visually-hidden">, {{ row.label }}</span></a>{% else %}<span class="govuk-visually-hidden">Not applicable</span>{% endif %}{% endset %}
   {% set tableRows = (tableRows.push([

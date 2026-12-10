@@ -1,0 +1,96 @@
+{
+  "title": "Version C updated after refinement (EB-436)",
+  "type": "change",
+  "area": "compliance-schemes",
+  "date": "2026-12-10",
+  "order": 1,
+  "why": "This updates version C, the stripped-back journey for [EB-436, BCS submits quarterly PoM data](https://eaflood.atlassian.net/browse/EB-436), to match what was agreed at refinement on 10 December and the ticket's acceptance criteria. Use the acceptance criteria for what the service does, and this prototype for the pages, words and components. Version 2 is still the fuller design going to research with schemes from 14 December.\n\n**What changed**\n\n- **Statuses on Submissions:** there are only 2 statuses in this ticket. Accepted (green tag) is for a quarter that's been sent, and Not started (blue tag) is for the open quarter, which has the Report now link. A quarter that can't be started yet now has no status, where it used to say \"Cannot start yet\". The cell looks empty, but screen readers hear \"No status yet\", so it isn't silent\n- **Accepted straight away:** a valid file is marked Accepted as soon as it's sent, as there's no regulator decision in this ticket\n- **Checking your file:** a new page shows after Upload and send, while the uploader checks the file for viruses. It has the words, a spinner under them and a link back to Submissions if it takes too long. It's the same pattern as version 2's checking page, and it works without JavaScript\n- **Upload failed error:** if the upload itself fails, the page shows the standard GOV.UK file upload error, \"The selected file could not be uploaded – try again\", in the error summary and on the field. The prototype shows it from a link in the footer\n- **Battery data sent:** there's no confirmation email in this ticket, as there's no email address for the scheme until Manage account, so the email line has gone. There's now space between the quarter and \"Your reference\" in the green panel\n- **Header:** version C now uses the standard GOV.UK header, with Sign out in the service navigation, as the GOV.UK Design System does. There's no Your account link, as there's no Manage account in private beta. Submit's header, with Your account and Sign out in the GOV.UK header bar, isn't part of this ticket. It stays on version 2, for research and to raise with the assessors alongside Submit\n- **Version 2 Submissions:** the heading now comes before the introduction, so screen reader users hear the heading first\n\n**The journey, page by page**\n\n1. Submissions: this year's quarters. Select Report now on the open quarter\n2. Upload your members' battery data: download the template (a link, with the file type and size), choose a CSV file or drop it on the drop zone, then select Upload and send\n3. We're checking your file: shows while the file is checked for viruses, then moves on\n4. Battery data sent: the quarter and the reference, what happens next, and a link back to Submissions\n\n**Errors on the upload page**\n\n- No file chosen: \"Select a CSV file\"\n- Not a CSV: \"The selected file must be a CSV\"\n- The upload failed: \"The selected file could not be uploaded – try again\"\n- Agreed at refinement but not shown in the prototype: the API's own checks (numbers only, 3 decimal places) are shown on this page with the API's messages for now. Their proper words, and Welsh, come in a later ticket\n- Other GOV.UK file upload errors to build with the uploader (empty file, too big, a virus) are listed in a comment in app/routes/scheme-c.js\n\n**For developers**\n\n- Pages: app/views/scheme/c/ (submissions, upload, checking, submitted). Words: app/content/scheme/c/. Routes: app/routes/scheme-c.js\n- Every page uses GOV.UK Design System components through their Nunjucks macros: header, service navigation, language navigation, phase banner, table, tag, file upload, error summary, error message, button, panel\n- The header is the standard GOV.UK header. Sign out is in the service navigation and goes nowhere yet. The version C pages set standardHeader in app/views/layouts/scheme.html\n- The file upload is the GOV.UK Design System's file upload with JavaScript turned on, which adds the drop zone. Without JavaScript it's the standard file input. There's no custom code\n- Add-ons (not standard GOV.UK, listed in the README under Add-ons): the MOJ scrollable pane round the Submissions table, so it scrolls sideways on a phone rather than squashing, and the CSS loading spinner on the checking page. Search the repo for \"Add-on:\" to find each one. Submit's header is also an add-on, but version C doesn't use it, so don't build it\n- The reference is a fixed string for now: the scheme, year and quarter\n- The year comes from the page address: there's no year select in this ticket\n\n**Prototype only, don't build**\n\n- The checking page moves on by itself after 3 seconds (a timed refresh), to fake the check finishing. How the real page moves on is for the developers\n- Sending doesn't change the Submissions page, so you can go round again. The real service shows the quarter as Accepted\n- The footer links: Prototype: show the upload failed error, Prototype: show the result, Compliance schemes and Clear data\n\n**Accessibility**\n\nAutomated checks (axe 4.14, WCAG 2.2 AA and best practice) ran on every page at 1020 and 320 pixels wide, and the whole journey was checked with JavaScript turned off. Submissions and Battery data sent have no issues. Three things are flagged, none of them new:\n\n- The file upload's button (label-content-name-mismatch): a known flag from a new axe rule on the GOV.UK file upload component. The browser's accessible name does include the visible words. We're keeping the standard component and asking the accessibility auditors\n- The Back link sits outside the page's main landmark (region, best practice). That's where the GOV.UK template puts it\n- The timed refresh on the checking page (meta-refresh): prototype only, as above\n\nManual checks with a keyboard, a screen reader and 400% zoom are still to do.\n\n**For QA: what to check**\n\n- Submissions shows Accepted for January to March and April to June, Not started with Report now for July to September, and no status for October to December\n- Upload and send with no file chosen shows \"Select a CSV file\". A file that isn't a .csv shows \"The selected file must be a CSV\"\n- A CSV goes to We're checking your file, then Battery data sent, with the quarter and the reference and no email line\n- The header is the standard GOV.UK header, with Sign out in the service navigation and no Your account link\n- Every page works at 320 pixels wide and with JavaScript turned off\n\n**Not agreed yet**\n\n- The words: content design hasn't reviewed version C yet. \"What happens next\" still says the regulator will review the data, though in this ticket it's accepted straight away\n- The template: a CSV, or a spreadsheet with dropdowns saved as a CSV\n- The reference: whether it's needed, and whether each upload gets its own\n- The declaration: it's in the full journey, but not in this ticket",
+  "pages": [
+    {
+      "label": "Submissions (version C)",
+      "url": "/scheme/c/submissions"
+    },
+    {
+      "label": "Upload your members' battery data",
+      "url": "/scheme/c/upload?quarter=3"
+    },
+    {
+      "label": "Upload failed error",
+      "url": "/scheme/c/upload?quarter=3&error=uploadFailed"
+    },
+    {
+      "label": "We're checking your file",
+      "url": "/scheme/c/checking"
+    },
+    {
+      "label": "Battery data sent",
+      "url": "/scheme/c/submitted"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submissions, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--submissions-1020-pixels.png",
+      "before": "changes/add-scheme-version-c/after--submissions-1020-pixels.png"
+    },
+    {
+      "label": "Submissions, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--submissions-320-pixels.png",
+      "before": "changes/add-scheme-version-c/after--submissions-320-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-1020-pixels.png",
+      "before": "changes/add-scheme-version-c/after--upload-1020-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-320-pixels.png",
+      "before": "changes/add-scheme-version-c/after--upload-320-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, no file chosen, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-error-1020-pixels.png",
+      "before": "changes/add-scheme-version-c/after--upload-error-1020-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, no file chosen, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-error-320-pixels.png",
+      "before": "changes/add-scheme-version-c/after--upload-error-320-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, upload failed, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-failed-1020-pixels.png"
+    },
+    {
+      "label": "Upload your members' battery data, upload failed, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--upload-failed-320-pixels.png"
+    },
+    {
+      "label": "We're checking your file, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--checking-1020-pixels.png"
+    },
+    {
+      "label": "We're checking your file, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--checking-320-pixels.png"
+    },
+    {
+      "label": "Battery data sent, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--battery-data-sent-1020-pixels.png",
+      "before": "changes/add-scheme-version-c/after--battery-data-sent-1020-pixels.png"
+    },
+    {
+      "label": "Battery data sent, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--battery-data-sent-320-pixels.png",
+      "before": "changes/add-scheme-version-c/after--battery-data-sent-320-pixels.png"
+    },
+    {
+      "label": "Version 2 Submissions, desktop (1020 pixels wide)",
+      "after": "changes/update-scheme-version-c-after-refinement/after--v2-submissions-1020-pixels.png"
+    },
+    {
+      "label": "Version 2 Submissions, 320 pixels wide",
+      "after": "changes/update-scheme-version-c-after-refinement/after--v2-submissions-320-pixels.png"
+    }
+  ]
+}

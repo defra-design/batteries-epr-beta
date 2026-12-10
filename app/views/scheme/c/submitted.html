@@ -5,18 +5,23 @@
   https://eaflood.atlassian.net/browse/EB-436
 
   The end of the journey: the data has gone to the regulator.
-  - A confirmation panel with the quarter and a reference
-  - The confirmation email (the same words as Submit)
+  - A confirmation panel with the quarter and a reference, with space
+    between them (10 December)
+  - No confirmation email (10 December, refinement): there's no email
+    address for the scheme until Manage account. Emails come later
   - No download on the confirmation page (Marie, 9 December): we never put
     downloads on a success page. The email is the record. The ticket asked
     for a download: to agree with the team
-  - The reference: made up for now. Email, reference or both: to agree
+  - The reference: a fixed string for now (refinement, 10 December).
+    Whether it's needed, and its format: to agree
   - What happens next, and back to Submissions. Prototype only: Submissions
     doesn't change, so you can go round again
 
   The words: app/content/scheme/c/submitted.md
 #}
 
+{# Standard GOV.UK header, with Sign out in the service navigation (10 December). See layouts/scheme.html #}
+{% set standardHeader = true %}
 {% set wordsFile = "scheme/c/submitted" %}
 {% set words = content(wordsFile) %}
 {% set pageName = words.panelTitle %}
@@ -28,10 +33,8 @@
 
     {{ govukPanel({
       titleText: words.panelTitle,
-      html: quarterText + "<br>" + words.reference + "<br><strong>" + reference + "</strong>"
+      html: quarterText + '<span class="govuk-!-display-block govuk-!-margin-top-4">' + words.reference + "<br><strong>" + reference + "</strong></span>"
     }) }}
-
-    <p class="govuk-body">{{ words.confirmationEmail }}</p>
 
     <h2 class="govuk-heading-m">{{ words.whatHappensNextHeading }}</h2>
     {{ words.next | paragraphs }}

@@ -46,6 +46,17 @@
      7 December: without it the phase banner sat outside any landmark) #}
   <header class="govuk-template__header">
   {#
+    Version C (10 December 2026): a page can ask for the standard GOV.UK
+    header with {% set standardHeader = true %}. Then Sign out goes in the
+    service navigation, as the Design System does, and there's no Your
+    account (no Manage account in private beta). Version C, the one for
+    developers, uses it. Version 2 keeps Submit's header for research and
+    the assessors.
+  #}
+  {% if standardHeader %}
+    {{ govukHeader({ homepageUrl: "/", classes: "govuk-header--full-width-border" }) }}
+  {% else %}
+  {#
     Add-on: Submit's header (4 December 2026). Your account and Sign out sit
     in the GOV.UK header, as on Submit, not in the service navigation. To
     raise with the assessors: see app/assets/sass/_scheme-header.scss. If they
@@ -76,6 +87,7 @@
       </nav>
     </div>
   </div>
+  {% endif %}
 
   {% set languageNavigationHtml %}
     {{ govukLanguageNavigation({
@@ -90,6 +102,7 @@
   {{ govukServiceNavigation({
     serviceName: serviceName,
     serviceUrl: "/",
+    navigation: [{ text: headerWords.signOut, href: "/scheme/not-built?" + backParam }] if standardHeader else undefined,
     slots: {
       end: { html: languageNavigationHtml, align: "inline" }
     }
