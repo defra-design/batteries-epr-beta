@@ -5,7 +5,7 @@ The quarters, deadlines and statuses are dummy data: ask Marie to change those.
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Heading
-Report your members' battery data
+Portable battery data submissions
 
 ## Year label
 Year
