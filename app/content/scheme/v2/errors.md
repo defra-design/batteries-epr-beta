@@ -10,10 +10,7 @@ Your file has
 ## Errors word
 errors
 
-## Cannot send (paragraphs welcome)
-You need to fix these in your file, then upload it again. You cannot send your data until it has no errors.
-
-## Table caption
+## Table caption (only screen readers hear this)
 Errors in your file
 
 ## Member column
@@ -25,5 +22,5 @@ Row in your file
 ## Problem column
 What's wrong
 
-## Upload fixed button
-Upload your fixed file
+## Continue button
+Continue

@@ -171,9 +171,11 @@ module.exports = function (router) {
 
   // Errors (9 December 2026, after the session with Submit). Every error is
   // listed on the page, member first. Schemes fix their own file and upload
-  // it again. Agreed with Mak, Jen and Phil: no fixing errors in the service
-  // for now, and no error file to download (that's legacy packaging
-  // behaviour). Later, the aim is for schemes to fix errors in the service.
+  // it again. No fixing errors in the service for now.
+  // 10 December: a download is back. Continue goes to Fix your file, where
+  // schemes download the file they uploaded with the errors marked (made from
+  // the data, not the uploaded file), fix it and upload it again.
+  // Later, the aim is for schemes to fix errors in the service.
   // A scheme can have about 250 members, so the real list needs paging, at
   // 30 a page, like the regulator's Members page
   router.get('/scheme/v2/errors', (req, res) => {
@@ -186,10 +188,19 @@ module.exports = function (router) {
     })
   })
 
-  // Upload the fixed file: one thing on the page
+  // Fix your file (10 December): after errors, download the file with the
+  // errors marked, then upload the fixed file, the same pattern as Upload.
+  // After warnings ("fix my file"), the same page, with the file's warnings
+  // marked instead (Marie, 10 December: the same journey). The download's
+  // name: the uploaded file's name with _errors_marked or _warnings_marked,
+  // so it doesn't overwrite their own file
   router.get('/scheme/v2/upload-fixed', (req, res) => {
     const r = report(req)
+    const fileName = r.fileName || 'IronWave_Q3_2026.csv'
     res.render('scheme/v2/upload-fixed', {
+      marked: req.query.from === 'warnings' ? 'warnings' : 'errors',
+      fileName,
+      markedFileName: fileName.replace(/\.csv$/i, '') + (req.query.from === 'warnings' ? '_warnings_marked.csv' : '_errors_marked.csv'),
       quarterText: quarterTextFor(r),
       backLink: req.query.from === 'warnings' ? '/scheme/v2/warnings' : '/scheme/v2/errors',
       year: r.year || data.LATEST_YEAR,

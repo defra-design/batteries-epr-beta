@@ -37,18 +37,18 @@
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ words.errorsWord }}</h1>
 
-    {{ words.cannotSend | paragraphs }}
 
   </div>
 </div>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
+    {# 10 December: the table caption is for screen readers only, as the heading already says it #}
     {# Add-on: MOJ scrollable pane, with app-table-cell--wrap on the long columns. See the README, "Add-ons" #}
     <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
       {{ govukTable({
         caption: words.tableCaption,
-        captionClasses: "govuk-table__caption--m",
+        captionClasses: "govuk-visually-hidden",
         head: [
           { text: words.memberColumn, classes: "app-table-cell--wrap" },
           { text: words.rowColumn, format: "numeric" },
@@ -62,7 +62,8 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {{ govukButton({ text: words.uploadFixedButton, href: "/scheme/v2/upload-fixed" }) }}
+    {# 10 December: Continue goes to Fix your file, where they download their file with the errors marked and upload it again #}
+    {{ govukButton({ text: words.continueButton, href: "/scheme/v2/upload-fixed" }) }}
   </div>
 </div>
 {% endblock %}

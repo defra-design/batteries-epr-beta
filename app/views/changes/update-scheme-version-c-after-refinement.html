@@ -1,7 +1,7 @@
 {# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
 {% extends "layouts/areas.html" %}
 
-{% set pageName = "Version C updated after refinement (EB-436)" %}
+{% set pageName = "Version C updated after refinement (EB-436), and the errors download in version 2" %}
 {% set area = "compliance-schemes" %}
 {% set section = "changes" %}
 
@@ -13,14 +13,14 @@
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-two-thirds">
 <span class="govuk-caption-l">10 December 2026</span>
-<h1 class="govuk-heading-l">Version C updated after refinement (EB-436)</h1>
+<h1 class="govuk-heading-l">Version C updated after refinement (EB-436), and the errors download in version 2</h1>
 <p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
 </div>
 </div>
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-two-thirds">
 <p class="govuk-body">This updates version C, the stripped-back journey for <a href="https://eaflood.atlassian.net/browse/EB-436" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-436, BCS submits quarterly PoM data (opens in new tab)</a>, to match what was agreed at refinement on 10 December and the ticket's acceptance criteria. Use the acceptance criteria for what the service does, and this prototype for the pages, words and components. Version 2 is still the fuller design going to research with schemes from 14 December.</p>
-<p class="govuk-body"><strong>What changed</strong></p>
+<p class="govuk-body"><strong>What changed in version C</strong></p>
 <ul class="govuk-list govuk-list--bullet"><li><strong>Statuses on Submissions:</strong> there are only 2 statuses in this ticket. Accepted (green tag) is for a quarter that's been sent, and Not started (blue tag) is for the open quarter, which has the Report now link. A quarter that can't be started yet now has no status, where it used to say &quot;Cannot start yet&quot;. The cell looks empty, but screen readers hear &quot;No status yet&quot;, so it isn't silent</li><li><strong>Accepted straight away:</strong> a valid file is marked Accepted as soon as it's sent, as there's no regulator decision in this ticket</li><li><strong>Checking your file:</strong> a new page shows after Upload and send, while the uploader checks the file for viruses. It has the words, a spinner under them and a link back to Submissions if it takes too long. It's the same pattern as version 2's checking page, and it works without JavaScript</li><li><strong>Upload failed error:</strong> if the upload itself fails, the page shows the standard GOV.UK file upload error, &quot;The selected file could not be uploaded – try again&quot;, in the error summary and on the field. The prototype shows it from a link in the footer</li><li><strong>Battery data sent:</strong> there's no confirmation email in this ticket, as there's no email address for the scheme until Manage account, so the email line has gone. There's now space between the quarter and &quot;Your reference&quot; in the green panel</li><li><strong>Header:</strong> version C now uses the standard GOV.UK header, with Sign out in the service navigation, as the GOV.UK Design System does. There's no Your account link, as there's no Manage account in private beta. Submit's header, with Your account and Sign out in the GOV.UK header bar, isn't part of this ticket. It stays on version 2, for research and to raise with the assessors alongside Submit</li><li><strong>Version 2 Submissions:</strong> the heading now comes before the introduction, so screen reader users hear the heading first</li></ul>
 <p class="govuk-body"><strong>The journey, page by page</strong></p>
 <p class="govuk-body">1. Submissions: this year's quarters. Select Report now on the open quarter 2. Upload your members' battery data: download the template (a link, with the file type and size), choose a CSV file or drop it on the drop zone, then select Upload and send 3. We're checking your file: shows while the file is checked for viruses, then moves on 4. Battery data sent: the quarter and the reference, what happens next, and a link back to Submissions</p>
@@ -38,6 +38,11 @@
 <ul class="govuk-list govuk-list--bullet"><li>Submissions shows Accepted for January to March and April to June, Not started with Report now for July to September, and no status for October to December</li><li>Upload and send with no file chosen shows &quot;Select a CSV file&quot;. A file that isn't a .csv shows &quot;The selected file must be a CSV&quot;</li><li>A CSV goes to We're checking your file, then Battery data sent, with the quarter and the reference and no email line</li><li>The header is the standard GOV.UK header, with Sign out in the service navigation and no Your account link</li><li>Every page works at 320 pixels wide and with JavaScript turned off</li></ul>
 <p class="govuk-body"><strong>Not agreed yet</strong></p>
 <ul class="govuk-list govuk-list--bullet"><li>The words: content design hasn't reviewed version C yet. &quot;What happens next&quot; still says the regulator will review the data, though in this ticket it's accepted straight away</li><li>The template: a CSV, or a spreadsheet with dropdowns saved as a CSV</li><li>The reference: whether it's needed, and whether each upload gets its own</li><li>The declaration: it's in the full journey, but not in this ticket</li></ul>
+<p class="govuk-body"><strong>Version 2 (research): download your file with the errors marked</strong></p>
+<p class="govuk-body">Agreed on 10 December: schemes can download their file with the errors marked, fix it and upload it again. The download is made from the data, not from the file they uploaded. Version 2 is the version going to research with schemes from 14 December, so this is what they'll see.</p>
+<ul class="govuk-list govuk-list--bullet"><li><strong>Your file has 2 errors:</strong> the heading and the table of errors stay. The sentence about fixing the file and not being able to send has gone. The table's title, &quot;Errors in your file&quot;, is now for screen readers only, as the heading already says it. The button is now Continue</li><li><strong>Fix your file:</strong> a new page, with the same pattern as the first upload page: download at the top, upload underneath. It says what to do, then has a link to download the file they uploaded with the errors marked, for example &quot;IronWave_Q3_2026.csv with errors marked (CSV, 5KB)&quot;. The file downloads as IronWave_Q3_2026_errors_marked.csv, so it doesn't overwrite their own file. It has the same columns as the template, plus an Error column filled in on the rows with errors. Then they upload the fixed file and select Upload and check</li><li><strong>After warnings:</strong> if a scheme chooses to fix its file from the warnings page, it's the same journey. Fix your file has the file with its warnings marked instead, for example &quot;IronWave_Q3_2026.csv with warnings marked (CSV, 1KB)&quot;, which downloads as IronWave_Q3_2026_warnings_marked.csv. It has a Warning column, filled in on the rows with figures to check</li><li><strong>Prototype only:</strong> the downloads are dummy files in app/assets/downloads: battery-data-errors-marked.csv, with its 2 errors on rows 14 and 61 to match the table, and battery-data-warnings-marked.csv</li></ul>
+<p class="govuk-body">Checked with axe at 1020 and 320 pixels wide and with JavaScript turned off. Only the known flags: the file upload button and the Back link outside the main landmark.</p>
+<p class="govuk-body">Still to agree: the words on these pages, including &quot;Fix your file&quot;, &quot;with errors marked&quot; and &quot;with warnings marked&quot;, are placeholders for content design. One of the dummy errors is about a Companies House number, which isn't a column in the template.</p>
 <h2 class="govuk-heading-m">Pages</h2>
 <ul class="govuk-list">
 <li><a class="govuk-link" href="/scheme/c/submissions">Submissions (version C)</a></li>
@@ -45,6 +50,9 @@
 <li><a class="govuk-link" href="/scheme/c/upload?quarter=3&amp;error=uploadFailed">Upload failed error</a></li>
 <li><a class="govuk-link" href="/scheme/c/checking">We're checking your file</a></li>
 <li><a class="govuk-link" href="/scheme/c/submitted">Battery data sent</a></li>
+<li><a class="govuk-link" href="/scheme/v2/errors">Version 2, Your file has 2 errors</a></li>
+<li><a class="govuk-link" href="/scheme/v2/upload-fixed">Version 2, Fix your file</a></li>
+<li><a class="govuk-link" href="/scheme/v2/upload-fixed?from=warnings">Version 2, Fix your file after warnings</a></li>
 </ul>
 </div>
 </div>
@@ -170,6 +178,52 @@
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-two-thirds">
 <img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-submissions-320-pixels.png" alt="Version 2 Submissions, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Your file has 2 errors, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/update-scheme-v2-after-submit/after--errors-1020-pixels.png" alt="Before: Version 2, Your file has 2 errors, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-errors-1020-pixels.png" alt="After: Version 2, Your file has 2 errors, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Your file has 2 errors, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/update-scheme-v2-after-submit/after--errors-320-pixels.png" alt="Before: Version 2, Your file has 2 errors, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-errors-320-pixels.png" alt="After: Version 2, Your file has 2 errors, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Fix your file, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-fix-your-file-1020-pixels.png" alt="Version 2, Fix your file, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Fix your file, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-fix-your-file-320-pixels.png" alt="Version 2, Fix your file, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Fix your file after warnings, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-upload-fixed-after-warnings-1020-pixels.png" alt="Version 2, Fix your file after warnings, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Version 2, Fix your file after warnings, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/update-scheme-version-c-after-refinement/after--v2-upload-fixed-after-warnings-320-pixels.png" alt="Version 2, Fix your file after warnings, 320 pixels wide" class="app-change-screenshot" width="160">
 </div>
 </div>
 

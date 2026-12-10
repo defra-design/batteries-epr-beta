@@ -1,28 +1,48 @@
 {% extends "layouts/scheme.html" %}
 
 {#
-  EB-453 version 2: Upload your fixed file (7 December 2026). One thing on
-  the page (Marie). The GOV.UK file upload with its drop zone, as on Upload.
+  EB-453 version 2: Upload your fixed file (7 December 2026). The GOV.UK file
+  upload with its drop zone, as on Upload.
+
+  10 December: after errors, this is Fix your file. The same pattern as
+  Upload: download at the top, upload underneath. The download is the file
+  they uploaded, with the errors marked in an Error column, named with
+  _errors_marked so it doesn't overwrite their own file. Made from the data,
+  not the uploaded file. After warnings ("fix my file"), the same page with
+  the warnings marked instead (Marie, 10 December: the same journey).
+
   Prototype only: no error if no file is chosen, and the fixed file always
-  comes back with warnings
+  comes back with warnings. The downloads are dummy files.
   The words: app/content/scheme/v2/upload-fixed.md
 #}
 
 {% set wordsFile = "scheme/v2/upload-fixed" %}
 {% set words = content(wordsFile) %}
-{% set pageName = words.heading %}
+{% set pageName = words.fixHeading + " – " + quarterText %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 
 {% block content %}
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
 
+    <span class="govuk-caption-l">{{ quarterText }}</span>
+    <h1 class="govuk-heading-l">{{ words.fixHeading }}</h1>
+
+    {% if marked == "warnings" %}
+      {{ words.fixInstructionsWarnings | paragraphs }}
+    {% else %}
+      {{ words.fixInstructions | paragraphs }}
+    {% endif %}
+
+    {# Downloads on scheme pages are links, with the file type and size #}
+    <p class="govuk-body"><a href="/public/downloads/battery-data-{{ marked }}-marked.csv" class="govuk-link" download="{{ markedFileName }}">{{ fileName }} {{ words.downloadLinkWarnings if marked == "warnings" else words.downloadLink }}</a></p>
+
     <form method="post" action="/scheme/v2/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
       <input type="hidden" name="from" value="{{ from }}">
       {{ govukFileUpload({
         id: "battery-data-file",
         name: "batteryDataFile",
-        label: { html: '<span class="govuk-caption-l">' + quarterText + '</span>' + words.heading, classes: "govuk-label--l", isPageHeading: true },
+        label: { text: words.fixedFileLabel, classes: "govuk-label--m" },
         javascript: true,
         chooseFilesButtonText: words.chooseFileButton,
         dropInstructionText: words.dropInstruction,
