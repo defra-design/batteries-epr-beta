@@ -10,6 +10,12 @@ Your file has
 ## Errors word
 errors
 
+## Error word (when there is only 1 error, for example "Your file has 1 error")
+error
+
+## Intro (paragraphs welcome)
+Correct the errors in your CSV file, then upload it again.
+
 ## Table caption (only screen readers hear this)
 Errors in your file
 
@@ -17,10 +23,10 @@ Errors in your file
 Member
 
 ## Row column
-Row in your file
+Row number
 
 ## Problem column
-What's wrong
+Error and how to fix it
 
 ## Continue button
-Continue
+Upload corrected file
