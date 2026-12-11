@@ -1,5 +1,6 @@
 {#
-  The Reason row is left blank if they gave no reason (Marie, 7 December).
+  The Reason row was left blank if they gave no reason (Marie, 7 December).
+  Changed 11 December (Jen): it says "Not provided" instead.
   The Supporting document row shows the file, if they uploaded one.
   The members' warnings as summary cards, one card per member (version 2).
   Used on "Explain your warnings" (the alternative view, where each card's link is Explain or
@@ -15,7 +16,7 @@
     {% set findingHtml %}{% include "scheme/v2/_finding.html" %}{% endset %}
     {% set rows = (rows.push({ key: { text: w.chemistry }, value: { html: findingHtml } }), rows) %}
   {% endfor %}
-  {% set rows = (rows.push({ key: { text: mw.reason }, value: { text: m.reason } }), rows) %}
+  {% set rows = (rows.push({ key: { text: mw.reason }, value: { text: m.reason or mw.notProvided } }), rows) %}
   {% if m.doc.documents and m.doc.documents.length %}
     {% set docsHtml %}{% for d in m.doc.documents %}{{ d }}{% if not loop.last %}<br>{% endif %}{% endfor %}{% endset %}
     {% set rows = (rows.push({ key: { text: mw.supportingDocument }, value: { html: docsHtml } }), rows) %}
