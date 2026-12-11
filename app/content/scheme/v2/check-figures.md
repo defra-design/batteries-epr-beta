@@ -41,13 +41,13 @@ Up
 Down
 
 ## Nil (after the chemistry)
-Nothing reported, after reporting last quarter
+Weight reported last quarter but not this quarter
 
 ## Whole tonnes (after the chemistry)
-A whole number of tonnes
+Weight reported as a whole number of tonnes
 
 ## Estimate (after the chemistry)
-Marked as an estimate
+Weight is an estimate
 
 ## Change link (on Check and submit)
 Change
