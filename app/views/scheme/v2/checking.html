@@ -49,7 +49,10 @@
       <div class="app-loading-spinner__spinner" aria-hidden="true"></div>
     </div>
 
-    <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/v2/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>.</p>
+    {# 11 December (Jen): a line under the spinner, and words after the link #}
+    {{ words.ifYouLeave | paragraphs }}
+
+    <p class="govuk-body">{{ words.ifItTakesTooLong }} <a href="/scheme/v2/submissions" class="govuk-link">{{ words.goToSubmissions }}</a>{% if words.afterTheLink %} {{ words.afterTheLink }}{% endif %}.</p>
 
   </div>
 </div>
