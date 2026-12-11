@@ -32,11 +32,11 @@
     <p class="govuk-hint">{{ words.hint }}</p>
 
     <form method="post" action="/scheme/v2/warnings/choose" novalidate>
-      {# One checkbox per member. The hint lists their warnings (11 December) #}
+      {# One small checkbox per member, the name in bold. The hint lists their warnings (11 December) #}
       {% set items = [] %}
       {% for g in groups %}
         {% set warningsHtml %}<ul class="govuk-list govuk-list--bullet govuk-hint govuk-!-margin-bottom-0">{% for w in g.warnings %}{% set findingText %}{% include "scheme/v2/_finding.html" %}{% endset %}<li>{{ w.chemistry }}: {{ findingText | lower }}</li>{% endfor %}</ul>{% endset %}
-        {% set items = (items.push({ value: g.slug, text: g.member + " (" + g.bprn + ")", hint: { html: warningsHtml }, checked: g.ticked }), items) %}
+        {% set items = (items.push({ value: g.slug, text: g.member + " (" + g.bprn + ")", label: { classes: "govuk-!-font-weight-bold" }, hint: { html: warningsHtml }, checked: g.ticked }), items) %}
       {% endfor %}
 
       {{ govukCheckboxes({
@@ -44,6 +44,7 @@
         idPrefix: "explain",
         fieldset: { legend: { text: words.heading, classes: "govuk-visually-hidden" } },
         errorMessage: { text: words.error } if error,
+        classes: "govuk-checkboxes--small",
         items: items
       }) }}
 
