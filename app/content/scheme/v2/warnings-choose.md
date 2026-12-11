@@ -6,8 +6,11 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Heading
 Which warnings do you want to provide supporting information for?
 
+## Intro (paragraphs welcome)
+You do not have to select every warning. You'll provide supporting information for one member at a time.
+
 ## Hint
-Select all that apply. You'll provide supporting information for one member at a time. You do not have to provide supporting information for every warning.
+Select all that apply.
 
 ## Continue button
 Continue
