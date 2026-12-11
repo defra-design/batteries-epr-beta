@@ -25,6 +25,8 @@
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    {# Body text above the hint, so the hint is only "Select all that apply" (Jen, 11 December) #}
+    {{ words.intro | paragraphs }}
     <p class="govuk-hint">{{ words.hint }}</p>
 
     <form method="post" action="/scheme/v2/warnings/choose" novalidate>
