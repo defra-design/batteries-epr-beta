@@ -7,6 +7,9 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Heading
 Check your data
 
+## Intro (paragraphs welcome)
+Check the uploaded data and any supporting information.
+
 ## File heading
 Uploaded data
 
@@ -51,6 +54,9 @@ You have not explained any of the
 
 ## Declaration (paragraphs welcome)
 By sending this data, you're confirming that it's accurate to the best of your knowledge.
+
+## Before button (paragraphs welcome)
+Saving your data does not submit it to the regulator. An appropriate person must submit the data.
 
 ## Accept and send button
 Save as ready to submit
