@@ -10,7 +10,7 @@ Member
 of
 
 ## Intro (paragraphs welcome)
-Explain why these figures look unusual. The regulator may ask about any you do not explain.
+Provide supporting information about the warnings. The regulator may ask for more information about unexplained warnings.
 
 ## This quarter
 This quarter
@@ -25,10 +25,13 @@ same quarter last year
 tonnes
 
 ## Reason label (one reason for all of this member's warnings)
-Reason (optional)
+Supporting information (optional)
+
+## Reason hint
+Provide any information that may help the regulator understand the warnings.
 
 ## Document checkbox
-I'll explain these in a supporting document
+I want to provide a supporting document
 
 ## Save button
 Save and continue
