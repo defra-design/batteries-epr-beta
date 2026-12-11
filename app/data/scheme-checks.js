@@ -10,8 +10,8 @@
 //
 
 const ERRORS = [
-  { member: 'Halton Power Ltd', row: 14, problem: 'BPRN-2021-0442 is not a registered battery producer number' },
-  { member: 'Northgate Tools Ltd', row: 61, problem: "Companies House number 0912344 does not match this member's registration" }
+  { member: 'Halton Power Ltd', row: 14, problem: 'BPRN-2021-0442 is not a registered battery producer number. Check the number in your file is correct.' },
+  { member: 'Northgate Tools Ltd', row: 61, problem: "Companies House number 0912344 does not match this member's registration. Check the number in your file is correct." }
 ]
 
 // thisQuarter, lastQuarter and lastYear are tonnes
