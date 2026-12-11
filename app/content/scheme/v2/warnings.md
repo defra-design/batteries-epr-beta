@@ -13,7 +13,7 @@ warnings
 Warnings identify data that looks unusual but may still be correct. Warnings do not prevent data from being submitted to the regulator.
 
 ## Question
-What do you want to do?
+How do you want to deal with the warnings?
 
 ## Explain option
 Review warnings and provide supporting information
