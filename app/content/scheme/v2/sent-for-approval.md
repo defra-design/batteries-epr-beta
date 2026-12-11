@@ -4,7 +4,7 @@ Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Panel title
-Battery data sent for approval
+Your data is ready to submit
 
 ## Confirmation email (the same words as Submit)
 We have sent you a confirmation email.
