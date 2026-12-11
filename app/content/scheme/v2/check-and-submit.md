@@ -50,7 +50,7 @@ of
 warnings
 
 ## None explained (the number goes in, for example "You have not explained any of the 5 warnings.")
-You have not explained any of the
+You did not provide further information or documents about the warnings.
 
 ## Declaration (paragraphs welcome)
 By sending this data, you're confirming that it's accurate to the best of your knowledge.
