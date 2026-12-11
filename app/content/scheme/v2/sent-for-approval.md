@@ -26,7 +26,7 @@ What happens next
 Your approved person will check your data and submit it. We'll email you when they have.
 
 ## Next 2 (paragraphs welcome)
-After that, the regulator will review it. If they need more information, they'll ask you. You can see where it's at on your submissions.
+After the data is submitted, the regulator will review it. If they need more information, they'll ask you. You can see where it's at on your submissions.
 
 ## Return link
 Return to your submissions
