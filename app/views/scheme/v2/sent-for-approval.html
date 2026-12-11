@@ -37,7 +37,9 @@
 
 
     <h2 class="govuk-heading-m">{{ words.whatHappensNextHeading }}</h2>
-    {{ words.next1 | paragraphs }}
+    {# No Next 1 line (Jen, 11 December): it said the approved person will check
+       and submit, but the person who prepared the data may be the appropriate
+       person. The Next 1 words are still in the words file #}
     {{ words.next2 | paragraphs }}
 
     <p class="govuk-body"><a href="/scheme/v2/submissions?year={{ year }}" class="govuk-link">{{ words.returnLink }}</a></p>
