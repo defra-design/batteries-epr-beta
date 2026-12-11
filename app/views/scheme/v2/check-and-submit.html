@@ -66,7 +66,8 @@
       {% set cardHeadingLevel = 3 %}
       {% include "scheme/v2/_member-cards.html" %}
     {% else %}
-      <p class="govuk-body">{{ words.noneExplained }} {{ count }} {{ words.warningsWord }}.</p>
+      {# The whole sentence is in the words file, with no number (Jen, 11 December) #}
+      <p class="govuk-body">{{ words.noneExplained }}</p>
     {% endif %}
     {% endif %}
 
