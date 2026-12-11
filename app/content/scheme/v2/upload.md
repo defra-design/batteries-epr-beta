@@ -7,13 +7,13 @@ Done? Select Commit changes. It's live in about 5 minutes.
 Upload your members' portable battery data
 
 ## Template (paragraphs welcome)
-Use the battery data template.
+Use the template to report the portable batteries your members placed on the market during this quarter.
 
 ## Template button
-Download template (CSV, 1KB)
+Download the battery data template (CSV, 1 KB)
 
 ## File label
-Upload your file
+Upload your CSV file
 
 ## Choose file button
 Choose CSV file
@@ -21,8 +21,11 @@ Choose CSV file
 ## Drop instruction
 or drop CSV file
 
+## Before upload (paragraphs welcome)
+Upload your data to check for errors and warnings. Uploading data does not submit it to the regulator.
+
 ## Upload button
 Upload and check
 
 ## API (paragraphs welcome. Links: [link text](address))
-Sending your data straight from your own system? [Set up the API in Manage account](/scheme/v2/not-built?back=/scheme/v2/upload).
+You can also report data directly from your own system using an API. [Set up your API connection](/scheme/v2/not-built?back=/scheme/v2/upload).
