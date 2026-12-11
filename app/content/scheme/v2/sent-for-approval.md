@@ -6,6 +6,9 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Panel title
 Your data is ready to submit
 
+## Intro (paragraphs welcome)
+Your data has been saved but has not been submitted to the regulator. An appropriate person must submit the data.
+
 ## Confirmation email (the same words as Submit)
 We have sent you a confirmation email.
 
