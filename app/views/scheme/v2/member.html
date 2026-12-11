@@ -34,14 +34,16 @@
         <p class="govuk-body">{{ words.thisQuarter }}: {{ w.thisQuarterText }} {{ words.tonnes }}. {{ words.lastQuarter | capitalize }}: {{ w.lastQuarterText }}. {{ words.sameQuarterLastYear | capitalize }}: {{ w.lastYearText }}.</p>
       {% endfor %}
 
-      {# One reason for all of this member's warnings (Marie, 7 December) #}
+      {# One reason for all of this member's warnings (Marie, 7 December).
+         Hint under the label (Jen, 11 December) #}
       {{ govukTextarea({
         id: "reason",
         name: "reason",
         rows: 4,
         value: m.reason,
         classes: "govuk-!-margin-top-4",
-        label: { text: words.reasonLabel, classes: "govuk-label--m" }
+        label: { text: words.reasonLabel, classes: "govuk-label--m" },
+        hint: { text: words.reasonHint }
       }) }}
 
       {{ govukCheckboxes({
