@@ -10,16 +10,16 @@ Your file has
 warnings
 
 ## Intro (paragraphs welcome)
-Warnings identify data that looks unusual but may still be correct. Warnings do not prevent data from being submitted to the regulator.
+Some of your data looks unusual but may still be correct. This does not prevent the data from being submitted to the regulator.
 
 ## Question
-How do you want to deal with the warnings?
+How do you want to proceed?
 
 ## Explain option
 Review warnings and provide supporting information
 
 ## Explain hint
-The regulator may ask for more information about unexplained warnings.
+Providing supporting information is optional. The regulator may ask for more details about any warnings you do not explain.
 
 ## Fix option
 Correct my data and upload my file again
