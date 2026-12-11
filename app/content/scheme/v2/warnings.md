@@ -28,4 +28,4 @@ Correct my data and upload my file again
 Continue
 
 ## Error
-Select what you want to do
+Select how you want to proceed
