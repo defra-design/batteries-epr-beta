@@ -32,7 +32,7 @@ Status
 Action
 
 ## Report now
-Report now
+Report data
 
 ## Continue
 Continue
