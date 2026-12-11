@@ -18,7 +18,9 @@
 
 {% set wordsFile = "scheme/v2/errors" %}
 {% set words = content(wordsFile) %}
-{% set pageName = words.heading + " " + count + " " + words.errorsWord %}
+{# 11 December (Jen): "1 error", not "1 errors" #}
+{% set errorsWord = words.errorWord if count == 1 else words.errorsWord %}
+{% set pageName = words.heading + " " + count + " " + errorsWord %}
 {% set prototypeBackLink = { href: "/compliance-schemes", text: "Compliance schemes" } %}
 
 {% set errorRows = [] %}
@@ -35,7 +37,9 @@
   <div class="govuk-grid-column-two-thirds">
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
-    <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ words.errorsWord }}</h1>
+    <h1 class="govuk-heading-l">{{ words.heading }} {{ count }} {{ errorsWord }}</h1>
+
+    {{ words.intro | paragraphs }}
 
 
   </div>
