@@ -10,19 +10,19 @@ Your file has
 warnings
 
 ## Intro (paragraphs welcome)
-Warnings are figures that look unusual. You can still send your file.
+Warnings identify data that looks unusual but may still be correct. Warnings do not prevent data from being submitted to the regulator.
 
 ## Question
 What do you want to do?
 
 ## Explain option
-Explain some of them here
+Review warnings and provide supporting information
 
 ## Explain hint
-The regulator may ask about any you do not explain.
+The regulator may ask for more information about unexplained warnings.
 
 ## Fix option
-Fix my file and upload it again
+Correct my data and upload my file again
 
 ## Continue button
 Continue
