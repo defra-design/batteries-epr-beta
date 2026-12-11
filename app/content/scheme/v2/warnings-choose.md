@@ -16,7 +16,7 @@ Select all that apply.
 Continue
 
 ## Error
-Select the figures you want to explain
+Select the warnings you want to provide supporting information for
 
 ## Switch link (prototype only, at the bottom, goes to the alternative view: summary cards, one per member)
 Switch to alternative version
