@@ -28,8 +28,12 @@
       text: quarterText
     }) }}
 
+    {# Saved, not submitted: an appropriate person submits (Jen, 11 December) #}
+    {{ words.intro | paragraphs }}
+
     <p class="govuk-body">{{ words.confirmationEmail }}</p>
-    <p class="govuk-body">{{ words.emailed }} {{ scheme.approvedPerson.name }}, {{ words.emailedEnd }}</p>
+    {# No line about emailing the appropriate person: that email is out of the
+       MVP (Jen, 11 December). The Emailed words are still in the words file #}
 
 
     <h2 class="govuk-heading-m">{{ words.whatHappensNextHeading }}</h2>
