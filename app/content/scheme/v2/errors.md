@@ -32,4 +32,4 @@ Row number
 Error and how to fix it
 
 ## Continue button
-Upload corrected file
+Continue

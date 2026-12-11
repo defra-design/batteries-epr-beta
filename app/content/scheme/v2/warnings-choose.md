@@ -4,10 +4,10 @@ Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Heading
-Which warnings do you want to provide supporting information for?
+Which members do you want to provide supporting information for?
 
 ## Intro (paragraphs welcome)
-You'll provide supporting information for one member at a time. You do not have to provide supporting information for every warning.
+You'll provide supporting information for one member at a time. You do not have to provide supporting information for every member.
 
 ## Hint
 Select all that apply.
@@ -16,7 +16,7 @@ Select all that apply.
 Continue
 
 ## Error
-Select the warnings you want to provide supporting information for
+Select the members you want to provide supporting information for
 
 ## Switch link (prototype only, at the bottom, goes to the alternative view: summary cards, one per member)
 Switch to alternative version
