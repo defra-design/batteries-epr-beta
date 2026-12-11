@@ -4,10 +4,10 @@ Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Fix heading
-Fix your file
+Upload your corrected file
 
 ## Fix instructions (after errors, paragraphs welcome)
-Download your file with the errors marked. Fix the errors, save it as a CSV, then upload it again.
+Correct the errors in your file and save it in CSV format before uploading it again.
 
 ## Download link (after the file name, for example "IronWave_Q3_2026.csv with errors marked (CSV, 5KB)")
 with errors marked (CSV, 5KB)
@@ -19,7 +19,7 @@ Download your file with the warnings marked. Check the figures, correct any that
 with warnings marked (CSV, 1KB)
 
 ## Fixed file label
-Upload your fixed file
+Upload your CSV file
 
 ## File label
 Upload a file
