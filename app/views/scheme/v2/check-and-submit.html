@@ -37,6 +37,8 @@
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
     <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    {# What to check, under the heading (Jen, 11 December) #}
+    {{ words.intro | paragraphs }}
 
     <h2 class="govuk-heading-m">{{ words.fileHeading }}</h2>
 
@@ -74,6 +76,9 @@
        (9 December). Version 2 (Marie, 7 December): no declaration
        sentence either. 9 December: no enforcement warning (it isn't right for
        batteries) and no "Now send your battery data" heading, just the button #}
+
+    {# Saving is not submitting: an appropriate person submits (Jen, 11 December) #}
+    {{ words.beforeButton | paragraphs }}
 
     <form method="post" action="/scheme/v2/check-and-submit" novalidate>
       {{ govukButton({ text: words.acceptAndSendButton }) }}
