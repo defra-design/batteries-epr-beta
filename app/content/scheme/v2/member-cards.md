@@ -6,6 +6,9 @@ Done? Select Commit changes. It's live in about 5 minutes.
 ## Reason
 Supporting information
 
+## Not provided (shown when no supporting information was given)
+Not provided
+
 ## In document (no reason, but a supporting document)
 In a supporting document
 
