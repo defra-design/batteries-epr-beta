@@ -4,7 +4,7 @@ Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Reason
-Reason
+Supporting information
 
 ## In document (no reason, but a supporting document)
 In a supporting document
@@ -25,4 +25,4 @@ Explain
 Change
 
 ## Link hidden (only screen readers hear this, before the card's title, for example "Explain reasons (Northpower Batteries Ltd)")
-reasons
+supporting information
