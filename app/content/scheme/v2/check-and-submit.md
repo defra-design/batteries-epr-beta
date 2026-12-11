@@ -5,16 +5,16 @@ The figures are dummy data: ask Marie to change those.
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Heading
-Check and submit
+Check your data
 
 ## File heading
-Your file
+Uploaded data
 
 ## Reporting period
 Reporting period
 
 ## Uploaded file
-Uploaded file
+File name
 
 ## Uploaded
 Date and time uploaded
@@ -38,7 +38,7 @@ tonnes
 Warnings
 
 ## You explained (the numbers go in, for example "You explained 2 of 5 warnings.")
-You explained
+Supporting information provided for
 
 ## Of
 of
@@ -53,7 +53,7 @@ You have not explained any of the
 By sending this data, you're confirming that it's accurate to the best of your knowledge.
 
 ## Accept and send button
-Accept and send
+Save as ready to submit
 
 ## Total placed on the market (version 2: the reporting period is in the row above)
-Total placed on the market
+Total weight placed on the market
