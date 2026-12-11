@@ -69,6 +69,8 @@
         attributes: { accept: ".csv" }
       }) }}
 
+      {{ words.beforeUpload | paragraphs }}
+
       {{ govukButton({ text: words.uploadButton }) }}
     </form>
 
