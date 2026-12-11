@@ -4,7 +4,7 @@ Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.
 
 ## Heading
-Upload your members' battery data
+Upload your members' portable battery data
 
 ## Template (paragraphs welcome)
 Use the battery data template.
