@@ -1,4 +1,4 @@
-Page: Which figures do you want to explain?, for a compliance scheme (EB-453, version 2). Checkboxes, grouped by member.
+Page: Which figures do you want to explain?, for a compliance scheme (EB-453, version 2). One checkbox per member, with their warnings listed under the name.
 
 Change the words under each label. Don't change the labels (lines starting ##).
 Done? Select Commit changes. It's live in about 5 minutes.

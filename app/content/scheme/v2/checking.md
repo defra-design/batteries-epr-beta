@@ -9,15 +9,9 @@ We're checking your file
 ## Intro
 This usually takes a few seconds.
 
-## If you leave (under the spinner)
-We'll continue checking your file if you leave this page.
-
 ## If it takes too long (before the link)
-If this takes more than a minute, you can
+If you've waited more than a minute,
 
 ## Go to submissions (the link)
-return to your submissions
-
-## After the link (the full stop is added for you)
-to check the status of your file
+go to your submissions
 

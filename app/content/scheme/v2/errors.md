@@ -1,4 +1,4 @@
-Page: Your file has errors, for a compliance scheme (EB-453, version 2). Every error is listed, then the scheme fixes its own file and uploads it again.
+Page: Your file has errors, for a compliance scheme (EB-453, version 2). Every error is listed, with a download of their file with the errors marked. Then the scheme fixes the file and uploads it again.
 
 Change the words under each label. Don't change the labels (lines starting ##).
 The errors are dummy data: ask Marie to change those.
@@ -14,7 +14,10 @@ errors
 error
 
 ## Intro (paragraphs welcome)
-Correct the errors in your CSV file, then upload it again.
+Download your file with the errors marked, fix the errors, then upload it again.
+
+## Download link (after the file name, for example "IronWave_Q3_2026.csv with errors marked (CSV, 5KB)")
+with errors marked (CSV, 5KB)
 
 ## Table caption (only screen readers hear this)
 Errors in your file

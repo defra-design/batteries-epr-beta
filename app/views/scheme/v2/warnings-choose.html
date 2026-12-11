@@ -2,9 +2,11 @@
 
 {#
   EB-453 version 2: Which figures do you want to explain? (Marie, 7 December).
-  Plain GOV.UK checkboxes, one per warning, grouped under each member's name
-  (a fieldset per member), so names don't repeat. Then one page per member
-  with just the warnings they ticked. Best when there are lots of warnings
+  Changed 11 December (Marie): one checkbox per member, with that member's
+  warnings listed underneath in the hint. Ticking a member covers all their
+  warnings, so nothing is missed on the member's page. Before, there was one
+  checkbox per warning, grouped by member, which was fiddly. Then one page
+  per member with all their warnings. Best when there are lots of warnings
   and they only want to explain a few. The alternative view is summary cards (Switch to alternative version link)
   The words: app/content/scheme/v2/warnings-choose.md
 #}
@@ -20,7 +22,7 @@
   <div class="govuk-grid-column-two-thirds">
 
     {% if error %}
-      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#explain-" + groups[0].slug }] }) }}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: [{ text: words.error, href: "#explain" }] }) }}
     {% endif %}
 
     <span class="govuk-caption-l">{{ quarterText }}</span>
@@ -30,21 +32,21 @@
     <p class="govuk-hint">{{ words.hint }}</p>
 
     <form method="post" action="/scheme/v2/warnings/choose" novalidate>
+      {# One checkbox per member. The hint lists their warnings (11 December) #}
+      {% set items = [] %}
       {% for g in groups %}
-        {% set items = [] %}
-        {% for w in g.warnings %}
-          {% set findingText %}{% include "scheme/v2/_finding.html" %}{% endset %}
-          {% set items = (items.push({ value: w.id, text: w.chemistry + ": " + (findingText | lower), checked: w.id in chosen }), items) %}
-        {% endfor %}
-        {{ govukCheckboxes({
-          name: "explain",
-          idPrefix: "explain-" + g.slug,
-          fieldset: { legend: { text: g.member + " (" + g.bprn + ")", classes: "govuk-fieldset__legend--s" } },
-          errorMessage: { text: words.error } if (error and loop.first),
-          classes: "govuk-checkboxes--small",
-          items: items
-        }) }}
+        {% set warningsHtml %}<ul class="govuk-list govuk-list--bullet govuk-hint govuk-!-margin-bottom-0">{% for w in g.warnings %}{% set findingText %}{% include "scheme/v2/_finding.html" %}{% endset %}<li>{{ w.chemistry }}: {{ findingText | lower }}</li>{% endfor %}</ul>{% endset %}
+        {% set items = (items.push({ value: g.slug, text: g.member + " (" + g.bprn + ")", hint: { html: warningsHtml }, checked: g.ticked }), items) %}
       {% endfor %}
+
+      {{ govukCheckboxes({
+        name: "explain",
+        idPrefix: "explain",
+        fieldset: { legend: { text: words.heading, classes: "govuk-visually-hidden" } },
+        errorMessage: { text: words.error } if error,
+        items: items
+      }) }}
+
       {# No "Select all" (Marie, 7 December): GOV.UK checkboxes have an
          exclusive "None" option, but no "All", and the MOJ multi-select's
          Select all needs JavaScript. They tick them one by one #}

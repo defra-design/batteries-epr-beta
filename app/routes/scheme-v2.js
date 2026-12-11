@@ -172,15 +172,18 @@ module.exports = function (router) {
   // Errors (9 December 2026, after the session with Submit). Every error is
   // listed on the page, member first. Schemes fix their own file and upload
   // it again. No fixing errors in the service for now.
-  // 10 December: a download is back. Continue goes to Fix your file, where
-  // schemes download the file they uploaded with the errors marked (made from
-  // the data, not the uploaded file), fix it and upload it again.
+  // 10 December: a download is back: the file they uploaded with the errors
+  // marked (made from the data, not the uploaded file). 11 December: it's on
+  // this page, above the errors. Continue goes to Upload your corrected file.
   // Later, the aim is for schemes to fix errors in the service.
   // A scheme can have about 250 members, so the real list needs paging, at
   // 30 a page, like the regulator's Members page
   router.get('/scheme/v2/errors', (req, res) => {
     const r = report(req)
+    const fileName = r.fileName || 'IronWave_Q3_2026.csv'
     res.render('scheme/v2/errors', {
+      fileName,
+      markedFileName: fileName.replace(/\.csv$/i, '') + '_errors_marked.csv',
       quarterText: quarterTextFor(r),
       backLink: '/scheme/v2/upload?year=' + (r.year || data.LATEST_YEAR) + '&quarter=' + (r.quarter || '3'),
       count: checks.ERRORS.length,
@@ -256,8 +259,9 @@ module.exports = function (router) {
     }))
   }
 
-  // The members to go through: in 2, those with a ticked warning (only the
-  // ticked warnings); in the alternative view, every member with all their warnings
+  // The members to go through: in 2, the ticked members (since 11 December,
+  // ticking a member brings all their warnings); in the alternative view,
+  // every member with all their warnings
   function membersToExplain (r) {
     const all = membersWithWarnings(r)
     if (isB(r)) return all
@@ -279,8 +283,8 @@ module.exports = function (router) {
     res.render('scheme/v2/warnings-choose', {
       quarterText: quarterTextFor(r),
       backLink: '/scheme/v2/warnings',
-      groups: membersWithWarnings(r),
-      chosen: r.toExplain || [],
+      // ticked: the member was ticked before (any of their warnings chosen)
+      groups: membersWithWarnings(r).map(m => ({ ...m, ticked: m.warnings.some(w => (r.toExplain || []).includes(w.id)) })),
       error
     })
   }
@@ -289,8 +293,10 @@ module.exports = function (router) {
 
   router.post('/scheme/v2/warnings/choose', (req, res) => {
     const r = report(req)
-    const ids = checks.warnings('v2').map(w => w.id)
-    const chosen = [].concat((req.body || {}).explain || []).filter(id => ids.includes(id))
+    // 11 December: they tick members, and each ticked member brings all
+    // their warnings (Marie)
+    const ticked = [].concat((req.body || {}).explain || [])
+    const chosen = membersWithWarnings(r).filter(m => ticked.includes(m.slug)).flatMap(m => m.warnings.map(w => w.id))
     if (!chosen.length) return choosePage(req, res, true)
     r.toExplain = chosen
     Object.keys(r.reasons || {}).forEach(id => { if (!chosen.includes(id)) delete r.reasons[id] })

@@ -9,9 +9,6 @@ Upload your corrected file
 ## Fix instructions (after errors, paragraphs welcome)
 Correct the errors in your file and save it in CSV format before uploading it again.
 
-## Download link (after the file name, for example "IronWave_Q3_2026.csv with errors marked (CSV, 5KB)")
-with errors marked (CSV, 5KB)
-
 ## Fix instructions warnings (after warnings, paragraphs welcome)
 Download your file with the warnings marked. Check the figures, correct any that are wrong, save it as a CSV, then upload it again.
 

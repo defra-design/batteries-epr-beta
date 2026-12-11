@@ -7,7 +7,9 @@
   upload it again. Agreed with Mak, Jen and Phil:
   - no fixing errors in the service for now. Schemes keep their own file up
     to date, and nothing is out of step
-  - no error file to download (legacy packaging behaviour)
+  - no error file to download (legacy packaging behaviour). Changed 10 and
+    11 December: schemes can download their file with the errors marked,
+    under the heading and above the table (Marie, 11 December)
   Before 9 December: fix them here one at a time, or download them. The
   change log has screenshots.
   - The table is in the MOJ scrollable pane, so it never squashes on a phone
@@ -41,6 +43,9 @@
 
     {{ words.intro | paragraphs }}
 
+    {# 11 December: the download is here, above the errors, not on the next page.
+       Downloads on scheme pages are links, with the file type and size #}
+    <p class="govuk-body"><a href="/public/downloads/battery-data-errors-marked.csv" class="govuk-link" download="{{ markedFileName }}">{{ fileName }} {{ words.downloadLink }}</a></p>
 
   </div>
 </div>
@@ -66,7 +71,7 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-    {# 10 December: Continue goes to Fix your file, where they download their file with the errors marked and upload it again #}
+    {# Continue goes to Upload your corrected file (11 December: the download is on this page now) #}
     {{ govukButton({ text: words.continueButton, href: "/scheme/v2/upload-fixed" }) }}
   </div>
 </div>

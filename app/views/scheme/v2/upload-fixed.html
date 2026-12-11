@@ -35,10 +35,10 @@
     {% endif %}
 
     {# Downloads on scheme pages are links, with the file type and size.
-       11 December (Jen): no download after errors. The team agreed schemes
-       correct their own CSV file. The download after warnings stays for now #}
+       11 December: after errors, the download is on the errors page, above the
+       table (Marie). After warnings, it stays here for now #}
     {% if marked == "warnings" %}
-    <p class="govuk-body"><a href="/public/downloads/battery-data-{{ marked }}-marked.csv" class="govuk-link" download="{{ markedFileName }}">{{ fileName }} {{ words.downloadLinkWarnings if marked == "warnings" else words.downloadLink }}</a></p>
+    <p class="govuk-body"><a href="/public/downloads/battery-data-warnings-marked.csv" class="govuk-link" download="{{ markedFileName }}">{{ fileName }} {{ words.downloadLinkWarnings }}</a></p>
     {% endif %}
 
     <form method="post" action="/scheme/v2/upload?year={{ year }}&amp;quarter={{ quarter }}" novalidate>
