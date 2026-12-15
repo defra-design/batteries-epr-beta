@@ -1,4 +1,4 @@
-Page: View an indicative obligation (EB-327), 30 November 2026. The page a regulator lands on after signing in. They choose a year and a compliance scheme, then go to the indicative obligation page (version 3, Jen's content).
+Page: View an indicative obligation (EB-327), 30 November 2026. The page a regulator lands on after signing in. They choose a year and a compliance scheme, then go to the indicative obligation page (updated 15 December 2026 to match the live service).
 
 These are Marie's first draft words, for Jen to review.
 

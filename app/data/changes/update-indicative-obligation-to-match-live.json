@@ -1,0 +1,29 @@
+{
+  "title": "Line up the indicative obligation page with the live service (EB-327)",
+  "type": "update",
+  "area": "regulators",
+  "date": "2026-12-15",
+  "why": "The developers have built the indicative obligation page, so the prototype now matches what's live. After choosing a year and a scheme, the button now goes to the updated page. The earlier page with Jen's content stays as it was at its own address.\n\n**What changed**\n\n- Every weight is shown to 3 decimal places, with \"tonnes\" written out, the same as the live service\n- The row for the current year says how many quarters were reported, for example \"2025 (2 quarters reported)\", rather than which ones\n- The dummy figures are the ones the live service shows for BatteryBack in 2025\n- The year you choose now runs through the whole page: the heading, the sentence under the figure and the years in the table. Before, only the heading changed\n\n**Also**\n\n- The layout and words are otherwise the same as before\n- The figures stay the same whichever year and scheme you choose, because they're dummy data",
+  "pages": [
+    {
+      "label": "View an indicative obligation",
+      "url": "/regulator/indicative-obligation/choose"
+    },
+    {
+      "label": "Indicative obligation, lined up with the live service",
+      "url": "/regulator/indicative-obligation/obligation"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Indicative obligation, desktop (1020 pixels wide)",
+      "before": "changes/update-indicative-obligation-live/before--1020-pixels.png",
+      "after": "changes/update-indicative-obligation-live/after--1020-pixels.png"
+    },
+    {
+      "label": "Indicative obligation, 320 pixels wide",
+      "before": "changes/update-indicative-obligation-live/before--320-pixels.png",
+      "after": "changes/update-indicative-obligation-live/after--320-pixels.png"
+    }
+  ]
+}

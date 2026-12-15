@@ -6,6 +6,11 @@
 //   POST /regulator/indicative-obligation/choose        no year or scheme: the same page, with errors
 //                                                       otherwise: the indicative obligation page
 //   GET  /regulator/indicative-obligation/jens-content  > regulator/indicative-obligation/jens-content.html
+//   GET  /regulator/indicative-obligation/obligation    > regulator/indicative-obligation/obligation.html
+//
+// 15 December 2026 (still version 3): the button now goes to the obligation page,
+// lined up with the live service (3 decimal places, how many quarters were
+// reported). The earlier page with Jen's content stays at its own address.
 //
 // The answers are kept in the kit's own data (req.session.data), so Back
 // comes back to them, and Clear data, in the footer, clears them.
@@ -25,6 +30,25 @@ const YEARS = ['2026', '2025', '2024']
 
 const CHOOSE = '/regulator/indicative-obligation/choose'
 const OBLIGATION = '/regulator/indicative-obligation/jens-content'
+const OBLIGATION_V4 = '/regulator/indicative-obligation/obligation'
+
+// The dummy figures on this page are for 2025, like the live service. When a
+// regulator chooses another year, every year in the words moves along by the
+// same amount (2026 chosen: 2023 becomes 2024, 2025 becomes 2026), so the
+// heading, the sentence and the table all match the year chosen. The figures
+// stay the same
+const V4_YEAR = 2025
+function wordsForYear (words, year) {
+  const shift = Number(year) - V4_YEAR
+  if (!shift) return words
+  const moved = {}
+  for (const [name, text] of Object.entries(words)) {
+    moved[name] = typeof text === 'string'
+      ? text.replace(/\b(20\d\d)\b/g, y => String(Number(y) + shift))
+      : text
+  }
+  return moved
+}
 
 function answersFrom (req) {
   req.session.data = req.session.data || {}
@@ -63,7 +87,7 @@ module.exports = function (router) {
         errorList
       })
     }
-    res.redirect(OBLIGATION)
+    res.redirect(OBLIGATION_V4)
   })
 
   // The scheme you chose goes in the caption, and the year you chose
@@ -78,6 +102,19 @@ module.exports = function (router) {
     res.render('regulator/indicative-obligation/jens-content', {
       chosenScheme: scheme ? scheme.name : null,
       chosenHeading: scheme ? words.heading.replace(/^\d{4}/, answers.year) : null,
+      backHref: CHOOSE
+    })
+  })
+
+  // Lined up with the live service (15 December 2026). Visited straight from the
+  // Regulators page, nothing is chosen, so it shows the dummy scheme and 2025
+  router.get(OBLIGATION_V4, (req, res) => {
+    const answers = answersFrom(req)
+    const scheme = pom.SCHEMES.find(s => s.slug === answers.scheme)
+    const words = content('regulator/indicative-obligation-v4')
+    res.render('regulator/indicative-obligation/obligation', {
+      chosenScheme: scheme ? scheme.name : null,
+      shiftedWords: scheme ? wordsForYear(words, answers.year) : null,
       backHref: CHOOSE
     })
   })

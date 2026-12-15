@@ -1,0 +1,56 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Line up the indicative obligation page with the live service (EB-327)" %}
+{% set area = "regulators" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/regulators/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">15 December 2026</span>
+<h1 class="govuk-heading-l">Line up the indicative obligation page with the live service (EB-327)</h1>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">The developers have built the indicative obligation page, so the prototype now matches what's live. After choosing a year and a scheme, the button now goes to the updated page. The earlier page with Jen's content stays as it was at its own address.</p>
+<p class="govuk-body"><strong>What changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Every weight is shown to 3 decimal places, with &quot;tonnes&quot; written out, the same as the live service</li><li>The row for the current year says how many quarters were reported, for example &quot;2025 (2 quarters reported)&quot;, rather than which ones</li><li>The dummy figures are the ones the live service shows for BatteryBack in 2025</li><li>The year you choose now runs through the whole page: the heading, the sentence under the figure and the years in the table. Before, only the heading changed</li></ul>
+<p class="govuk-body"><strong>Also</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The layout and words are otherwise the same as before</li><li>The figures stay the same whichever year and scheme you choose, because they're dummy data</li></ul>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/regulator/indicative-obligation/choose">View an indicative obligation</a></li>
+<li><a class="govuk-link" href="/regulator/indicative-obligation/obligation">Indicative obligation, lined up with the live service</a></li>
+</ul>
+</div>
+</div>
+<h2 class="govuk-heading-m">Indicative obligation, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/update-indicative-obligation-live/before--1020-pixels.png" alt="Before: Indicative obligation, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/update-indicative-obligation-live/after--1020-pixels.png" alt="After: Indicative obligation, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Indicative obligation, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/update-indicative-obligation-live/before--320-pixels.png" alt="Before: Indicative obligation, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/update-indicative-obligation-live/after--320-pixels.png" alt="After: Indicative obligation, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+
+{% endblock %}

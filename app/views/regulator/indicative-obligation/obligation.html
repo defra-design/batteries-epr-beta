@@ -1,0 +1,77 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  EB-327: View an indicative obligation, version 3, updated 15 December 2026.
+  Address: /regulator/indicative-obligation/obligation
+  You get here from /regulator/indicative-obligation/choose.
+
+  Why: lined up with what the developers have built (the live service), so
+  the prototype matches it: 3 decimal places with "tonnes" written out, and
+  how many quarters were reported, not which ones (agreed at stand-up,
+  11 December). The layout is the same as before.
+
+  The earlier page with Jen's content (jens-content.html) stays as it was.
+
+  The scheme you chose is in the caption. The year you chose is in the
+  heading, the sentence under the figure and the table: the route moves
+  every year in the words along by the same amount.
+
+  The route: app/routes/indicative-obligation.js
+  The words and dummy figures: app/content/regulator/indicative-obligation-v4.md
+#}
+
+{% set wordsFile = "regulator/indicative-obligation-v4" %}
+{% set words = shiftedWords or content(wordsFile) %}
+
+{% set pageName = (chosenHeading or words.heading) + " (version 3)" %}
+
+{# Prototype only, not part of the design: a link back to the Regulators page, in the footer #}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: content("regulator/indicative-obligation-choose").backLink, href: backHref or "/regulator/indicative-obligation/choose" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ chosenScheme or words.caption }}</span>
+    <h1 class="govuk-heading-l">{{ chosenHeading or words.heading }}</h1>
+
+    <p class="govuk-body-l"><strong>{{ words.headline }}</strong></p>
+
+    {{ words.explanation | paragraphs }}
+
+    <h2 class="govuk-heading-m">{{ words.calculationHeading }}</h2>
+
+    {{ words.calculationIntro | paragraphs }}
+
+    {{ govukTable({
+      caption: words.tableCaption,
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: words.yearColumn },
+        { text: words.weightColumn, format: "numeric" }
+      ],
+      rows: [
+        [{ text: words.year1 }, { text: words.year1Weight, format: "numeric" }],
+        [{ text: words.year2 }, { text: words.year2Weight, format: "numeric" }],
+        [{ text: words.year3Reported }, { text: words.year3ReportedWeight, format: "numeric" }],
+        [{ text: words.year3Estimated }, { text: words.year3EstimatedWeight, format: "numeric" }]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-s">{{ words.sumHeading }}</h3>
+
+    {{ govukSummaryList({
+      rows: [
+        { key: { text: words.averageLabel }, value: { text: words.averageSum } },
+        { key: { text: words.obligationLabel }, value: { text: words.obligationSum } }
+      ]
+    }) }}
+
+  </div>
+</div>
+{% endblock %}
