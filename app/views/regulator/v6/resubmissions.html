@@ -1,0 +1,101 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Resubmissions (was Updated data, version 5's
+  Changes). Address: /regulator/pom-submissions/v6/batteryback/2026/3/resubmissions
+
+  Two tables (agreed 18 December):
+  - Submissions for this quarter: each submission's date, who sent it and its
+    status, newest first. The versions people think in, without calling them
+    versions. View submission opens an older one as itself
+  - Members whose figures changed (Phil's point: only the members whose data
+    changed), so anything that looks odd stands out. View figures goes to the
+    member's page, where Resubmitted figures shows what changed. No "Figures
+    updated" (Mak: misleading)
+  Never hidden: an original submission says nothing has been resubmitted
+
+  The words: app/content/regulator/v6/resubmissions.md
+#}
+
+{% set wordsFile = "regulator/v6/resubmissions" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = words.heading + ", " + s.yearQuarterFull + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% set small = "govuk-!-font-size-16" %}
+
+{% set sentRows = [] %}
+{% for x in sent %}
+  {% set linkHtml = words.viewing if x.current else '<a href="' + x.href + '" class="govuk-link">' + (words.viewSubmission | escape) + '<span class="govuk-visually-hidden"> (' + x.submittedText + ')</span></a>' %}
+  {% set sentRows = (sentRows.push([
+    { text: x.submittedText, classes: small },
+    { text: x.by, classes: small },
+    { html: '<strong class="govuk-tag govuk-!-font-size-16 ' + x.statusClasses + '">' + x.status + '</strong>', classes: small },
+    { html: linkHtml, classes: small + " govuk-!-text-align-right app-table-cell--nowrap" }
+  ]), sentRows) %}
+{% endfor %}
+
+{% set changedRows = [] %}
+{% for c in changed %}
+  {% set changedRows = (changedRows.push([
+    { text: c.member, classes: small + " app-table-cell--wrap" },
+    { text: c.dateText, classes: small },
+    { text: c.by, classes: small },
+    { html: '<a href="' + c.href + '" class="govuk-link">' + (words.viewFigures | escape) + '<span class="govuk-visually-hidden"> ' + (words.forText | escape) + ' ' + (c.member | escape) + ', ' + c.dateText + '</span></a>', classes: small + " govuk-!-text-align-right app-table-cell--nowrap" }
+  ]), changedRows) %}
+{% endfor %}
+
+{% block content %}
+{% include "regulator/v6/_submission-header.html" %}
+
+<h2 class="govuk-heading-m">{{ words.heading }}</h2>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if sent.length < 2 %}
+      <p class="govuk-body">{{ words.nothingResubmitted }}</p>
+    {% else %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.sentCaption }}">
+        {{ govukTable({
+          caption: words.sentCaption,
+          captionClasses: "govuk-table__caption--s",
+          head: [
+            { text: words.submittedColumn, classes: small },
+            { text: words.byColumn, classes: small },
+            { text: words.statusColumn, classes: small },
+            { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
+          ],
+          rows: sentRows
+        }) }}
+      </div>
+      {% if changedRows.length %}
+        <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.changedCaption }}">
+          {{ govukTable({
+            caption: words.changedCaption,
+            captionClasses: "govuk-table__caption--s",
+            head: [
+              { text: words.memberColumn, classes: small + " app-table-cell--wrap" },
+              { text: words.resubmittedColumn, classes: small },
+              { text: words.resubmittedByColumn, classes: small },
+              { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
+            ],
+            rows: changedRows
+          }) }}
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% include "regulator/v6/_continue.html" %}
+  </div>
+</div>
+{% endblock %}

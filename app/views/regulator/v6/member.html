@@ -1,0 +1,289 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): figures for one member, a copy of version 5's
+  member page. Address: /regulator/pom-submissions/v6/batteryback/2026/3/members/BPRN101037
+
+  What changed from version 5 (agreed 16 and 18 December):
+  - The heading says what the page is: "Figures for Northpower Batteries
+    Ltd", matching View figures, the link from Warnings and Members (Mak)
+  - Download member history (CSV), level with the heading: every quarter we
+    hold for this member. Not built yet
+  - A short intro, and the member's details behind View member details (not
+    designed yet: it may belong with the scheme home page, later)
+  - Compare quarters or Compare years, with GOV UK tabs, each with its own
+    plain GET form (radios with a conditional reveal are only for simple
+    questions, and these have 4 selects). Quarter and year are separate
+    selects, so the lists stay short. Opens on the submission's quarter,
+    compared with the one before, so the page is never blank
+  - Three tables, all built the same way, each with a caption: the figures,
+    this quarter's warnings, and its resubmitted figures. The warnings and
+    resubmitted figures follow the quarter you choose. Compare years has none
+  - Compare years: the year so far against another, then the year by quarter
+  - "Ask the scheme a question about this member" (was "Raise a query"), with
+    a hint saying where it goes. Ticking it reveals a box for the question,
+    on this page (Marie, 18 December): the question is about these figures,
+    so they stay on screen while you write it. It's a single field, so a
+    conditional reveal is fine (GOV UK checkboxes guidance), and without
+    JavaScript the box just shows. One question per member, not one per
+    warning. Make a decision and Review other members both save it
+
+  The words: app/content/regulator/v6/member.md
+#}
+
+{% set wordsFile = "regulator/v6/member" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = ("Error: " if errorList.length else "") + words.headingStart + " " + member.name + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+{% set small = "govuk-!-font-size-16" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{# The change between two figures, in words: "Up 0.500 (42%)", "No change" #}
+{% macro changeText(f, words) -%}
+  {%- if f.diff == 0 -%}{{ words.noChange }}
+  {%- elif f.before == 0 -%}{{ words.newThisQuarter }}
+  {%- elif f.now == 0 -%}{{ words.noneThisQuarter }}
+  {%- elif f.diff > 0 -%}{{ words.up }} {{ f.diffText }}{% if f.percent != null %} ({{ f.percent }}%){% endif %}
+  {%- else -%}{{ words.down }} {{ f.diffText }}{% if f.percent != null %} ({{ f.percent }}%){% endif %}
+  {%- endif -%}
+{%- endmacro %}
+
+{# Quarters: the figures #}
+{% set figureRows = [] %}
+{% for r in table.rows %}
+  {% set figureRows = (figureRows.push([
+    { text: r.chemistry, classes: small },
+    { text: r.nowText + (" " + words.estimate if table.nowEstimated and r.chemistry == "Other" else ""), format: "numeric", classes: small },
+    { text: r.beforeText, format: "numeric", classes: small },
+    { text: changeText(r, words), format: "numeric", classes: small }
+  ]), figureRows) %}
+{% endfor %}
+{% set figureRows = (figureRows.push([
+  { html: "<strong>" + words.total + "</strong>", classes: small },
+  { html: "<strong>" + table.total.nowText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + table.total.beforeText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + changeText(table.total, words) + "</strong>", format: "numeric", classes: small }
+]), figureRows) %}
+
+{% set warningRows = [] %}
+{% for w in warnings %}
+  {% set warningRows = (warningRows.push([
+    { text: w.chemistry, classes: small },
+    { text: w.type + ": " + w.found, classes: small + " app-table-cell--wrap" },
+    { text: w.reason, classes: small + " app-table-cell--wrap" }
+  ]), warningRows) %}
+{% endfor %}
+
+{% set resubmittedRows = [] %}
+{% for c in resubmitted %}
+  {% set resubmittedRows = (resubmittedRows.push([
+    { text: c.chemistry, classes: small },
+    { text: c.dateText, classes: small },
+    { text: c.beforeText, format: "numeric", classes: small },
+    { text: c.afterText, format: "numeric", classes: small },
+    { text: c.by, classes: small }
+  ]), resubmittedRows) %}
+{% endfor %}
+
+{# Years #}
+{% set yearRows = [] %}
+{% for r in years.rows %}
+  {% set yearRows = (yearRows.push([
+    { text: r.chemistry, classes: small },
+    { text: r.aText, format: "numeric", classes: small },
+    { text: r.bText, format: "numeric", classes: small },
+    { text: (words.noChange if r.diff == 0 else ((words.up if r.diff > 0 else words.down) + " " + r.diffText + ((" (" + r.percent + "%)") if r.percent != null else ""))), format: "numeric", classes: small }
+  ]), yearRows) %}
+{% endfor %}
+{% set t = years.total %}
+{% set yearRows = (yearRows.push([
+  { html: "<strong>" + words.total + "</strong>", classes: small },
+  { html: "<strong>" + t.aText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + t.bText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + (words.noChange if t.diff == 0 else ((words.up if t.diff > 0 else words.down) + " " + t.diffText + ((" (" + t.percent + "%)") if t.percent != null else ""))) + "</strong>", format: "numeric", classes: small }
+]), yearRows) %}
+
+{% set byQuarterRows = [] %}
+{% for r in years.quarters %}
+  {% set cells = [{ text: r.chemistry, classes: small }] %}
+  {% for c in r.cells %}{% set cells = (cells.push({ text: c or words.notSubmitted, format: "numeric", classes: small }), cells) %}{% endfor %}
+  {% set cells = (cells.push({ text: r.totalText, format: "numeric", classes: small }), cells) %}
+  {% set byQuarterRows = (byQuarterRows.push(cells), byQuarterRows) %}
+{% endfor %}
+{% set cells = [{ html: "<strong>" + words.total + "</strong>", classes: small }] %}
+{% for c in years.quarterTotals %}{% set cells = (cells.push({ html: "<strong>" + (c or words.notSubmitted) + "</strong>", format: "numeric", classes: small }), cells) %}{% endfor %}
+{% set cells = (cells.push({ html: "<strong>" + years.grandTotal + "</strong>", format: "numeric", classes: small }), cells) %}
+{% set byQuarterRows = (byQuarterRows.push(cells), byQuarterRows) %}
+
+{% block content %}
+{% set quartersPanel %}
+<form method="get" action="{{ formAction }}#compare-quarters" novalidate>
+  <input type="hidden" name="from" value="{{ from }}">
+  <div class="app-filters">
+    {{ govukSelect({ id: "showQuarter", name: "showQuarter", label: { text: words.quarterLabel, classes: "govuk-label--s" }, items: quarterForm.quarterItems }) }}
+    {{ govukSelect({ id: "showYear", name: "showYear", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "app-select--year", items: quarterForm.yearItems }) }}
+    {{ govukSelect({ id: "compareQuarter", name: "compareQuarter", label: { text: words.comparedWithQuarter, classes: "govuk-label--s" }, items: quarterForm.compareQuarterItems, errorMessage: err.compareQuarter }) }}
+    {{ govukSelect({ id: "compareYear", name: "compareYear", label: { html: (words.yearLabel | escape) + '<span class="govuk-visually-hidden"> ' + (words.yearToCompare | escape) + '</span>', classes: "govuk-label--s" }, classes: "app-select--year", items: quarterForm.compareYearItems }) }}
+    <div class="govuk-button-group">{{ govukButton({ text: words.showButton, classes: "govuk-button--secondary" }) }}</div>
+  </div>
+</form>
+
+{% if not same %}
+<div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.figuresCaption }}">
+  {{ govukTable({
+    caption: showName + " " + words.comparedWith + " " + compareName + ", " + words.inTonnes,
+    captionClasses: "govuk-table__caption--s",
+    head: [
+      { text: words.chemistryColumn, classes: small },
+      { text: showShort, format: "numeric", classes: small },
+      { text: compareShort, format: "numeric", classes: small },
+      { text: words.changeColumn, format: "numeric", classes: small }
+    ],
+    rows: figureRows
+  }) }}
+</div>
+{% endif %}
+
+{% if warningRows.length %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.warningsFor }} {{ showName }}">
+    {{ govukTable({
+      caption: words.warningsFor + " " + showName,
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: words.chemistryColumn, classes: small },
+        { text: words.warningColumn, classes: small },
+        { text: words.noteColumn, classes: small }
+      ],
+      rows: warningRows
+    }) }}
+  </div>
+{% endif %}
+
+{% if resubmittedRows.length %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.resubmittedFor }} {{ showName }}">
+    {{ govukTable({
+      caption: words.resubmittedFor + " " + showName,
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: words.chemistryColumn, classes: small },
+        { text: words.dateColumn, classes: small },
+        { text: words.previousColumn, format: "numeric", classes: small },
+        { text: words.newColumn, format: "numeric", classes: small },
+        { text: words.resubmittedByColumn, classes: small }
+      ],
+      rows: resubmittedRows
+    }) }}
+  </div>
+{% endif %}
+{% endset %}
+
+{% set yearsPanel %}
+<form method="get" action="{{ formAction }}#compare-years" novalidate>
+  <input type="hidden" name="view" value="years">
+  <input type="hidden" name="from" value="{{ from }}">
+  <div class="app-filters">
+    {{ govukSelect({ id: "year", name: "year", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "app-select--year", items: yearForm.yearItems }) }}
+    {{ govukSelect({ id: "compareTo", name: "compareTo", label: { text: words.comparedWithYear, classes: "govuk-label--s" }, classes: "app-select--year", items: yearForm.compareItems }) }}
+    <div class="govuk-button-group">{{ govukButton({ text: words.showButton, classes: "govuk-button--secondary" }) }}</div>
+  </div>
+</form>
+
+<div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.yearsCaption }}">
+  {{ govukTable({
+    caption: years.a + (" " + words.soFar if not years.aComplete else "") + " " + words.comparedWith + " " + years.b + ", " + words.inTonnes,
+    captionClasses: "govuk-table__caption--s",
+    head: [
+      { text: words.chemistryColumn, classes: small },
+      { text: years.a + (" " + words.soFar if not years.aComplete else ""), format: "numeric", classes: small },
+      { text: years.b, format: "numeric", classes: small },
+      { text: words.changeColumn, format: "numeric", classes: small }
+    ],
+    rows: yearRows
+  }) }}
+</div>
+
+<div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ years.a }} {{ words.byQuarter }}">
+  {{ govukTable({
+    caption: years.a + " " + words.byQuarter + ", " + words.inTonnes,
+    captionClasses: "govuk-table__caption--s",
+    head: [
+      { text: words.chemistryColumn, classes: small },
+      { text: "Jan to Mar", format: "numeric", classes: small },
+      { text: "Apr to Jun", format: "numeric", classes: small },
+      { text: "Jul to Sep", format: "numeric", classes: small },
+      { text: "Oct to Dec", format: "numeric", classes: small },
+      { text: words.total, format: "numeric", classes: small }
+    ],
+    rows: byQuarterRows
+  }) }}
+</div>
+{% endset %}
+
+{% if errorList.length %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+  </div>
+</div>
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <span class="govuk-caption-l">{{ s.scheme }}, {{ s.yearQuarterFull }} {{ words.submission }}</span>
+    <div class="app-heading-row">
+      <h1 class="govuk-heading-l">{{ words.headingStart }} {{ member.name }}</h1>
+      {{ govukButton({ text: words.historyButton, href: historyHref, classes: "govuk-button--secondary" }) }}
+    </div>
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <p class="govuk-body">{{ words.intro }} <a href="/regulator/not-built?back={{ formAction | urlencode }}" class="govuk-link">{{ words.memberDetailsLink }}</a>.</p>
+  </div>
+</div>
+
+{{ govukTabs({
+  items: [
+    { label: words.compareQuarters, id: "compare-quarters", panel: { html: quartersPanel } },
+    { label: words.compareYears, id: "compare-years", panel: { html: yearsPanel } }
+  ]
+}) }}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% set questionHtml %}
+      {{ govukCharacterCount({
+        name: "question",
+        id: "question",
+        maxlength: 1000,
+        rows: 4,
+        label: { text: words.questionLabel, classes: "govuk-label--s" },
+        value: question,
+        errorMessage: err.question
+      }) }}
+    {% endset %}
+    <form method="post" action="{{ askAction }}" novalidate>
+      <input type="hidden" name="from" value="{{ from }}">
+      {{ govukCheckboxes({
+        name: "ask",
+        idPrefix: "ask",
+        items: [{ value: "yes", text: words.askLabel, hint: { text: words.askHint }, checked: asked, conditional: { html: questionHtml } }]
+      }) }}
+      <div class="govuk-button-group">
+        {% if from == "check" %}
+          {{ govukButton({ text: words.backToCheckButton, name: "next", value: "check" }) }}
+        {% else %}
+          {{ govukButton({ text: words.decisionButton, name: "next", value: "decision" }) }}
+          {{ govukButton({ text: words.otherMembersButton, name: "next", value: "members", classes: "govuk-button--secondary" }) }}
+        {% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

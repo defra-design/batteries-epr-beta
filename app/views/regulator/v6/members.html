@@ -1,0 +1,115 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Members, a copy of version 5's.
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/members
+
+  For finding your way to a member, not for comparing (Jason, 16 December):
+  to spot oddities across everything, regulators download the CSV.
+
+  What changed from version 5 (agreed 16 and 18 December):
+  - No "Largest change" column, and no line about it
+  - Columns: Member, BPRN, Warnings, Total tonnage, and View figures
+  - Search by name or BPRN. One plain form (GET), so it works without
+    JavaScript. No Warnings filter (Marie, 18 December): there won't be
+    many warnings, and sorting by the Warnings column brings them to the top
+  - Two warnings go on separate lines in the cell
+  - Sortable on the server, A to Z by member to start (Marie, 18 December),
+    30 a page: ?sort=member[asc]&page=2
+
+  The words: app/content/regulator/v6/members.md
+#}
+
+{% set wordsFile = "regulator/v6/members" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = words.heading + ", " + s.yearQuarterFull + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% set small = "govuk-!-font-size-16" %}
+
+{#
+  A column header you can sort by: a link that sorts the whole list on the
+  server, the same markup as Defra Internal Frontend's sorting column header
+  and version 5. Pressing it again turns the order round
+#}
+{% macro sortHeader(column, label, defaultDirection, sort) -%}
+  {%- set isSorted = sort.column == column -%}
+  {%- set next = ('desc' if sort.direction == 'asc' else 'asc') if isSorted else defaultDirection -%}
+  <a class="govuk-link govuk-link--no-visited-state app-sort-header" href="{{ sort.baseUrl }}&amp;sort={{ column }}[{{ next }}]">{{ label }}<svg width="22" height="22" focusable="false" aria-hidden="true" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+  {%- if isSorted and sort.direction == 'asc' -%}<path d="M6.5625 15.5L11 6.63125L15.4375 15.5H6.5625Z" fill="currentColor"></path>
+  {%- elif isSorted -%}<path d="M15.4375 7L11 15.8687L6.5625 7L15.4375 7Z" fill="currentColor"></path>
+  {%- else -%}<path d="M8.1875 9.5L10.9609 3.95703L13.7344 9.5H8.1875Z" fill="currentColor"></path><path d="M13.7344 12.0781L10.9609 17.6211L8.1875 12.0781H13.7344Z" fill="currentColor"></path>
+  {%- endif -%}</svg></a>
+{%- endmacro %}
+{% macro ariaSort(column, sort) -%}{{ (sort.direction + 'ending') if sort.column == column else 'none' }}{%- endmacro %}
+
+{% set rows = [] %}
+{% for m in members %}
+  {% set typesHtml %}{% for t in m.types %}<span class="govuk-!-display-block">{{ t }}</span>{% endfor %}{% endset %}
+  {% set rows = (rows.push([
+    { text: m.name, classes: small + " app-table-cell--wrap" },
+    { text: m.bprn, classes: small },
+    { html: typesHtml, classes: small },
+    { text: m.totalText, format: "numeric", classes: small },
+    { html: '<a href="' + m.href + '" class="govuk-link">' + (words.viewFiguresLink | escape) + '<span class="govuk-visually-hidden"> ' + (words.viewFiguresFor | escape) + ' ' + (m.name | escape) + '</span></a>', classes: small + " govuk-!-text-align-right app-table-cell--nowrap" }
+  ]), rows) %}
+{% endfor %}
+
+{% block content %}
+{% include "regulator/v6/_submission-header.html" %}
+
+<div class="app-heading-row">
+  <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+  {{ govukButton({ text: words.downloadButton, href: downloadHref, classes: "govuk-button--secondary" }) }}
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    <form method="get" action="{{ formAction }}" novalidate>
+      <div class="app-filters">
+        {# Add-on: accessible autocomplete. data-app-suggestions is every member,
+           "Name (BPRN)", for the suggestions (see application.js). Without
+           JavaScript it's a plain search box #}
+        <input type="hidden" name="sort" value="{{ sort.text }}">
+        {{ govukInput({ id: "search", name: "search", value: filters.search, label: { text: words.searchLabel, classes: "govuk-label--s" }, classes: "govuk-!-width-full", formGroup: { classes: "govuk-!-width-one-half" }, spellcheck: false, autocomplete: "off", attributes: { "data-app-suggestions": suggestions | dump } }) }}
+        <div class="govuk-button-group">
+          {{ govukButton({ text: words.searchButton }) }}
+          {{ govukButton({ text: words.resetButton, href: formAction, classes: "govuk-button--secondary" }) }}
+        </div>
+      </div>
+    </form>
+
+    <p class="govuk-body">{{ words.showing }} {% if pagination %}{{ showingFrom }} {{ words.to }} {{ showingTo }}{% else %}{{ found }}{% endif %} {{ words.of }} {% if pagination %}{{ found }}{% else %}{{ total }}{% endif %} {{ words.membersWord }}.</p>
+
+    {% if members.length %}
+      <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.tableCaption }}">
+        {{ govukTable({
+          caption: words.tableCaption,
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { html: sortHeader("member", words.memberColumn, "asc", sort), attributes: { "aria-sort": ariaSort("member", sort) }, classes: small + " app-table-cell--wrap" },
+            { html: sortHeader("bprn", words.bprnColumn, "asc", sort), attributes: { "aria-sort": ariaSort("bprn", sort) }, classes: small },
+            { html: sortHeader("warnings", words.warningsColumn, "asc", sort), attributes: { "aria-sort": ariaSort("warnings", sort) }, classes: small },
+            { html: sortHeader("tonnage", words.tonnageColumn, "desc", sort), attributes: { "aria-sort": ariaSort("tonnage", sort) }, format: "numeric", classes: small },
+            { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
+          ],
+          rows: rows
+        }) }}
+      </div>
+      {% include "regulator/v6/_continue.html" %}
+      {% if pagination %}
+        {{ govukPagination({ items: pagination.items, previous: pagination.previous, next: pagination.next, landmarkLabel: words.paginationLabel }) }}
+      {% endif %}
+    {% else %}
+      <p class="govuk-body">{{ words.noMembers }}</p>
+      {% include "regulator/v6/_continue.html" %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

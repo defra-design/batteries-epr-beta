@@ -1,0 +1,132 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 7, HAPPY PATH (18 December 2026): one member's figures.
+  Ticket: EB-593. In iteration, not ready for development yet.
+  Address: /regulator/pom-submissions/v7/batteryback/2026/3/members/BPRN101037
+
+  Version 6's page, stripped back to the ticket: nothing added.
+  - "Figures for" the member, the intro and "view member details" (not
+    designed yet), as version 6. EB-593 asks for the member's details on
+    the page: flagged for Mak
+  - Compare 2 quarters, opening on the submission's quarter compared with
+    the one before. The same quarter twice is an error, as version 6
+  - The resubmitted figures for the quarter, if there are any
+  - Taken out: Compare years and Download member history (not in the
+    tickets), warnings, and asking the scheme a question and Make a decision
+    (case management)
+
+  The words: app/content/regulator/v7/member.md
+#}
+
+{% set wordsFile = "regulator/v7/member" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = ("Error: " if errorList.length else "") + words.headingStart + " " + member.name + ", " + s.scheme + " (version 7)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+{% set small = "govuk-!-font-size-16" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{# The change between two figures, in words: "Up 0.500 (42%)", "No change" #}
+{% macro changeText(f, words) -%}
+  {%- if f.diff == 0 -%}{{ words.noChange }}
+  {%- elif f.before == 0 -%}{{ words.newThisQuarter }}
+  {%- elif f.now == 0 -%}{{ words.noneThisQuarter }}
+  {%- elif f.diff > 0 -%}{{ words.up }} {{ f.diffText }}{% if f.percent != null %} ({{ f.percent }}%){% endif %}
+  {%- else -%}{{ words.down }} {{ f.diffText }}{% if f.percent != null %} ({{ f.percent }}%){% endif %}
+  {%- endif -%}
+{%- endmacro %}
+
+{# Quarters: the figures #}
+{% set figureRows = [] %}
+{% for r in table.rows %}
+  {% set figureRows = (figureRows.push([
+    { text: r.chemistry, classes: small },
+    { text: r.nowText + (" " + words.estimate if table.nowEstimated and r.chemistry == "Other" else ""), format: "numeric", classes: small },
+    { text: r.beforeText, format: "numeric", classes: small },
+    { text: changeText(r, words), format: "numeric", classes: small }
+  ]), figureRows) %}
+{% endfor %}
+{% set figureRows = (figureRows.push([
+  { html: "<strong>" + words.total + "</strong>", classes: small },
+  { html: "<strong>" + table.total.nowText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + table.total.beforeText + "</strong>", format: "numeric", classes: small },
+  { html: "<strong>" + changeText(table.total, words) + "</strong>", format: "numeric", classes: small }
+]), figureRows) %}
+
+{% set resubmittedRows = [] %}
+{% for c in resubmitted %}
+  {% set resubmittedRows = (resubmittedRows.push([
+    { text: c.chemistry, classes: small },
+    { text: c.dateText, classes: small },
+    { text: c.beforeText, format: "numeric", classes: small },
+    { text: c.afterText, format: "numeric", classes: small },
+    { text: c.by, classes: small }
+  ]), resubmittedRows) %}
+{% endfor %}
+
+{% block content %}
+{% if errorList.length %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+  </div>
+</div>
+{% endif %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ s.scheme }}, {{ s.yearQuarterFull }} {{ words.submission }}</span>
+    <h1 class="govuk-heading-l">{{ words.headingStart }} {{ member.name }}</h1>
+    <p class="govuk-body">{{ words.intro }} <a href="/regulator/not-built?back={{ formAction | urlencode }}" class="govuk-link">{{ words.memberDetailsLink }}</a>.</p>
+  </div>
+</div>
+
+<form method="get" action="{{ formAction }}" novalidate>
+  <input type="hidden" name="from" value="{{ from }}">
+  <div class="app-filters">
+    {{ govukSelect({ id: "showQuarter", name: "showQuarter", label: { text: words.quarterLabel, classes: "govuk-label--s" }, items: quarterForm.quarterItems }) }}
+    {{ govukSelect({ id: "showYear", name: "showYear", label: { text: words.yearLabel, classes: "govuk-label--s" }, classes: "app-select--year", items: quarterForm.yearItems }) }}
+    {{ govukSelect({ id: "compareQuarter", name: "compareQuarter", label: { text: words.comparedWithQuarter, classes: "govuk-label--s" }, items: quarterForm.compareQuarterItems, errorMessage: err.compareQuarter }) }}
+    {{ govukSelect({ id: "compareYear", name: "compareYear", label: { html: (words.yearLabel | escape) + '<span class="govuk-visually-hidden"> ' + (words.yearToCompare | escape) + '</span>', classes: "govuk-label--s" }, classes: "app-select--year", items: quarterForm.compareYearItems }) }}
+    <div class="govuk-button-group">{{ govukButton({ text: words.showButton, classes: "govuk-button--secondary" }) }}</div>
+  </div>
+</form>
+
+{% if not same %}
+<div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.figuresCaption }}">
+  {{ govukTable({
+    caption: showName + " " + words.comparedWith + " " + compareName + ", " + words.inTonnes,
+    captionClasses: "govuk-table__caption--s",
+    head: [
+      { text: words.chemistryColumn, classes: small },
+      { text: showShort, format: "numeric", classes: small },
+      { text: compareShort, format: "numeric", classes: small },
+      { text: words.changeColumn, format: "numeric", classes: small }
+    ],
+    rows: figureRows
+  }) }}
+</div>
+{% endif %}
+
+{% if resubmittedRows.length %}
+  <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.resubmittedFor }} {{ showName }}">
+    {{ govukTable({
+      caption: words.resubmittedFor + " " + showName,
+      captionClasses: "govuk-table__caption--s",
+      head: [
+        { text: words.chemistryColumn, classes: small },
+        { text: words.dateColumn, classes: small },
+        { text: words.previousColumn, format: "numeric", classes: small },
+        { text: words.newColumn, format: "numeric", classes: small },
+        { text: words.resubmittedByColumn, classes: small }
+      ],
+      rows: resubmittedRows
+    }) }}
+  </div>
+{% endif %}
+{% endblock %}

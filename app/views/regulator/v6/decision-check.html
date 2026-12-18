@@ -1,0 +1,81 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Check before you send (agreed 18 December).
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/decision/check
+
+  The GOV UK check answers pattern, once, at the end, for every decision:
+  - Your decision, and what goes with it, each with Change
+  - Questions to the scheme: one card per member (one question per member,
+    not per warning), with its warnings, Change and Remove, and Add a
+    question about another member. They go with any decision: accept, query
+    or reject (P2 wasn't sure her queries went with a return)
+  - One button: Send
+
+  The routes: app/routes/v6-decision.js
+  The words: app/content/regulator/v6/decision-check.md
+#}
+
+{% set words = content("regulator/v6/decision-check") %}
+{% set s = submission %}
+{% set a = answers %}
+{% set pageName = words.heading + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% block content %}
+{% set decisionText = { accept: words.accept, query: words.query, reject: words.reject }[a.decision] %}
+{% set rows = [{ key: { text: words.decision }, value: { text: decisionText }, actions: { items: [{ href: decisionHref, text: words.change, visuallyHiddenText: words.decision | lower }] } }] %}
+{% if a.decision != "accept" %}
+  {% set rows = (rows.push({ key: { text: words.message }, value: { text: a.message or words.notGiven }, actions: { items: [{ href: choiceHref, text: words.change, visuallyHiddenText: words.message | lower }] } }), rows) %}
+{% endif %}
+{% if a.decision == "query" %}
+  {% set rows = (rows.push({ key: { text: words.replyBy }, value: { text: respondByLong }, actions: { items: [{ href: choiceHref, text: words.change, visuallyHiddenText: words.replyBy | lower }] } }), rows) %}
+{% endif %}
+{% if a.decision != "accept" %}
+  {% set rows = (rows.push({ key: { text: words.file }, value: { text: a.file or words.notGiven }, actions: { items: [{ href: choiceHref, text: words.change, visuallyHiddenText: words.file | lower }] } }), rows) %}
+{% endif %}
+{% set rows = (rows.push({ key: { text: words.note }, value: { html: ((a.note | escape) + '<br><span class="govuk-hint govuk-!-margin-bottom-0">' + words.onlyRegulators + '</span>') if a.note else words.notGiven }, actions: { items: [{ href: choiceHref, text: words.change, visuallyHiddenText: words.note | lower }] } }), rows) %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ s.scheme }}, {{ s.yearQuarterFull }} {{ words.submission }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+
+    <h2 class="govuk-heading-m">{{ words.decisionHeading }}</h2>
+    {{ govukSummaryList({ rows: rows }) }}
+
+    <h2 class="govuk-heading-m">{{ words.questionsHeading }} ({{ questions.length }})</h2>
+    {% if questions.length %}
+      <p class="govuk-body">{{ words.questionsGo }}</p>
+      {% for q in questions %}
+        {% set warningText = [] %}
+        {% for w in q.warnings %}{% set warningText = (warningText.push(w.type), warningText) %}{% endfor %}
+        {{ govukSummaryList({
+          card: {
+            title: { text: q.name },
+            actions: { items: [
+              { href: q.changeHref, text: words.change, visuallyHiddenText: words.questionAbout },
+              { href: q.removeHref, text: words.remove, visuallyHiddenText: words.questionAbout }
+            ] }
+          },
+          rows: [
+            { key: { text: words.warning if q.warnings | length == 1 else words.warnings }, value: { text: warningText | join(", ") or words.notGiven } },
+            { key: { text: words.yourQuestion }, value: { text: q.question } }
+          ]
+        }) }}
+      {% endfor %}
+    {% else %}
+      <p class="govuk-body">{{ words.noQuestions }}</p>
+    {% endif %}
+    <p class="govuk-body"><a href="{{ addHref }}" class="govuk-link">{{ words.addQuestion }}</a></p>
+
+    <form method="post" action="{{ formAction }}" novalidate>
+      {{ govukButton({ text: words.sendButton }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

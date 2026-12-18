@@ -13,7 +13,7 @@
     version:   1, 2, 3... An alternative to a version is the number and B, in quotes: "1B"
     title:     what the design is (a journey or a screen), short but clear on its own. It's the link
     href:      the page
-    status:    Ideation, Validation, Refinement, Ready for UR, Ready for dev, Test later or Discounted
+    status:    Ideation, Validation, Iteration, Ready for UR, Ready for dev, Test later or Discounted
     tickets:   the Jira tickets, for example ["EB-453"]. Leave it [] if not known yet
 #}
 
@@ -23,7 +23,7 @@
 {% set statusClasses = {
   "Ideation": "govuk-tag--teal",
   "Validation": "govuk-tag--yellow",
-  "Refinement": "govuk-tag--pink",
+  "Iteration": "govuk-tag--pink",
   "Ready for UR": "govuk-tag--blue",
   "Ready for dev": "govuk-tag--orange",
   "Test later": "govuk-tag--purple",
@@ -37,7 +37,7 @@
     date: "9 Dec 2026", version: "C",
     title: "Stripped back for EB-436: upload a quarter's file, check it and send it, with no errors, warnings or supporting documents",
     href: "/scheme/c/submissions",
-    status: "Refinement", tickets: ["EB-436"]
+    status: "Iteration", tickets: ["EB-436"]
   },
   {
     date: "7 Dec 2026", version: 2,

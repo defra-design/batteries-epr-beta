@@ -225,6 +225,17 @@ require('./routes/v4-decision')(router)
 require('./routes/v5')(router)
 require('./routes/v5-decision')(router)
 
+// Version 6 (18 December 2026): EB-594, the changes from the version 5
+// research (16 December session, page by page review on 18 December).
+// A copy of version 5. Pages: app/views/regulator/v6/, words: app/content/regulator/v6/
+require('./routes/v6')(router)
+require('./routes/v6-decision')(router)
+
+// Version 7, happy path (18 December 2026): version 6 stripped back to Mak's
+// happy path tickets (EB-433, EB-587, EB-588, EB-589, EB-590, EB-593). In
+// refinement. Pages: app/views/regulator/v7/, words: app/content/regulator/v7/
+require('./routes/v7')(router)
+
 // EB-327 (30 November 2026): choose a year and a scheme, then see its
 // indicative obligation (version 3, Jen's content).
 // In its own file: app/routes/indicative-obligation.js

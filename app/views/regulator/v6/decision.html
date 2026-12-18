@@ -1,0 +1,53 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Make a decision. Just the one question.
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/decision
+
+  - Accept, Query or Reject, in that order (Marie, 18 December). "Return" is
+    gone: Reject sends it back and the scheme resubmits
+  - If you've written questions about members: one plain line, no link and no
+    cards. They're played back once, on Check before you send, and they go
+    to the scheme whatever you decide
+  - Continue goes to the page for your choice, with only what goes with it
+    (agreed 18 December: Jen's content needs its own page, and GOV UK says
+    keep conditional reveals simple)
+
+  The routes: app/routes/v6-decision.js
+  The words: app/content/regulator/v6/decision.md
+#}
+
+{% set words = content("regulator/v6/decision") %}
+{% set s = submission %}
+{% set pageName = ("Error: " if errorList and errorList.length else "") + words.legend + " " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+    {% endif %}
+
+    <form method="post" action="{{ formAction }}" novalidate>
+      {{ govukRadios({
+        name: "decision",
+        idPrefix: "decision",
+        fieldset: { legend: { html: '<span class="govuk-caption-l">' + (s.scheme | escape) + ', ' + s.yearQuarterFull + ' ' + words.submission + '</span>' + words.legend, isPageHeading: true, classes: "govuk-fieldset__legend--l" } },
+        hint: { text: words.questionsStart + " " + count + " " + (words.member if count == 1 else words.members) + ". " + words.questionsEnd } if count else undefined,
+        errorMessage: err.decision,
+        items: [
+          { value: "accept", text: words.accept, checked: choice == "accept" },
+          { value: "query", text: words.query, hint: { text: words.queryHint }, checked: choice == "query" },
+          { value: "reject", text: words.reject, hint: { text: words.rejectHint }, checked: choice == "reject" }
+        ]
+      }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

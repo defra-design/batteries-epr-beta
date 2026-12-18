@@ -1,0 +1,37 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): the page for "accept" (agreed 18 December: a
+  page for each choice, with only what goes with it, from Jen's stickies).
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/decision/accept
+  Then Check before you send.
+
+  The routes: app/routes/v6-decision.js
+  The words: app/content/regulator/v6/decision-accept.md
+#}
+
+{% set words = content("regulator/v6/decision-accept") %}
+{% set s = submission %}
+{% set pageName = ("Error: " if errorList and errorList.length else "") + words.heading + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+    {% endif %}
+    <span class="govuk-caption-l">{{ s.scheme }}, {{ s.yearQuarterFull }} {{ words.submission }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    <form method="post" action="{{ formAction }}" novalidate>
+      {% set showMessage = false %}{% set showFile = false %}
+      {% include "regulator/v6/_decision-fields.html" %}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

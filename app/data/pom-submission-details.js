@@ -191,7 +191,7 @@ function submission (slug, year, quarter) {
   // direction is not to store them (Phil). File trails and earlier versions
   // belong to EB-366 (Mak). To confirm: whether supporting documents are kept
   const supportingDocuments = [
-    { name: 'supporting-information.pdf', type: 'PDF', size: '240 KB' }
+    { name: 'supporting-information.pdf', type: 'PDF', size: '240 KB', href: '/public/files/supporting-information.pdf' }
   ]
   return {
     ...row,

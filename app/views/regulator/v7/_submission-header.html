@@ -1,0 +1,31 @@
+{#
+  VERSION 7, HAPPY PATH (18 December 2026): the top of every page of a
+  submission. Included by details.html, members.html, resubmissions.html and
+  member.html.
+
+  - The scheme in the caption, then "July to September 2026 submission"
+  - The sub navigation (MOJ sub navigation): Submission details (where you
+    land), Members, Resubmissions. Warnings and Notes and questions aren't in
+    the happy path tickets (EB-433, EB-587, EB-589, EB-590), so they're not here
+
+  Needs from the route (submissionTabs in app/routes/v7.js): submission and tabs.
+  The words: app/content/regulator/v7/submission-header.md
+#}
+{% set hw = content("regulator/v7/submission-header") %}
+{% set hs = submission %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ hs.scheme }}</span>
+    <h1 class="govuk-heading-l">{{ hs.yearQuarterFull }} {{ hw.heading }}</h1>
+  </div>
+</div>
+
+{{ mojSubNavigation({
+  label: hw.subNavigationLabel,
+  items: [
+    { text: hw.submissionDetails, href: tabs.details, active: tabs.current == "details" },
+    { text: hw.members, href: tabs.members, active: tabs.current == "members" },
+    { text: hw.resubmissions, href: tabs.resubmissions, active: tabs.current == "resubmissions" }
+  ]
+}) }}

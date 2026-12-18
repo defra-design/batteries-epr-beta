@@ -1,0 +1,88 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Warnings (was Flags in version 5).
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/warnings
+
+  What changed from version 5 (agreed 16 and 18 December):
+  - "Flags" is "Warnings", the same word as on the scheme side
+  - 3 types: Variance, Irregularity and Estimate. An estimate isn't an
+    irregularity any more. No explanation of the types on the page: nobody
+    in research asked for one. Jen is writing hint text for Estimate
+  - Download submission data (CSV) stays here, beside the warnings (UN-040)
+  - View figures: the same words as on Members, to the top of the member's
+    page, where the warning sits with the figures
+  - The scheme's files are here too, from the sticky (UN-040, partly met)
+
+  The warnings: app/content/regulator/v6/warnings.md (dummy data).
+  The words: app/content/regulator/v6/warnings-page.md
+#}
+
+{% set wordsFile = "regulator/v6/warnings-page" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = words.heading + ", " + s.yearQuarterFull + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% set small = "govuk-!-font-size-16" %}
+{% set tableRows = [] %}
+{% for w in rows %}
+  {% set linkHtml = ('<a href="' + w.figuresHref + '" class="govuk-link">' + (words.viewLink | escape) + '<span class="govuk-visually-hidden"> ' + (words.forText | escape) + ' ' + (w.member | escape) + '</span></a>') if w.figuresHref else "" %}
+  {% set tableRows = (tableRows.push([
+    { text: w.member, classes: small + " app-table-cell--wrap" },
+    { html: '<strong>' + (w.type | escape) + '</strong><br>' + (w.chemistry | escape) + ': ' + (w.found | escape), classes: small + " app-table-cell--wrap" },
+    { text: w.reason, classes: small + " app-table-cell--wrap" },
+    { html: linkHtml, classes: small + " govuk-!-text-align-right app-table-cell--nowrap" }
+  ]), tableRows) %}
+{% endfor %}
+
+{% block content %}
+{% include "regulator/v6/_submission-header.html" %}
+
+<div class="app-heading-row">
+  <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+  {{ govukButton({ text: words.downloadButton, href: downloadHref, classes: "govuk-button--secondary" }) }}
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+    {% if tableRows.length %}
+      <p class="govuk-body">{{ words.introStart }} {{ tableRows.length }} {{ words.introEnd }}</p>
+      <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.heading }}">
+        {{ govukTable({
+          caption: words.heading,
+          captionClasses: "govuk-visually-hidden",
+          head: [
+            { text: words.memberColumn, classes: small + " app-table-cell--wrap" },
+            { text: words.warningColumn, classes: small + " app-table-cell--wrap" },
+            { text: words.noteColumn, classes: small + " app-table-cell--wrap" },
+            { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
+          ],
+          rows: tableRows
+        }) }}
+      </div>
+    {% else %}
+      <p class="govuk-body">{{ words.noWarnings }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if s.supportingDocuments.length %}
+      <h2 class="govuk-heading-m">{{ words.filesHeading }}</h2>
+      <ul class="govuk-list">
+        {% for doc in s.supportingDocuments %}
+          <li><a href="{{ doc.href }}" class="govuk-link" download>{{ doc.name }}</a> ({{ doc.type }}, {{ doc.size }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% include "regulator/v6/_continue.html" %}
+  </div>
+</div>
+{% endblock %}

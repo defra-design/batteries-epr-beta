@@ -1,0 +1,51 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): the page for "query" (agreed 18 December: a
+  page for each choice, with only what goes with it, from Jen's stickies).
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/decision/query
+  Then Check before you send.
+
+  The routes: app/routes/v6-decision.js
+  The words: app/content/regulator/v6/decision-query.md
+#}
+
+{% set words = content("regulator/v6/decision-query") %}
+{% set s = submission %}
+{% set pageName = ("Error: " if errorList and errorList.length else "") + words.heading + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: words.errorSummaryTitle, errorList: errorList }) }}
+    {% endif %}
+    <span class="govuk-caption-l">{{ s.scheme }}, {{ s.yearQuarterFull }} {{ words.submission }}</span>
+    <h1 class="govuk-heading-l">{{ words.heading }}</h1>
+    <form method="post" action="{{ formAction }}" novalidate>
+      {% set showMessage = true %}{% set showFile = true %}
+      {{ govukCharacterCount({ id: "message", name: "message", value: answers.message, maxlength: 1000, label: { text: words.messageLabel, classes: "govuk-label--s" }, hint: { text: words.messageHint } }) }}
+      {{ govukDateInput({
+        id: "respondBy",
+        namePrefix: "respondBy",
+        fieldset: { legend: { text: words.respondByLegend, classes: "govuk-fieldset__legend--s" } },
+        hint: { text: words.respondByHint },
+        errorMessage: err.respondBy,
+        items: [
+          { name: "day", label: words.day, value: answers.respondByDay, classes: "govuk-input--width-2" + (" govuk-input--error" if err.respondBy else "") },
+          { name: "month", label: words.month, value: answers.respondByMonth, classes: "govuk-input--width-2" + (" govuk-input--error" if err.respondBy else "") },
+          { name: "year", label: words.year, value: answers.respondByYear, classes: "govuk-input--width-4" + (" govuk-input--error" if err.respondBy else "") }
+        ]
+      }) }}
+      {{ govukFileUpload({ id: "file", name: "file", label: { text: words.fileLabel, classes: "govuk-label--s" } }) }}
+      {{ govukCharacterCount({ id: "note", name: "note", value: answers.note, maxlength: 1000, label: { text: words.noteLabel, classes: "govuk-label--s" }, hint: { text: words.noteHint } }) }}
+      {{ govukButton({ text: words.continueButton }) }}
+    </form>
+  </div>
+</div>
+{% endblock %}

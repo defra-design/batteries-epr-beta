@@ -1,0 +1,35 @@
+{#
+  VERSION 6 (18 December 2026): the top of every page of a submission.
+  Included by details.html, warnings.html, members.html, resubmissions.html,
+  notes-and-questions.html and member.html.
+
+  - The scheme in the caption, then "July to September 2026 submission"
+  - The sub navigation (MOJ sub navigation), in this order (agreed 16 and 18
+    December): Submission details (where you land), Warnings (with how many),
+    Members, Resubmissions, Notes and questions (with how many). Scheme
+    details is gone: it belongs on a scheme home page, later. Tabs are never
+    hidden: a page with nothing on it says so (Marie, 18 December)
+
+  Needs from the route (submissionTabs in app/routes/v6.js): submission and tabs.
+  The words: app/content/regulator/v6/submission-header.md
+#}
+{% set hw = content("regulator/v6/submission-header") %}
+{% set hs = submission %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <span class="govuk-caption-l">{{ hs.scheme }}</span>
+    <h1 class="govuk-heading-l">{{ hs.yearQuarterFull }} {{ hw.heading }}</h1>
+  </div>
+</div>
+
+{{ mojSubNavigation({
+  label: hw.subNavigationLabel,
+  items: [
+    { text: hw.submissionDetails, href: tabs.details, active: tabs.current == "details" },
+    { text: hw.warnings + " (" + hs.warnings.length + ")", href: tabs.warnings, active: tabs.current == "warnings" },
+    { text: hw.members, href: tabs.members, active: tabs.current == "members" },
+    { text: hw.resubmissions, href: tabs.resubmissions, active: tabs.current == "resubmissions" },
+    { text: hw.notes + " (" + tabs.notesCount + ")", href: tabs.notes, active: tabs.current == "notes" }
+  ]
+}) }}

@@ -1,0 +1,86 @@
+{
+  "title": "Version 7 of the regulator placed on the market journey: the happy path",
+  "type": "change",
+  "date": "2026-12-18",
+  "why": "Version 7 is the happy path: version 6, the full version agreed from research, stripped back to Mak's happy path tickets, so the team can see what gets built first. Nothing is added that version 6 doesn't have. Where a ticket asks for something different from what we agreed for version 6, version 7 follows version 6 and the ticket is flagged for Mak to update. It's in iteration, not ready for development yet.\n\n**Tickets**\n\n- EB-433: the submissions list\n- EB-589: Submission details, and EB-588: Download submission data (CSV)\n- EB-587: Members\n- EB-590: Resubmissions (the ticket calls it Updated data)\n- EB-593: a member's figures\n\n**What's taken out of version 6**\n\n- Warnings, Notes and questions, and Make a decision, with everything after it\n- Who's reviewing a submission, and the new statuses to try (Started, Queried, Response received)\n- Uploaded files, Compare years and Download member history\n\n**What's the same as version 6**\n\n- The list has a row per submission, newest first, and no days since submitted\n- Submission details: status, original or resubmission, first and last submitted, who submitted it, and the total. Download submission data (CSV)\n- Members: member, BPRN and total tonnage, search by name or BPRN with suggestions, 30 a page\n- Resubmissions: every submission for the quarter, and the members whose figures changed\n- A member's figures: compare 2 quarters, with an error if you choose the same quarter twice, and the resubmitted figures\n\nWords are version 6's, drafts for content design to review.",
+  "pages": [
+    {
+      "label": "Version 7, the submissions list",
+      "url": "/regulator/pom-submissions/v7"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submissions list, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--list-1020-pixels.png"
+    },
+    {
+      "label": "Submissions list, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--list-320-pixels.png"
+    },
+    {
+      "label": "Submission details, where you land, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--submission-details-1020-pixels.png"
+    },
+    {
+      "label": "Submission details, where you land, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--submission-details-320-pixels.png"
+    },
+    {
+      "label": "An older submission, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--older-submission-1020-pixels.png"
+    },
+    {
+      "label": "An older submission, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--older-submission-320-pixels.png"
+    },
+    {
+      "label": "Members, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--members-1020-pixels.png"
+    },
+    {
+      "label": "Members, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--members-320-pixels.png"
+    },
+    {
+      "label": "Members, search suggestions after typing “acor”, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--members-suggestions-1020-pixels.png"
+    },
+    {
+      "label": "Members, search suggestions, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--members-suggestions-320-pixels.png"
+    },
+    {
+      "label": "Resubmissions, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--resubmissions-1020-pixels.png"
+    },
+    {
+      "label": "Resubmissions, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--resubmissions-320-pixels.png"
+    },
+    {
+      "label": "Resubmissions, on an original submission, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--resubmissions-original-1020-pixels.png"
+    },
+    {
+      "label": "Resubmissions, on an original submission, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--resubmissions-original-320-pixels.png"
+    },
+    {
+      "label": "A member's figures, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--member-1020-pixels.png"
+    },
+    {
+      "label": "A member's figures, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--member-320-pixels.png"
+    },
+    {
+      "label": "A member's figures, with the same quarter chosen twice, desktop (1020 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--member-same-quarter-1020-pixels.png"
+    },
+    {
+      "label": "A member's figures, with the same quarter chosen twice, mobile (320 pixels wide)",
+      "after": "changes/regulator-pom-version-7/after--member-same-quarter-320-pixels.png"
+    }
+  ]
+}

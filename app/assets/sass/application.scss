@@ -57,8 +57,11 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
 // Add-on: keep a short value on one line in a table (7 December 2026).
 // WHY: browsers can break a line at a hyphen, so a Jira ticket like EB-453
 // split over 2 lines ("EB-" and "453") when the table was squeezed.
-// USE: add this class to the cells of a column of short codes, like tickets.
-// FOR DEVELOPERS: only needed in the prototype's own list of designs.
+// USE: add this class to the cells of a column of short codes, like tickets,
+// and to a column of action links ("View figures", 18 December 2026). The MOJ
+// scrollable pane stops cells wrapping only up to 1020 pixels wide, so on a
+// wider screen a narrow link column split "View figures" over 2 lines.
+// FOR DEVELOPERS: keep action links in tables on one line.
 .app-table-cell--nowrap {
   white-space: nowrap;
 }
@@ -204,3 +207,18 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
     flex: 0 0 auto;
   }
 }
+
+// Add-on: a narrow select for a year (Marie, 18 December 2026).
+// WHY: GOV.UK selects are at least 11.5em wide, so a select that only ever
+// holds a year ("2026") took as much room as one holding a quarter's name,
+// and a member's Compare quarters filters (Quarter, Year, Compared with,
+// Year) and Show couldn't fit on one line on desktop. A year is 4
+// characters, so this select is as wide as that plus the arrow. On small
+// screens the filters still drop onto new lines.
+// USE: classes: "app-select--year" on a govukSelect that only holds years.
+// FOR DEVELOPERS: build this. It's a design decision, not a prototype shortcut.
+.govuk-select.app-select--year {
+  min-width: 0;
+  width: 6.5em;
+}
+

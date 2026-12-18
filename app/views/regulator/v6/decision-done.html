@@ -1,0 +1,29 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): the confirmation.
+  Address: /regulator/pom-submissions/v6/batteryback/2026/3/decision/done
+
+  A panel that follows the decision (Submission accepted, queried or
+  rejected, to match the statuses) and Back to all submissions, where the new
+  status shows. No "What happens next" and no other lines (Marie, 18
+  December): everything they did is in the submission. "Back", not "Return",
+  in line with Jen's rule
+
+  The words: app/content/regulator/v6/decision-done.md
+#}
+
+{% set words = content("regulator/v6/decision-done") %}
+{% set s = submission %}
+{% set title = { accept: words.accepted, query: words.queried, reject: words.rejected }[done.decision] %}
+{% set pageName = title + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukPanel({ titleText: title, text: s.scheme + ", " + s.yearQuarterFull }) }}
+    <p class="govuk-body"><a href="{{ listHref }}" class="govuk-link">{{ words.backToList }}</a></p>
+  </div>
+</div>
+{% endblock %}

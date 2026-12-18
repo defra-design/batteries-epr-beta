@@ -17,7 +17,7 @@
     version:   1, 2, 3... An alternative to a version is the number and B, in quotes: "3B"
     title:     what the design is (a journey or a screen), short but clear on its own. It's the link
     href:      the page
-    status:    Ideation, Validation, Refinement, Ready for UR, Ready for dev, Test later or Discounted
+    status:    Ideation, Validation, Iteration, Ready for UR, Ready for dev, Test later or Discounted
     tickets:   the Jira tickets, for example ["EB-366", "EB-367"]. Leave it [] if not known yet: it shows "To confirm"
 #}
 
@@ -27,7 +27,7 @@
 {% set statusClasses = {
   "Ideation": "govuk-tag--teal",
   "Validation": "govuk-tag--yellow",
-  "Refinement": "govuk-tag--pink",
+  "Iteration": "govuk-tag--pink",
   "Ready for UR": "govuk-tag--blue",
   "Ready for dev": "govuk-tag--orange",
   "Test later": "govuk-tag--purple",
@@ -48,6 +48,18 @@
    more Jira tickets, each on its own line #}
 {# 7 December 2026: versions 4 and 5 are ready for user research (Marie) #}
 {% set work = [
+  {
+    date: "18 Dec 2026", sortDate: "2026-12-18", version: "7",
+    title: "Regulator placed on the market submissions: happy path",
+    href: "/regulator/pom-submissions/v7",
+    status: "Iteration", tickets: ["EB-433", "EB-587", "EB-588", "EB-589", "EB-590", "EB-593"]
+  },
+  {
+    date: "18 Dec 2026", sortDate: "2026-12-18", version: 6,
+    title: "Regulator placed on the market submissions: the whole journey, updated from research",
+    href: "/regulator/pom-submissions/v6",
+    status: "Iteration", tickets: ["EB-594"]
+  },
   {
     date: "15 Dec 2026", sortDate: "2026-12-15", version: 3,
     title: "Indicative obligation: choose a year and scheme, then see the obligation (lined up with the live service)",

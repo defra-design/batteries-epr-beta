@@ -1,0 +1,273 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Version 6 of the regulator placed on the market journey: the changes from research" %}
+{% set area = "regulators" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/regulators/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">18 December 2026</span>
+<h1 class="govuk-heading-l">Version 6 of the regulator placed on the market journey: the changes from research</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">Version 6 of the regulator placed on the market journey (EB-594) puts in the changes from the version 5 user research. The team agreed them screen by screen on 16 December, and we went through every page again on 18 December. Version 5 stays exactly as it was tested.</p>
+<p class="govuk-body"><strong>Submissions list</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The heading says which batteries the page is about: &quot;Portable batteries placed on the market&quot;. A short line says you can filter by quarter and year, and the quarters say (Q1) to (Q4), as Submit does.</li><li>Each submission has its own row. When a scheme resubmits a quarter, the new submission is a new row with its own date and status, newest first. There's no version column, because the dates show the order, which is how regulators read it in the legacy service.</li><li>The statuses come from the legacy service. We've added three new ones to try in research in January: Started, for a scheme that hasn't sent anything yet; Queried, so a colleague can see the work is in hand; and Response received, for when the scheme has replied. &quot;Overdue&quot; and &quot;3 days ago&quot; are gone, and regulators do the counting.</li><li>The table can be sorted by scheme, date or status, so all of one scheme's submissions can sit together.</li><li>Each row has one link, View submission.</li></ul>
+<p class="govuk-body"><strong>A submission</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>You land on Submission details, not the warnings. A line at the top says how many warnings there are, with a link to them, so they aren't hidden.</li><li>The tabs are Submission details, Warnings, Members, Resubmissions, and Notes and questions. Scheme details has gone from this journey: it belongs on a scheme home page, which comes later. A tab is never hidden: a tab with nothing on it says so.</li><li>Submission details shows who's reviewing it, whether it's the original or a resubmission, when it was first and last submitted, and who sent it, next to each other. The scheme and members rows have gone, because they're on other tabs. Uploaded files are a single link each, with the file type and size.</li><li>An older submission opens as itself, with a line saying there's a newer submission and a link to it.</li></ul>
+<p class="govuk-body"><strong>Warnings</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>&quot;Flags&quot; are now &quot;warnings&quot;, the same word the scheme sees. There are three types: variance, irregularity and estimate. An estimate is no longer called an irregularity.</li><li>The download stays beside the warnings, because regulators want the data next to the explanations. The scheme's files are on this page too.</li></ul>
+<p class="govuk-body"><strong>Members</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The &quot;largest change&quot; column has gone. The columns are member, BPRN, warnings and total tonnage, and a member with two warnings has both. You can search by name or BPRN, with suggestions as you type, as in version 5, and the list is sorted A to Z to start. There's no warnings filter: there won't be many warnings, and sorting by Warnings brings them to the top.</li></ul>
+<p class="govuk-body"><strong>Figures for a member</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The heading says what the page is, &quot;Figures for&quot;, which matches the View figures link from Warnings and Members.</li><li>You can compare quarters or years, each on its own tab with its own filter. The quarter and the year are separate dropdowns, so each list stays short however far back you go, and the filters fit on one line on desktop. Choosing the same quarter twice shows an error. The year view shows the year against another year, then the year by quarter.</li><li>The figures, this quarter's warnings and the resubmitted figures are three tables built the same way, each with a caption. &quot;Updated&quot; is now &quot;resubmitted&quot;.</li><li>You can download the member's history, every quarter we hold for them, as a CSV.</li></ul>
+<p class="govuk-body"><strong>Resubmissions and Notes and questions</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Resubmissions lists every submission for the quarter, then the members whose figures changed.</li><li>Notes and questions is one timeline, newest first. Questions sent to the scheme and its replies name the scheme, and internal notes say &quot;Only regulators can see this&quot;. You can add an internal note from this tab, because nothing is sent to the scheme from here.</li></ul>
+<p class="govuk-body"><strong>Making a decision</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>What you send the scheme are now called questions. You write one question per member on that member's figures page: tick the box and a space for the question appears, so the figures stay on screen while you write. The decisions keep their words: accept, query and reject. &quot;Return&quot; has gone.</li><li>Make a decision is one question. Each choice then has its own page, with only what goes with it.</li><li>Check before you send plays back the decision and the questions once, at the end. Questions go to the scheme whatever you decide. In research, a regulator wasn't sure her questions went with a rejection, and this makes it clear.</li><li>The confirmation matches the status, and Back to all submissions shows the new status on the list.</li></ul>
+<p class="govuk-body">Words new in version 6 are drafts for content design to review.</p>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/regulator/pom-submissions/v6">Version 6, the submissions list</a></li>
+</ul>
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--list-1020-pixels.png" alt="Submissions list, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--list-320-pixels.png" alt="Submissions list, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submission details, where you land, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--submission-details-1020-pixels.png" alt="Submission details, where you land, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submission details, where you land, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--submission-details-320-pixels.png" alt="Submission details, where you land, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">An older submission, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--older-submission-1020-pixels.png" alt="An older submission, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">An older submission, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--older-submission-320-pixels.png" alt="An older submission, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Warnings, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--warnings-1020-pixels.png" alt="Warnings, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Warnings, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--warnings-320-pixels.png" alt="Warnings, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Members, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--members-1020-pixels.png" alt="Members, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Members, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--members-320-pixels.png" alt="Members, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Members, search suggestions after typing “acor”, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--members-suggestions-1020-pixels.png" alt="Members, search suggestions after typing “acor”, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Members, search suggestions, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--members-suggestions-320-pixels.png" alt="Members, search suggestions, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Figures for a member, comparing quarters, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--member-compare-quarters-1020-pixels.png" alt="Figures for a member, comparing quarters, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Figures for a member, comparing quarters, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--member-compare-quarters-320-pixels.png" alt="Figures for a member, comparing quarters, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Figures for a member, comparing years, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--member-compare-years-1020-pixels.png" alt="Figures for a member, comparing years, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Figures for a member, comparing years, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--member-compare-years-320-pixels.png" alt="Figures for a member, comparing years, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--resubmissions-1020-pixels.png" alt="Resubmissions, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--resubmissions-320-pixels.png" alt="Resubmissions, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, on an original submission, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--resubmissions-original-1020-pixels.png" alt="Resubmissions, on an original submission, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, on an original submission, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--resubmissions-original-320-pixels.png" alt="Resubmissions, on an original submission, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Notes and questions, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--notes-and-questions-1020-pixels.png" alt="Notes and questions, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Notes and questions, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--notes-and-questions-320-pixels.png" alt="Notes and questions, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">A member's figures with a question written, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--question-1020-pixels.png" alt="A member's figures with a question written, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">A member's figures with a question written, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--question-320-pixels.png" alt="A member's figures with a question written, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Make a decision, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--make-a-decision-1020-pixels.png" alt="Make a decision, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Make a decision, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--make-a-decision-320-pixels.png" alt="Make a decision, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Accept this submission, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--accept-1020-pixels.png" alt="Accept this submission, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Accept this submission, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--accept-320-pixels.png" alt="Accept this submission, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Query this submission, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--query-1020-pixels.png" alt="Query this submission, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Query this submission, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--query-320-pixels.png" alt="Query this submission, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Reject this submission, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--reject-1020-pixels.png" alt="Reject this submission, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Reject this submission, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--reject-320-pixels.png" alt="Reject this submission, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Check before you send, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--check-before-you-send-1020-pixels.png" alt="Check before you send, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Check before you send, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--check-before-you-send-320-pixels.png" alt="Check before you send, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Confirmation, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--confirmation-1020-pixels.png" alt="Confirmation, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Confirmation, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--confirmation-320-pixels.png" alt="Confirmation, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, after the decision, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--list-after-decision-1020-pixels.png" alt="Submissions list, after the decision, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, after the decision, mobile (320 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<img src="/public/images/changes/regulator-pom-version-6/after--list-after-decision-320-pixels.png" alt="Submissions list, after the decision, mobile (320 pixels wide)" class="app-change-screenshot" width="160">
+</div>
+</div>
+
+{% endblock %}

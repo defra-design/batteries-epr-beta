@@ -1,0 +1,28 @@
+{#
+  VERSION 6: the fields the decision pages share. Included by
+  decision-query.html and decision-reject.html (and the note by
+  decision-accept.html), so they look the same on each.
+  message: show the message box. messageRequired: it says why (Reject)
+#}
+{% if showMessage %}
+  {{ govukCharacterCount({
+    id: "message",
+    name: "message",
+    value: answers.message,
+    maxlength: 1000,
+    label: { text: words.messageLabel, classes: "govuk-label--s" },
+    hint: { text: words.messageHint },
+    errorMessage: err.message
+  }) }}
+{% endif %}
+{% if showFile %}
+  {{ govukFileUpload({ id: "file", name: "file", label: { text: words.fileLabel, classes: "govuk-label--s" } }) }}
+{% endif %}
+{{ govukCharacterCount({
+  id: "note",
+  name: "note",
+  value: answers.note,
+  maxlength: 1000,
+  label: { text: words.noteLabel, classes: "govuk-label--s" },
+  hint: { text: words.noteHint }
+}) }}

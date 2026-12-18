@@ -45,7 +45,9 @@ version, with its date, status and Jira ticket.
 | 3 | The placed on the market submissions journey, as played back on 16 November 2026 (EB-324 to EB-326) | `app/views/regulator/pom-submissions/` and `app/views/regulator/pom-submission/` | `app/content/regulator/` | `/regulator/pom-submissions/latest-quarter`, `/regulator/pom-submissions/brief/` |
 | 3B | An alternative to version 3: every quarter on one list, and a fuller submission page. Was called "full" (version 3 was "brief") | the same folders as version 3 (`all-submissions.html`, `full.html`) | `app/content/regulator/` (the `-full` files) | `/regulator/pom-submissions/all-submissions`, `/regulator/pom-submissions/full/` |
 | 4 | EB-366 and EB-367: checking a member's figures, and the journey to them. A copy of version 3, with one link per row on the list, the flags first on the submission, and two new pages: member figures (every member, with their biggest change by chemistry) and one member (their details, flags and figures by chemistry) | `app/views/regulator/v4/` | `app/content/regulator/v4/` | `/regulator/pom-submissions/v4` |
-| 5 | The version to use now (EB-366 and EB-367). A copy of version 4 with a simpler way to query members: regulators pick a member to query only on that member's own page, check them on "Members you're querying", then make the decision. Flags and Members are just for looking | `app/views/regulator/v5/` | `app/content/regulator/v5/` | `/regulator/pom-submissions/v5` |
+| 5 | Tested with regulators, 23 to 26 November (EB-366 and EB-367). A copy of version 4 with a simpler way to query members: regulators pick a member to query only on that member's own page, check them on "Members you're querying", then make the decision. Flags and Members are just for looking | `app/views/regulator/v5/` | `app/content/regulator/v5/` | `/regulator/pom-submissions/v5` |
+| 7 | Happy path (18 December 2026), in iteration: version 6 stripped back to Mak's happy path tickets (EB-433, EB-587, EB-588, EB-589, EB-590, EB-593), with nothing added. The list (a row per submission, newest first), Submission details with the CSV download, Members, Resubmissions, and a member's figures by quarter. No warnings, notes, decisions, Compare years or case management | `app/views/regulator/v7/`, routes `app/routes/v7.js`, dummy data `app/data/v6.js` | `app/content/regulator/v7/` | `/regulator/pom-submissions/v7` |
+| 6 | The full version (EB-594, 18 December 2026): the changes from the version 5 research. A copy of version 5: lands on Submission details; warnings (Variance, Irregularity, Estimate) not flags; a row per submission on the list, with new statuses to try (Started, Queried, Response received); Resubmissions and Notes and questions tabs; a member's figures by quarter or year; questions to the scheme go with any decision and are checked once, at the end | `app/views/regulator/v6/`, routes `app/routes/v6.js` and `app/routes/v6-decision.js`, dummy data `app/data/v6.js` | `app/content/regulator/v6/` | `/regulator/pom-submissions/v6` |
 
 To start a new version: copy the last version's pages and words into new
 `v6` folders, give it its own routes files (`app/routes/v6.js` and
@@ -115,11 +117,19 @@ developers should build, and the ones that only make the prototype work.
 - **Added by:** Alex Colbeck; added by Marie Moyles, October 2026
 - **To remove:** delete those, and change regulator pages to extend `layouts/main.html`
 
+#### Narrow year select
+
+- **What it does:** a select that only holds years is as wide as a year, not GOV.UK's 11.5em minimum
+- **Why:** so a member's Compare quarters filters (Quarter, Year, Compared with, Year) and Show fit on one line on desktop (Marie, 18 December 2026). They still drop onto new lines on small screens
+- **Where:** `.app-select--year` in `app/assets/sass/application.scss`. Used on `app/views/regulator/v6/member.html` and `app/views/regulator/v7/member.html`
+- **Added by:** Marie Moyles, 18 December 2026
+- **To remove:** delete the class and the `classes: "app-select--year"` on those selects
+
 #### Accessible autocomplete (GOV.UK)
 
 - **What it does:** the search on the version 4 member figures list suggests members as you type, by name or registration number. Picking one fills the box, and Search shows just that member. Without JavaScript it's a normal search box
 - **Why:** schemes have up to 281 members, so this finds one quickly without scrolling a long list (EB-366)
-- **Where:** `accessible-autocomplete` in `package.json`, loaded through `app/plugin-proxy.json` (it isn't a Prototype Kit plugin by itself), its styles imported in `app/assets/sass/application.scss`, and `suggestMembers` in `app/assets/javascripts/application.js`. Used on `app/views/regulator/v4/member-figures.html` (`data-app-suggestions`)
+- **Where:** `accessible-autocomplete` in `package.json`, loaded through `app/plugin-proxy.json` (it isn't a Prototype Kit plugin by itself), its styles imported in `app/assets/sass/application.scss`, and `suggestMembers` in `app/assets/javascripts/application.js`. Used on `app/views/regulator/v4/member-figures.html`, version 5's, and the Members pages in versions 6 and 7 (`app/views/regulator/v6/members.html`, `app/views/regulator/v7/members.html`) (`data-app-suggestions`)
 - **Added by:** Marie Moyles, 17 November 2026
 - **To remove:** delete those, then `npm uninstall accessible-autocomplete`
 

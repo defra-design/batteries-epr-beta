@@ -1,0 +1,86 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026): Notes and questions, a new tab, the last one
+  (agreed 18 December: the tabs follow the job, and it's case management).
+  Address: /regulator/pom-submissions/v6/recycling-lives/2026/3/notes-and-questions
+
+  - Add an internal note, in a short text box above the timeline, so you can
+    read and write in one place. Nothing is sent to the scheme from here: the
+    scheme only hears from a regulator through a decision
+  - One timeline, newest first (add-on: MOJ timeline). What went to the
+    scheme names the scheme in its title ("Questions sent to Recycling
+    Lives..."). Internal notes are marked by their words, not a colour or a
+    tag: "Internal note", and "Only regulators can see this" in bold
+  - Questions: the message, then a bullet for each member with its warnings
+    and the question. The scheme sends one reply to the whole set, usually a
+    filled-in template, with its file
+  - No summary line at the top: the timeline shows the latest entries
+
+  The words: app/content/regulator/v6/notes-and-questions.md
+#}
+
+{% set wordsFile = "regulator/v6/notes-and-questions" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = ("Error: " if errorList and errorList.length else "") + words.heading + ", " + s.yearQuarterFull + ", " + s.scheme + " (version 6)" %}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% set items = [] %}
+{% for e in entries %}
+  {% if e.kind == "note" %}
+    {% set title = words.internalNote %}
+    {% set html %}<p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-2">{{ words.onlyRegulators }}</p><p class="govuk-body">{{ e.message }}</p>{% endset %}
+  {% elif e.kind == "questions" %}
+    {% set title = words.questionsSent + " " + s.scheme %}
+    {% set html %}{% if e.respondBy %}<p class="govuk-body govuk-!-margin-bottom-2">{{ words.replyBy }} {{ e.respondByLong }}</p>{% endif %}{% if e.message %}<p class="govuk-body">{{ e.message }}</p>{% endif %}{% if e.questions.length %}<ul class="govuk-list govuk-list--bullet">{% for q in e.questions %}<li><strong>{{ q.member }}</strong>{% if q.warnings %} ({{ q.warnings }}){% endif %}<br>{{ q.question }}</li>{% endfor %}</ul>{% endif %}{% endset %}
+  {% elif e.kind == "reply" %}
+    {% set title = words.replyFrom + " " + s.scheme %}
+    {% set html %}<p class="govuk-body">{{ e.message }}</p>{% if e.file %}<p class="govuk-body">{% if e.file.href %}<a href="{{ e.file.href }}" class="govuk-link" download>{{ e.file.name }}</a>{% else %}{{ e.file.name }}{% endif %} ({{ e.file.type }}, {{ e.file.size }})</p>{% endif %}{% endset %}
+  {% elif e.kind == "rejected" %}
+    {% set title = words.rejectedSent + " " + s.scheme %}
+    {% set html %}<p class="govuk-body">{{ e.message }}</p>{% endset %}
+  {% else %}
+    {% set title = words.accepted %}
+    {% set html %}{% endset %}
+  {% endif %}
+  {% set items = (items.push({ label: { text: title }, html: html, datetime: { timestamp: e.date, type: "date" }, byline: { text: e.by } }), items) %}
+{% endfor %}
+
+{% block content %}
+{% if error %}
+  {{ govukErrorSummary({ titleText: words.errorTitle, errorList: [{ text: words.errorNote, href: "#note" }] }) }}
+{% endif %}
+{% include "regulator/v6/_submission-header.html" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+
+    <form method="post" action="{{ formAction }}" novalidate>
+      {{ govukTextarea({
+        id: "note",
+        name: "note",
+        rows: 3,
+        label: { text: words.noteLabel, classes: "govuk-label--s" },
+        hint: { text: words.noteHint },
+        errorMessage: { text: words.errorNote } if error else undefined
+      }) }}
+      {{ govukButton({ text: words.saveButton, classes: "govuk-button--secondary" }) }}
+    </form>
+
+    {% if items.length %}
+      {{ mojTimeline({ items: items, headingLevel: 3 }) }}
+    {% else %}
+      <p class="govuk-body">{{ words.nothingYet }}</p>
+    {% endif %}
+
+    {% include "regulator/v6/_continue.html" %}
+  </div>
+</div>
+{% endblock %}

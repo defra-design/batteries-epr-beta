@@ -1,0 +1,116 @@
+{% extends "layouts/regulator.html" %}
+
+{#
+  VERSION 6 (18 December 2026), a copy of version 5: Submission details, where
+  a regulator lands when they open a submission (agreed 16 December, Mak, and
+  Marie's sticky). Address: /regulator/pom-submissions/v6/batteryback/2026/3
+  An older submission: /regulator/pom-submissions/v6/batteryback/2026/3?submitted=2026-11-06
+
+  Top to bottom (agreed 18 December):
+  - The same top as every page of the submission: v6/_submission-header.html
+  - An older submission: inset text saying there's a newer one, with a link
+  - If there are warnings: inset text with how many, and View warnings, so
+    landing here doesn't hide them
+  - Submission details, with Download submission data (CSV) on the right
+  - The details, in this order: Status, Being reviewed by, Submission type,
+    First submitted, Last submitted, Submitted by, Placed on the market. The
+    Scheme and Members rows are gone: they're on other tabs. "Admin" is
+    "super user" (Jen to word). Original or Resubmission is plain text: the
+    status is the only tag
+  - Uploaded files: the file's name is the link, then its type and size
+  - Notes and questions: one line, and a link to the tab
+  - Make a decision
+
+  The words: app/content/regulator/v6/details.md
+#}
+
+{% set wordsFile = "regulator/v6/details" %}
+{% set words = content(wordsFile) %}
+{% set s = submission %}
+
+{% set pageName = words.heading + ", " + s.yearQuarterFull + ", " + s.scheme + " (version 6)" %}
+
+{# Prototype only, not part of the design: a link back to the Regulators page, in the footer #}
+{% set prototypeBackLink = { href: "/regulators", text: "Regulators" } %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: words.backLink, href: backHref }) }}
+{% endblock %}
+
+{% set statusHtml %}<strong class="govuk-tag {{ s.statusClasses }}">{{ s.status }}</strong>{% endset %}
+
+{# Who sent it: their role only if they're the super user #}
+{% set sender = null %}
+{% for p in s.organisation.canSubmit.concat(s.organisation.otherUsers) %}
+  {% if p.name == s.submittedByName %}{% set sender = p %}{% endif %}
+{% endfor %}
+{% set senderHtml = (s.submittedByName | escape) + (", " + (words.superUser | escape) if sender and sender.role == "superUser" else "") + ('<br><a href="mailto:' + sender.email + '" class="govuk-link">' + sender.email + '</a>' if sender else "") %}
+
+{% if s.newer %}
+  {% set detailRows = [
+    { key: { text: words.status }, value: { html: statusHtml } },
+    { key: { text: words.reviewedBy }, value: { text: s.reviewer or words.notPickedUp } },
+    { key: { text: words.submissionType }, value: { text: words.resubmission if s.resubmission else words.original } },
+    { key: { text: words.submitted }, value: { text: s.submittedLong } },
+    { key: { text: words.submittedBy }, value: { html: senderHtml } },
+    { key: { text: words.placedOnTheMarket }, value: { text: s.tonnes + " " + words.tonnes } }
+  ] %}
+{% else %}
+  {% set lastRow = { key: { text: words.lastSubmitted }, value: { text: s.submittedLong } } %}
+  {% if s.resubmission %}
+    {% set lastRow = { key: { text: words.lastSubmitted }, value: { text: s.submittedLong }, actions: { items: [{ href: tabs.resubmissions, text: words.viewResubmissions }] } } %}
+  {% endif %}
+  {% set detailRows = [
+    { key: { text: words.status }, value: { html: statusHtml } },
+    { key: { text: words.beingReviewedBy }, value: { text: s.reviewer or words.notPickedUp } },
+    { key: { text: words.submissionType }, value: { text: words.resubmission if s.resubmission else words.original } },
+    { key: { text: words.firstSubmitted }, value: { text: s.firstSubmittedLong } },
+    lastRow,
+    { key: { text: words.submittedBy }, value: { html: senderHtml } },
+    { key: { text: words.placedOnTheMarket }, value: { text: s.tonnes + " " + words.tonnes } }
+  ] %}
+{% endif %}
+
+{% block content %}
+{% include "regulator/v6/_submission-header.html" %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {% if s.newer %}
+      {{ govukInsetText({ html: words.newerSubmission + ' <a href="' + latestHref + '" class="govuk-link">' + words.viewLatest + '</a>' }) }}
+    {% endif %}
+    {% if s.warnings.length %}
+      {{ govukInsetText({ html: words.warningsStart + ' ' + s.warnings.length + ' ' + (words.warningsEndOne if s.warnings.length == 1 else words.warningsEnd) + ' <a href="' + tabs.warnings + '" class="govuk-link">' + words.viewWarnings + '</a>' }) }}
+    {% endif %}
+  </div>
+</div>
+
+{# Heading on the left, Download on the right, on one line (app-heading-row):
+   regulator downloads are grey secondary buttons, level with the heading #}
+<div class="app-heading-row">
+  <h2 class="govuk-heading-m">{{ words.heading }}</h2>
+  {{ govukButton({ text: words.downloadButton, href: downloadHref, classes: "govuk-button--secondary" }) }}
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukSummaryList({ rows: detailRows }) }}
+
+    {% if s.supportingDocuments.length %}
+      <h2 class="govuk-heading-m">{{ words.filesHeading }}</h2>
+      {# One link per file: its own name, then type and size (Marie, 18 December) #}
+      <ul class="govuk-list">
+        {% for doc in s.supportingDocuments %}
+          <li><a href="{{ doc.href }}" class="govuk-link" download>{{ doc.name }}</a> ({{ doc.type }}, {{ doc.size }})</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <h2 class="govuk-heading-m">{{ words.notesHeading }}</h2>
+    <p class="govuk-body">{{ timelineSummary or words.noNotes }}</p>
+    <p class="govuk-body"><a href="{{ tabs.notes }}" class="govuk-link">{{ words.viewNotes }}</a></p>
+
+    {% include "regulator/v6/_continue.html" %}
+  </div>
+</div>
+{% endblock %}
