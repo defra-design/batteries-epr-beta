@@ -1,15 +1,15 @@
 //
 // Version 7, happy path (18 December 2026): the regulator placed on the market
-// journey stripped back to what Mak's happy path tickets ask for. In
-// iteration: not ready for development yet.
+// journey stripped back to what Mak's happy path tickets ask for. Ready
+// for dev (21 December 2026).
 //
 // Tickets (all under EB-208):
 // - EB-433 Submissions list         /regulator/pom-submissions/v7
 // - EB-589 Submission details       /v7/batteryback/2026/3
 // - EB-588 Download (CSV)           /v7/batteryback/2026/3/download
 // - EB-587 Members                  /v7/batteryback/2026/3/members
-// - EB-590 Resubmissions            /v7/batteryback/2026/3/resubmissions
-//   (Mak's "Updated data", in refinement)
+// - EB-439 Resubmissions            /v7/batteryback/2026/3/resubmissions
+//   (it was EB-590, "Updated data")
 // - EB-593 A member's figures       /v7/batteryback/2026/3/members/BPRN101037
 //
 // A copy of version 6 (app/routes/v6.js), the full version agreed from
@@ -228,7 +228,7 @@ module.exports = (router) => {
     })
   })
 
-  // EB-590: Resubmissions (Mak's "Updated data"): every submission for this
+  // EB-439: Resubmissions: every submission for this
   // quarter, and the members whose figures changed
   router.get(V7 + '/:scheme/:year/:quarter/resubmissions', (req, res, next) => {
     const { scheme, year, quarter } = req.params

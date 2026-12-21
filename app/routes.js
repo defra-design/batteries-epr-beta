@@ -232,8 +232,8 @@ require('./routes/v6')(router)
 require('./routes/v6-decision')(router)
 
 // Version 7, happy path (18 December 2026): version 6 stripped back to Mak's
-// happy path tickets (EB-433, EB-587, EB-588, EB-589, EB-590, EB-593). In
-// refinement. Pages: app/views/regulator/v7/, words: app/content/regulator/v7/
+// happy path tickets (EB-433, EB-587, EB-588, EB-589, EB-439, EB-593).
+// Ready for dev (21 December 2026). Pages: app/views/regulator/v7/, words: app/content/regulator/v7/
 require('./routes/v7')(router)
 
 // EB-327 (30 November 2026): choose a year and a scheme, then see its

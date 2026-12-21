@@ -12,11 +12,8 @@ submission
 ## Heading start (before the member's name, for example "Figures for Northpower Batteries Ltd". Agreed 18 December: it matches View figures)
 Figures for
 
-## Intro (Jen's sticky: what the page is for. The member details link follows it, in the same sentence)
-Check this member's figures, and compare them with an earlier quarter, or
-
-## Member details link (not designed yet. Ends the intro's sentence)
-view member details
+## Intro (Jen's sticky: what the page is for. The member details link came out on 21 December)
+Check this member's figures, and compare them with an earlier quarter.
 
 ## Quarter label
 Quarter
