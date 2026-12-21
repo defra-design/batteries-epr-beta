@@ -7,9 +7,10 @@
 
   Version 6's page, stripped back to the ticket: nothing added. Taken out:
   the Warnings column (warnings aren't in the happy path) and Make a
-  decision (EB-440). Kept as agreed for version 6, though the ticket differs
+  decision (EB-440), and the download (21 December: it's on Submission
+  details only, agreed with Mak). Kept as agreed for version 6, though the ticket differs
   (flagged for Mak): BPRN (the ticket says registration number), Total
-  tonnage, Download on this tab too, and search with suggestions
+  tonnage, and search with suggestions
 
   The words: app/content/regulator/v7/members.md
 #}
@@ -56,10 +57,7 @@
 {% block content %}
 {% include "regulator/v7/_submission-header.html" %}
 
-<div class="app-heading-row">
-  <h2 class="govuk-heading-m">{{ words.heading }}</h2>
-  {{ govukButton({ text: words.downloadButton, href: downloadHref, classes: "govuk-button--secondary" }) }}
-</div>
+<h2 class="govuk-heading-m">{{ words.heading }}</h2>
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">

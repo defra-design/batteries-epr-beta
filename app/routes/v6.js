@@ -166,8 +166,8 @@ function yearFigures (member, year) {
 
 // The order the list opens in, and how it sorts by Status: what nobody has
 // looked at yet, then what's come back from the scheme, then what's waiting on
-// the scheme, then what's finished (21 December, an idea to compare with
-// version 7's oldest first. The order is to check with Mak)
+// the scheme, then what's finished (agreed with Mak, 21 December. Version 7 is
+// in the same order)
 const STATUS_ORDER = ['Awaiting review', 'Response received', 'Queried', 'Started', 'Rejected', 'Accepted']
 
 module.exports = (router) => {

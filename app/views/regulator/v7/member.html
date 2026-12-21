@@ -13,7 +13,8 @@
   - Compare 2 quarters, opening on the submission's quarter compared with
     the one before. The same quarter twice is an error, as version 6
   - The resubmitted figures for the quarter, if there are any
-  - Taken out: Compare years and Download member history (not in the
+  - Taken out: Resubmitted by (21 December, it needs Manage account's data),
+    Compare years and Download member history (not in the
     tickets), warnings, and asking the scheme a question and Make a decision
     (case management)
 
@@ -65,8 +66,7 @@
     { text: c.chemistry, classes: small },
     { text: c.dateText, classes: small },
     { text: c.beforeText, format: "numeric", classes: small },
-    { text: c.afterText, format: "numeric", classes: small },
-    { text: c.by, classes: small }
+    { text: c.afterText, format: "numeric", classes: small }
   ]), resubmittedRows) %}
 {% endfor %}
 
@@ -123,8 +123,7 @@
         { text: words.chemistryColumn, classes: small },
         { text: words.dateColumn, classes: small },
         { text: words.previousColumn, format: "numeric", classes: small },
-        { text: words.newColumn, format: "numeric", classes: small },
-        { text: words.resubmittedByColumn, classes: small }
+        { text: words.newColumn, format: "numeric", classes: small }
       ],
       rows: resubmittedRows
     }) }}

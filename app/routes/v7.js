@@ -26,6 +26,12 @@
 // The dummy data is its own copy of version 6's (app/data/v7.js). No decisions are made in
 // the happy path.
 //
+// Submitted by was taken out on 21 December: it needs Manage account's data,
+// which we don't have yet (agreed with Mak, EB-589, EB-439 and EB-593).
+//
+// The CSV download is only on Submission details (it was on Members too, until
+// 21 December).
+//
 // Called from app/routes.js.
 //
 
@@ -40,6 +46,8 @@ const V7 = '/regulator/pom-submissions/v7'
 const MEMBERS_PER_PAGE = 30
 // This year and the 2 before (EB-433)
 const YEARS = ['2024', '2025', '2026']
+// The order of the list: what needs a regulator first, what's finished last
+const STATUS_ORDER = ['Awaiting review', 'Rejected', 'Accepted']
 
 function submissionUrl (scheme, year, quarter) {
   return V7 + '/' + scheme + '/' + year + '/' + quarter
@@ -112,26 +120,27 @@ function paginationFor (page, pages, baseUrl) {
 module.exports = (router) => {
   // EB-433: the submissions for one quarter. A row per submission (a
   // resubmission is a new row) and no days waiting (taken out after research).
-  // Oldest first, so regulators can deal with the oldest first (agreed for
-  // EB-433 on 21 December). Version 6 is in status order. Schemes that have
-  // started but not sent anything are case management, so not here
+  // In status order, so what needs a regulator is at the top, and oldest first
+  // within each status (agreed with Mak for EB-433 on 21 December, the same as
+  // version 6). Schemes that have started but not sent anything are case
+  // management, so not here
   router.get(V7, (req, res) => {
     const year = pick(req.query.year, YEARS, pom.LATEST_YEAR)
     const quarter = pick(req.query.quarter, ['1', '2', '3', '4'], pom.LATEST_QUARTER)
     req.session.v7ListBack = V7 + '?year=' + year + '&quarter=' + quarter
     const rows = v7.list(year, quarter)
       .filter(row => !row.started)
-      .sort((a, b) => a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
       .map(row => {
         const status = happyStatus(year, quarter, row.status)
         return {
           ...row,
           status,
           statusClasses: v7.STATUS_CLASSES[status],
-          statusSort: String(v7.STATUSES.indexOf(status)),
+          statusSort: String(STATUS_ORDER.indexOf(status)),
           submissionHref: submissionUrl(row.schemeSlug, row.year, row.quarter) + (row.latest ? '' : '?submitted=' + row.submittedSort)
         }
       })
+      .sort((a, b) => a.statusSort - b.statusSort || a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
     res.render('regulator/v7/pom-submissions', {
       pom: { ...pom, YEARS },
       rows,

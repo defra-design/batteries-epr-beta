@@ -17,9 +17,6 @@ Submissions for this quarter
 ## Submitted column
 Submitted
 
-## By column
-Submitted by
-
 ## Status column
 Status
 
@@ -37,9 +34,6 @@ Member
 
 ## Resubmitted column
 Resubmitted
-
-## Resubmitted by column
-Resubmitted by
 
 ## View figures
 View figures

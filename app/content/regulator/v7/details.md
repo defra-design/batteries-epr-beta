@@ -42,12 +42,6 @@ Submitted
 ## View resubmissions (link next to Last submitted)
 View resubmissions
 
-## Submitted by
-Submitted by
-
-## Super user (after the name of the person who submitted, if they're the super user. Nobody liked "Admin")
-super user
-
 ## Placed on the market
 Placed on the market
 

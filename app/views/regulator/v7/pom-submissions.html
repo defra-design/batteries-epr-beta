@@ -8,8 +8,9 @@
   Version 6's list, stripped back to the ticket: nothing added.
   - Filter by quarter and year: this year and the 2 before
   - A row per submission (a resubmission is a new row), and sortable, as
-    version 6. Oldest first (agreed for EB-433 on 21 December), so
-    regulators can deal with the oldest first. No days since submitted
+    version 6. In status order (Awaiting review, Rejected, Accepted), then
+    oldest first within each status (agreed for EB-433 on 21 December), so
+    what needs a regulator is at the top. No days since submitted
   - The legacy service's statuses only (Awaiting review, Accepted,
     Rejected). The new ones version 6 tries are case management, and a
     scheme that has started but not sent anything isn't listed
@@ -77,8 +78,8 @@
           attributes: { "data-module": "moj-sortable-table" },
           head: [
             { text: words.schemeColumn, attributes: { "aria-sort": "none" }, classes: small + " app-table-cell--wrap" },
-            { text: words.submittedColumn, attributes: { "aria-sort": "ascending" }, classes: small },
-            { text: words.statusColumn, attributes: { "aria-sort": "none" }, classes: small },
+            { text: words.submittedColumn, attributes: { "aria-sort": "none" }, classes: small },
+            { text: words.statusColumn, attributes: { "aria-sort": "ascending" }, classes: small },
             { html: '<span class="govuk-visually-hidden">' + (words.linkColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
           ],
           rows: tableRows

@@ -8,9 +8,6 @@ Back
 ## Heading
 Members
 
-## Download button
-Download submission data (CSV)
-
 ## Search label (agreed 16 December: BPRN, not registration number)
 Member name or BPRN
 

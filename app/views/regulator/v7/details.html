@@ -9,9 +9,8 @@
   Version 6's page, stripped back to the tickets: nothing added. Taken out:
   Being reviewed by and notes and questions (case management), the warnings
   line, uploaded files (EB-589: out of scope) and Make a decision (EB-440).
-  Kept as agreed for version 6, though the ticket differs (flagged for Mak):
-  Submitted by (EB-589 says it isn't available) and no Members row (EB-589
-  asks for a count; version 6 took it out because the Members tab is there)
+  Submitted by was taken out on 21 December: it needs Manage account's data,
+  which we don't have yet. No Members row, because the Members tab is there
 
   The words: app/content/regulator/v7/details.md
 #}
@@ -31,19 +30,11 @@
 
 {% set statusHtml %}<strong class="govuk-tag {{ s.statusClasses }}">{{ s.status }}</strong>{% endset %}
 
-{# Who sent it: their role only if they're the super user #}
-{% set sender = null %}
-{% for p in s.organisation.canSubmit.concat(s.organisation.otherUsers) %}
-  {% if p.name == s.submittedByName %}{% set sender = p %}{% endif %}
-{% endfor %}
-{% set senderHtml = (s.submittedByName | escape) + (", " + (words.superUser | escape) if sender and sender.role == "superUser" else "") + ('<br><a href="mailto:' + sender.email + '" class="govuk-link">' + sender.email + '</a>' if sender else "") %}
-
 {% if s.newer %}
   {% set detailRows = [
     { key: { text: words.status }, value: { html: statusHtml } },
     { key: { text: words.submissionType }, value: { text: words.resubmission if s.resubmission else words.original } },
     { key: { text: words.submitted }, value: { text: s.submittedLong } },
-    { key: { text: words.submittedBy }, value: { html: senderHtml } },
     { key: { text: words.placedOnTheMarket }, value: { text: s.tonnes + " " + words.tonnes } }
   ] %}
 {% else %}
@@ -56,7 +47,6 @@
     { key: { text: words.submissionType }, value: { text: words.resubmission if s.resubmission else words.original } },
     { key: { text: words.firstSubmitted }, value: { text: s.firstSubmittedLong } },
     lastRow,
-    { key: { text: words.submittedBy }, value: { html: senderHtml } },
     { key: { text: words.placedOnTheMarket }, value: { text: s.tonnes + " " + words.tonnes } }
   ] %}
 {% endif %}

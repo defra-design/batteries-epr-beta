@@ -84,9 +84,6 @@ Previous (tonnes)
 ## New column
 New (tonnes)
 
-## Resubmitted by column
-Resubmitted by
-
 ## Error summary title
 There is a problem
 
