@@ -53,14 +53,19 @@ const LATEST = {
   'recycling-lives': [
     { submitted: '2026-10-23', status: 'Response received', by: 'Michael Osei' }
   ],
+  // Accepted, then sent again with corrected figures (21 December). With
+  // BatteryBack that's 2 awaiting review, so the list shows the oldest first
+  // within a status
   'erp-uk': [
+    { submitted: '2026-11-09', status: 'Awaiting review', by: 'James Patel' },
     { submitted: '2026-10-03', status: 'Accepted', by: 'James Patel' }
   ]
 }
 
 // A scheme that has started a submission but not sent it (agreed 18
 // December): no date, and nothing to open yet. A real scheme name, as the
-// prototype uses real names (Marie, 5 November)
+// prototype uses real names (Marie, 5 November). A scheme only has one live
+// row: once it's started, it isn't also awaiting review (Marie, 21 December)
 const STARTED = [{ scheme: 'Ecosurety Ltd', schemeSlug: 'ecosurety' }]
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -187,6 +192,9 @@ const CHANGED = {
     { date: '2026-11-06', by: 'Hannah Lee', member: 'Acorn Hill Electrical Ltd', chemistries: ['Lead-acid', 'Other'] },
     { date: '2026-11-06', by: 'Hannah Lee', member: 'Acorn Gate Batteries Ltd', chemistries: ['Nickel-cadmium'] }
   ],
+  'erp-uk/2026/3': [
+    { date: '2026-11-09', by: 'James Patel', member: 'Northpower Batteries Ltd', chemistries: ['Other'] }
+  ],
   'valpak/2026/3': [
     { date: '2026-11-12', by: 'Chris Doyle', member: 'Cellwise Trading Ltd', chemistries: ['Other'] }
   ]
@@ -237,6 +245,9 @@ const TIMELINE = {
     ] },
     { date: '2026-10-28', kind: 'note', by: 'Sam Patel', message: 'Northpower looks like a typo, 17 for 1.7. The scheme usually corrects these quickly.' },
     { date: '2026-10-26', kind: 'note', by: 'Sam Patel', message: 'Picked this up. Checking it against last quarter first.' }
+  ],
+  'erp-uk/2026/3': [
+    { date: '2026-11-04', kind: 'note', by: 'Sam Patel', message: 'The scheme called. They\'ve found a mistake in one member\'s figures and will send the submission again.' }
   ],
   'valpak/2026/3': [
     { date: '2026-11-16', kind: 'questions', by: 'Sam Patel', respondBy: '2026-11-30', message: 'Please answer the question below by the date shown.', questions: [

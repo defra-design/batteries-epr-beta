@@ -23,7 +23,7 @@
 // to update (the version 7 canvas, board 6).
 //
 // Its own pages (app/views/regulator/v7/) and words (app/content/regulator/v7/).
-// The dummy data is version 6's (app/data/v6.js). No decisions are made in
+// The dummy data is its own copy of version 6's (app/data/v7.js). No decisions are made in
 // the happy path.
 //
 // Called from app/routes.js.
@@ -32,7 +32,8 @@
 const pom = require('../data/pom-submissions')
 const details = require('../data/pom-submission-details')
 const figures = require('../data/member-figures')
-const v6 = require('../data/v6')
+// Version 7's own copy of version 6's data, so version 6 can change (21 December)
+const v7 = require('../data/v7')
 const { content } = require('../lib/content')
 
 const V7 = '/regulator/pom-submissions/v7'
@@ -62,13 +63,13 @@ function happyStatus (year, quarter, status) {
 }
 
 function loadSubmission (req, scheme, year, quarter) {
-  const submission = v6.submission(scheme, year, quarter, olderDate(req))
+  const submission = v7.submission(scheme, year, quarter, olderDate(req))
   if (!submission) return null
   const status = happyStatus(year, quarter, submission.status)
-  Object.assign(submission, { status, statusClasses: v6.STATUS_CLASSES[status] })
+  Object.assign(submission, { status, statusClasses: v7.STATUS_CLASSES[status] })
   submission.sent = submission.sent.map(s => {
     const st = happyStatus(year, quarter, s.status)
-    return { ...s, status: st, statusClasses: v6.STATUS_CLASSES[st] }
+    return { ...s, status: st, statusClasses: v7.STATUS_CLASSES[st] }
   })
   return submission
 }
@@ -112,13 +113,13 @@ module.exports = (router) => {
   // EB-433: the submissions for one quarter. A row per submission (a
   // resubmission is a new row) and no days waiting (taken out after research).
   // Oldest first, so regulators can deal with the oldest first (agreed for
-  // EB-433 on 21 December). Version 6 is newest first. Schemes that have
+  // EB-433 on 21 December). Version 6 is in status order. Schemes that have
   // started but not sent anything are case management, so not here
   router.get(V7, (req, res) => {
     const year = pick(req.query.year, YEARS, pom.LATEST_YEAR)
     const quarter = pick(req.query.quarter, ['1', '2', '3', '4'], pom.LATEST_QUARTER)
     req.session.v7ListBack = V7 + '?year=' + year + '&quarter=' + quarter
-    const rows = v6.list(year, quarter)
+    const rows = v7.list(year, quarter)
       .filter(row => !row.started)
       .sort((a, b) => a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
       .map(row => {
@@ -126,8 +127,8 @@ module.exports = (router) => {
         return {
           ...row,
           status,
-          statusClasses: v6.STATUS_CLASSES[status],
-          statusSort: String(v6.STATUSES.indexOf(status)),
+          statusClasses: v7.STATUS_CLASSES[status],
+          statusSort: String(v7.STATUSES.indexOf(status)),
           submissionHref: submissionUrl(row.schemeSlug, row.year, row.quarter) + (row.latest ? '' : '?submitted=' + row.submittedSort)
         }
       })
@@ -240,7 +241,7 @@ module.exports = (router) => {
     res.render('regulator/v7/resubmissions', {
       submission,
       sent: submission.sent.map(s => ({ ...s, href: here + (s.latest ? '' : '?submitted=' + s.submitted) })),
-      changed: v6.changed(scheme, year, quarter).map(c => ({ ...c, href: here + '/members/' + c.bprn + '?from=resubmissions' })),
+      changed: v7.changed(scheme, year, quarter).map(c => ({ ...c, href: here + '/members/' + c.bprn + '?from=resubmissions' })),
       ...submissionTabs(req, scheme, year, quarter, 'resubmissions')
     })
   })
@@ -283,7 +284,7 @@ module.exports = (router) => {
       err: same ? { compareQuarter: { text: words.errorSameQuarter } } : {},
       errorList: same ? [{ text: words.errorSameQuarter, href: '#compareQuarter' }] : [],
       table: figures.comparison(member, show, compare),
-      resubmitted: show === submissionKey ? v6.resubmittedFigures(scheme, year, quarter, member, figures.tonnes(member, submissionKey)) : [],
+      resubmitted: show === submissionKey ? v7.resubmittedFigures(scheme, year, quarter, member, figures.tonnes(member, submissionKey)) : [],
       formAction: req.path,
       backHref: from === 'resubmissions' ? here + '/resubmissions' : listBack,
       from

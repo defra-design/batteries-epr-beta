@@ -164,8 +164,15 @@ function yearFigures (member, year) {
   return { byQuarter, total, complete: keys.length === 4 }
 }
 
+// The order the list opens in, and how it sorts by Status: what nobody has
+// looked at yet, then what's come back from the scheme, then what's waiting on
+// the scheme, then what's finished (21 December, an idea to compare with
+// version 7's oldest first. The order is to check with Mak)
+const STATUS_ORDER = ['Awaiting review', 'Response received', 'Queried', 'Started', 'Rejected', 'Accepted']
+
 module.exports = (router) => {
-  // The submissions for one quarter: a row per submission, newest first.
+  // The submissions for one quarter: a row per submission. Opens in status
+  // order, and oldest first within each status.
   // Sortable by Scheme, Submitted and Status (MOJ sortable table: the assessor
   // says it's fine, Marie, 18 December), so all of one scheme's rows can sit together
   router.get(V6, (req, res) => {
@@ -181,11 +188,11 @@ module.exports = (router) => {
         ...row,
         status,
         statusClasses: v6.STATUS_CLASSES[status],
-        statusSort: String(v6.STATUSES.indexOf(status)),
+        statusSort: String(STATUS_ORDER.indexOf(status)),
         // The newest opens at the submission's address; an older one adds its date
         submissionHref: row.started ? '' : submissionUrl(row.schemeSlug, row.year, row.quarter) + (row.latest ? '' : '?submitted=' + row.submittedSort)
       }
-    })
+    }).sort((a, b) => a.statusSort - b.statusSort || a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
     res.render('regulator/v6/pom-submissions', {
       pom,
       rows,

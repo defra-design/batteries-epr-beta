@@ -12,8 +12,12 @@
   - The legacy service's (NPWD) statuses, and 3 new ones to try in January:
     Started, Queried and Response received. No "Overdue" or "3 days ago"
   - Sortable: Scheme, Submitted and Status (add-on: MOJ sortable table; the
-    assessor says it's fine). Opens newest first. Sorting by Scheme puts all
-    of a scheme's submissions together
+    assessor says it's fine). Sorting by Scheme puts all of a scheme's
+    submissions together
+  - Opens in status order, oldest first within each status (21 December), so
+    what needs a regulator is at the top and finished ones are at the bottom.
+    An idea to compare with version 7, which is oldest first. The order is
+    STATUS_ORDER in app/routes/v6.js
   - One link per row, View submission, with the scheme and date for screen
     readers. Started has nothing to open yet, so no link
   - No "Switch to alternative version" (it was for research)
@@ -86,8 +90,8 @@
           attributes: { "data-module": "moj-sortable-table" },
           head: [
             { text: words.schemeColumn, attributes: { "aria-sort": "none" }, classes: small + " app-table-cell--wrap" },
-            { text: words.submittedColumn, attributes: { "aria-sort": "descending" }, classes: small },
-            { text: words.statusColumn, attributes: { "aria-sort": "none" }, classes: small },
+            { text: words.submittedColumn, attributes: { "aria-sort": "none" }, classes: small },
+            { text: words.statusColumn, attributes: { "aria-sort": "ascending" }, classes: small },
             { html: '<span class="govuk-visually-hidden">' + (words.linkColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
           ],
           rows: tableRows
