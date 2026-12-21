@@ -162,23 +162,24 @@ module.exports = (router) => {
     })
   })
 
-  // EB-588: the whole submission as a CSV, a row per member. The same as
-  // version 6 for now: Mak's ticket links to a Google sheet for the layout,
-  // which we couldn't open (to check with Mak)
+  // EB-588: the whole submission as a CSV, a row per member. The same columns
+  // as the file attached to the ticket (bcs-quarterly-market-data.csv), which
+  // is also the layout schemes upload. Version 6's download has the quarter
+  // before next to each figure instead
   router.get(V7 + '/:scheme/:year/:quarter/download', (req, res, next) => {
     const { scheme, year, quarter } = req.params
     const key = year + '-' + quarter
     const members = (details.members(scheme, year, quarter) || []).filter(m => figures.inReturn(m, key))
-    if (!details.submission(scheme, year, quarter) || !members.length) return next()
-    const compareKey = figures.previousQuarter(key)
-    const cell = (value) => '"' + String(value).replace(/"/g, '""') + '"'
-    const chemistries = figures.comparison(members[0], key, compareKey).rows.map(r => r.chemistry)
-    const head = ['Member', 'BPRN']
-    chemistries.forEach(c => head.push(c + ' ' + figures.quarterName(key, true) + ' (tonnes)', c + ' ' + figures.quarterName(compareKey, true) + ' (tonnes)'))
-    const lines = [head.map(cell).join(',')]
+    const submission = details.submission(scheme, year, quarter)
+    if (!submission || !members.length) return next()
+    const schemeRef = submission.organisation.bcsNumber.replace(/\s/g, '')
+    // Quotes only where a name has a comma or a quote in it
+    const cell = (value) => /[",]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value
+    const lines = ['MemberName,BPRN,SchemeRefNumber,PBAcid,NiCd,Other,StatusOfData']
     members.forEach(m => {
-      const row = [m.name, m.bprn]
-      figures.comparison(m, key, compareKey).rows.forEach(r => row.push(r.nowText, r.beforeText))
+      const t = figures.tonnes(m, key)
+      const status = figures.comparison(m, key, key).nowEstimated ? 'Estimated' : 'Actual'
+      const row = [m.name, m.bprn, schemeRef, t['Lead-acid'].toFixed(3), t['Nickel-cadmium'].toFixed(3), t.Other.toFixed(3), status]
       lines.push(row.map(cell).join(','))
     })
     res.attachment(scheme + '-' + figures.quarterName(key).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv')
