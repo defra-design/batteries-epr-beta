@@ -109,16 +109,18 @@ function paginationFor (page, pages, baseUrl) {
 }
 
 module.exports = (router) => {
-  // EB-433: the submissions for one quarter. As agreed for version 6, not as
-  // the ticket says: a row per submission (a resubmission is a new row),
-  // newest first, and no days waiting (taken out after research). Schemes
-  // that have started but not sent anything are case management, so not here
+  // EB-433: the submissions for one quarter. A row per submission (a
+  // resubmission is a new row) and no days waiting (taken out after research).
+  // Oldest first, so regulators can deal with the oldest first (agreed for
+  // EB-433 on 21 December). Version 6 is newest first. Schemes that have
+  // started but not sent anything are case management, so not here
   router.get(V7, (req, res) => {
     const year = pick(req.query.year, YEARS, pom.LATEST_YEAR)
     const quarter = pick(req.query.quarter, ['1', '2', '3', '4'], pom.LATEST_QUARTER)
     req.session.v7ListBack = V7 + '?year=' + year + '&quarter=' + quarter
     const rows = v6.list(year, quarter)
       .filter(row => !row.started)
+      .sort((a, b) => a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
       .map(row => {
         const status = happyStatus(year, quarter, row.status)
         return {

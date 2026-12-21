@@ -7,10 +7,9 @@
 
   Version 6's list, stripped back to the ticket: nothing added.
   - Filter by quarter and year: this year and the 2 before
-  - A row per submission (a resubmission is a new row), newest first, and
-    sortable, as agreed for version 6. EB-433 asks for the most recent
-    submission for each scheme, oldest first, with days since submitted:
-    flagged for Mak to update the ticket
+  - A row per submission (a resubmission is a new row), and sortable, as
+    version 6. Oldest first (agreed for EB-433 on 21 December), so
+    regulators can deal with the oldest first. No days since submitted
   - The legacy service's statuses only (Awaiting review, Accepted,
     Rejected). The new ones version 6 tries are case management, and a
     scheme that has started but not sent anything isn't listed
@@ -78,7 +77,7 @@
           attributes: { "data-module": "moj-sortable-table" },
           head: [
             { text: words.schemeColumn, attributes: { "aria-sort": "none" }, classes: small + " app-table-cell--wrap" },
-            { text: words.submittedColumn, attributes: { "aria-sort": "descending" }, classes: small },
+            { text: words.submittedColumn, attributes: { "aria-sort": "ascending" }, classes: small },
             { text: words.statusColumn, attributes: { "aria-sort": "none" }, classes: small },
             { html: '<span class="govuk-visually-hidden">' + (words.linkColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
           ],
