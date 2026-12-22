@@ -11,21 +11,6 @@ Resubmissions
 ## Nothing resubmitted (an original submission: the tab is never hidden)
 Nothing has been resubmitted.
 
-## Sent caption (the first table's heading)
-Submissions for this quarter
-
-## Submitted column
-Submitted
-
-## Status column
-Status
-
-## Viewing (in the last column, on the submission you're looking at)
-You're viewing this
-
-## View submission
-View submission
-
 ## Changed caption (the second table's heading)
 Members whose figures changed
 

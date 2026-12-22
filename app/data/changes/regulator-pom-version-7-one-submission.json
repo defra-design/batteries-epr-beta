@@ -1,0 +1,52 @@
+{
+  "title": "Version 7: one submission per scheme for each quarter, for now",
+  "type": "change",
+  "date": "2026-12-22",
+  "why": "Version 7 now treats each quarter as one submission per scheme. The list shows each scheme once, with the date and status of its latest submission, and a regulator can no longer open an older submission on its own. [Version 6](/changes/regulator-pom-version-6) stays as it is, with a row for every submission.\n\n**Why we've done this, for now**\n\nUser research asked for each submission a scheme sends to be listed with its own date and status, so regulators can see the whole history of a quarter. That's how the current service works: every file a scheme uploads is a new submission. Version 6 and version 7 were designed that way.\n\nWhen the developers looked at version 7, they found it doesn't match the data model they've already built (the [target data model in Confluence](https://eaflood.atlassian.net/wiki/spaces/batteriese/pages/6561171105/Compliance+Scheme+POM+Submission+Target+Data+Model)). In that model, a quarter has one submission. Each member keeps its current figures, and their earlier figures are kept behind them as history. There's no record of a whole submission, so an older submission can't be shown as it was when it was sent.\n\nA new model that keeps every submission can be built. But it would change how the service thinks about a submission, so it shouldn't be decided in a rush just before Christmas. For now, version 7 follows the model that's already built, so the happy path tickets can go ahead. If we later decide to keep every submission, some of this may need building again.\n\n**What's changed**\n\n- The submissions list has a row per scheme, not a row per submission. It shows the latest date and status. With only 4 schemes, sorting and the status order are a bit much, but we've kept both so the table stays the same as before, and because the pattern should help in waste, where there'll be more rows. We may look at this again\n- The dummy data has changed so the list shows each case. Recycling Lives, at the top of the list, and ERP UK, which is accepted, have resubmissions. Valpak is an original, so its Resubmissions tab says nothing has been resubmitted\n- The Resubmissions tab no longer has the Submissions for this quarter table, or links to older submissions. It still lists the members whose figures changed, with the date they changed and a link to their figures. If no member has changed, it says nothing has been resubmitted\n- Submission details no longer has the line saying there's a newer submission, and there's no older submission to open. It still shows whether this is an original or a resubmission, when it was first and last submitted, and a link to the resubmissions. That link is now under the Last submitted date, rather than beside it, so it stays on one line\n\n**Still to decide, in January**\n\n- Is a quarter one submission that gets updated, or a new submission every time a scheme sends a file? The team will talk this through, and it shouldn't go to the regulator working group until we're clear what we're asking\n- What do regulators need from an older submission? Research showed they expect to see one, but not why. It could be an audit trail: what changed, when, and who sent it, or the file itself. User research will follow this up\n- Regulators make a decision on a whole submission. If they accept, query or reject it, what record of that do they need?\n\n**For developers: what's changed on each ticket**\n\nThis page is the one place to look for version 7 as it is now. Each page links to itself in the prototype, its ticket in Jira and its code on GitHub.\n\n- [Submissions list](/regulator/pom-submissions/v7). Ticket [EB-433](https://eaflood.atlassian.net/browse/EB-433). Page [pom-submissions.html](https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/pom-submissions.html). Changed: a row per scheme, with the date and status of its latest submission, not a row per submission. Still in status order (Awaiting review, Rejected, Accepted), oldest first within each status, and sortable\n- [Submission details](/regulator/pom-submissions/v7/recycling-lives/2026/3). Tickets [EB-589](https://eaflood.atlassian.net/browse/EB-589) and [EB-588](https://eaflood.atlassian.net/browse/EB-588) (the CSV download). Page [details.html](https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/details.html). Changed: no \"There's a newer submission\" line and no older submission to open. View resubmissions is under the Last submitted date. The CSV download hasn't changed\n- [Resubmissions](/regulator/pom-submissions/v7/recycling-lives/2026/3/resubmissions). Ticket [EB-439](https://eaflood.atlassian.net/browse/EB-439). Page [resubmissions.html](https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/resubmissions.html). Changed: no Submissions for this quarter table. It lists the members whose figures changed, with the date and View figures. With no changes, it says \"Nothing has been resubmitted.\" ([see Valpak](/regulator/pom-submissions/v7/valpak/2026/3/resubmissions))\n- [Members](/regulator/pom-submissions/v7/recycling-lives/2026/3/members). Ticket [EB-587](https://eaflood.atlassian.net/browse/EB-587). Page [members.html](https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/members.html). Not changed\n- [A member's figures](/regulator/pom-submissions/v7/recycling-lives/2026/3/members/BPRN145515?from=resubmissions). Ticket [EB-593](https://eaflood.atlassian.net/browse/EB-593). Page [member.html](https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/member.html). Not changed\n- Routes for every page: [app/routes/v7.js](https://github.com/defra-design/batteries-epr-beta/blob/main/app/routes/v7.js). Words: [app/content/regulator/v7](https://github.com/defra-design/batteries-epr-beta/blob/main/app/content/regulator/v7). Dummy data: [app/data/v7.js](https://github.com/defra-design/batteries-epr-beta/blob/main/app/data/v7.js)\n\n**Add-ons**\n\nVersion 7 uses the GOV.UK Prototype Kit and GOV.UK Design System, with a few add-ons: the accessible autocomplete (search suggestions on Members), the narrow year select and the scrollable table pane fixes. Why each one is there, and how to remove it, is in the [README](https://github.com/defra-design/batteries-epr-beta/blob/main/README.md).\n\n**Accessibility**\n\nEvery changed page passes the automated checks (axe, WCAG 2.2 AA) at 1020 and 320 pixels wide. Each page has one main heading, only tables scroll at 320 pixels, and everything works with JavaScript turned off. Manual checks are still to do. How each check is done, and the accessibility acceptance criteria to add to each ticket, are on the [Accessibility page in Confluence](https://eaflood.atlassian.net/wiki/spaces/batteriese/pages/6629622034/Accessibility).\n\n**Earlier version 7 record**\n\nWhat was in version 7 when the team went through it on 21 December is in [the first version 7 record](/changes/regulator-pom-version-7). Where they differ, this page is the one to follow.",
+  "pages": [
+    {
+      "label": "Submissions list",
+      "url": "/regulator/pom-submissions/v7"
+    },
+    {
+      "label": "Submission details",
+      "url": "/regulator/pom-submissions/v7/batteryback/2026/3"
+    },
+    {
+      "label": "Resubmissions",
+      "url": "/regulator/pom-submissions/v7/batteryback/2026/3/resubmissions"
+    }
+  ],
+  "beforeAfter": [
+    {
+      "label": "Submissions list, desktop (1020 pixels wide)",
+      "before": "changes/regulator-pom-version-7-one-submission/before--list-1020-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--list-1020-pixels.png"
+    },
+    {
+      "label": "Submissions list, 320 pixels wide",
+      "before": "changes/regulator-pom-version-7-one-submission/before--list-320-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--list-320-pixels.png"
+    },
+    {
+      "label": "Resubmissions, desktop (1020 pixels wide)",
+      "before": "changes/regulator-pom-version-7-one-submission/before--resubmissions-1020-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--resubmissions-1020-pixels.png"
+    },
+    {
+      "label": "Resubmissions, 320 pixels wide",
+      "before": "changes/regulator-pom-version-7-one-submission/before--resubmissions-320-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--resubmissions-320-pixels.png"
+    },
+    {
+      "label": "Submission details, desktop (1020 pixels wide). Before: an older submission, which can't be opened now. After: the only submission",
+      "before": "changes/regulator-pom-version-7-one-submission/before--older-submission-1020-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--details-1020-pixels.png"
+    },
+    {
+      "label": "Submission details, 320 pixels wide. Before: an older submission. After: the only submission",
+      "before": "changes/regulator-pom-version-7-one-submission/before--older-submission-320-pixels.png",
+      "after": "changes/regulator-pom-version-7-one-submission/after--details-320-pixels.png"
+    }
+  ]
+}

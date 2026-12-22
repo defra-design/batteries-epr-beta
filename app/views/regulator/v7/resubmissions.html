@@ -6,7 +6,10 @@
   Address: /regulator/pom-submissions/v7/batteryback/2026/3/resubmissions
 
   Version 6's page, without Make a decision (EB-440): nothing added.
-  Submissions for this quarter, then the members whose figures changed.
+  The members whose figures changed, and when. The Submissions for this
+  quarter table was taken out on 22 December: the developers' data model
+  keeps each member's figures, not each whole submission, so an older
+  submission can't be opened (for now: Phil, Mak and Steve).
   Resubmissions is Jen's word, and the ticket now uses it too. No Submitted by
   or Resubmitted by (21 December): they need Manage account's data
 
@@ -26,16 +29,6 @@
 
 {% set small = "govuk-!-font-size-16" %}
 
-{% set sentRows = [] %}
-{% for x in sent %}
-  {% set linkHtml = words.viewing if x.current else '<a href="' + x.href + '" class="govuk-link">' + (words.viewSubmission | escape) + '<span class="govuk-visually-hidden"> (' + x.submittedText + ')</span></a>' %}
-  {% set sentRows = (sentRows.push([
-    { text: x.submittedText, classes: small },
-    { html: '<strong class="govuk-tag govuk-!-font-size-16 ' + x.statusClasses + '">' + x.status + '</strong>', classes: small },
-    { html: linkHtml, classes: small + " govuk-!-text-align-right app-table-cell--nowrap" }
-  ]), sentRows) %}
-{% endfor %}
-
 {% set changedRows = [] %}
 {% for c in changed %}
   {% set changedRows = (changedRows.push([
@@ -52,35 +45,21 @@
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-full">
-    {% if sent.length < 2 %}
+    {% if not changedRows.length %}
       <p class="govuk-body">{{ words.nothingResubmitted }}</p>
     {% else %}
-      <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.sentCaption }}">
+      <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.changedCaption }}">
         {{ govukTable({
-          caption: words.sentCaption,
+          caption: words.changedCaption,
           captionClasses: "govuk-table__caption--s",
           head: [
-            { text: words.submittedColumn, classes: small },
-            { text: words.statusColumn, classes: small },
+            { text: words.memberColumn, classes: small + " app-table-cell--wrap" },
+            { text: words.resubmittedColumn, classes: small },
             { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
           ],
-          rows: sentRows
+          rows: changedRows
         }) }}
       </div>
-      {% if changedRows.length %}
-        <div class="moj-scrollable-pane" role="region" tabindex="0" aria-label="{{ words.changedCaption }}">
-          {{ govukTable({
-            caption: words.changedCaption,
-            captionClasses: "govuk-table__caption--s",
-            head: [
-              { text: words.memberColumn, classes: small + " app-table-cell--wrap" },
-              { text: words.resubmittedColumn, classes: small },
-              { html: '<span class="govuk-visually-hidden">' + (words.actionColumn | escape) + '</span>', classes: small + " govuk-!-text-align-right" }
-            ],
-            rows: changedRows
-          }) }}
-        </div>
-      {% endif %}
     {% endif %}
   </div>
 </div>

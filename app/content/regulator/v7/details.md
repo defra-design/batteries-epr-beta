@@ -12,12 +12,6 @@ Submission details
 ## Download button
 Download submission data (CSV)
 
-## Newer submission (inset text on an older submission, before the link)
-There's a newer submission for this quarter.
-
-## View latest (the link after it)
-View the latest submission
-
 ## Status
 Status
 
@@ -36,10 +30,7 @@ First submitted
 ## Last submitted
 Last submitted
 
-## Submitted (on an older submission: its own date)
-Submitted
-
-## View resubmissions (link next to Last submitted)
+## View resubmissions (link under the Last submitted date)
 View resubmissions
 
 ## Placed on the market
@@ -47,4 +38,3 @@ Placed on the market
 
 ## Tonnes (after the figure)
 tonnes
-

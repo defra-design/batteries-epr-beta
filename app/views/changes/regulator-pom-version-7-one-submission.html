@@ -1,0 +1,115 @@
+{# Made by record-a-change from app/data/changes/. Edit the record, then run build-pages.js again: changes made here are lost. #}
+{% extends "layouts/areas.html" %}
+
+{% set pageName = "Version 7: one submission per scheme for each quarter, for now" %}
+{% set area = "regulators" %}
+{% set section = "changes" %}
+
+{% block beforeContent %}
+<a href="/regulators/changes" class="govuk-back-link">What's changed</a>
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<span class="govuk-caption-l">22 December 2026</span>
+<h1 class="govuk-heading-l">Version 7: one submission per scheme for each quarter, for now</h1>
+<p class="govuk-body"><strong class="govuk-tag govuk-tag--yellow">Change</strong></p>
+</div>
+</div>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-two-thirds">
+<p class="govuk-body">Version 7 now treats each quarter as one submission per scheme. The list shows each scheme once, with the date and status of its latest submission, and a regulator can no longer open an older submission on its own. <a href="/changes/regulator-pom-version-6" class="govuk-link">Version 6</a> stays as it is, with a row for every submission.</p>
+<p class="govuk-body"><strong>Why we've done this, for now</strong></p>
+<p class="govuk-body">User research asked for each submission a scheme sends to be listed with its own date and status, so regulators can see the whole history of a quarter. That's how the current service works: every file a scheme uploads is a new submission. Version 6 and version 7 were designed that way.</p>
+<p class="govuk-body">When the developers looked at version 7, they found it doesn't match the data model they've already built (the <a href="https://eaflood.atlassian.net/wiki/spaces/batteriese/pages/6561171105/Compliance+Scheme+POM+Submission+Target+Data+Model" class="govuk-link" rel="noreferrer noopener" target="_blank">target data model in Confluence (opens in new tab)</a>). In that model, a quarter has one submission. Each member keeps its current figures, and their earlier figures are kept behind them as history. There's no record of a whole submission, so an older submission can't be shown as it was when it was sent.</p>
+<p class="govuk-body">A new model that keeps every submission can be built. But it would change how the service thinks about a submission, so it shouldn't be decided in a rush just before Christmas. For now, version 7 follows the model that's already built, so the happy path tickets can go ahead. If we later decide to keep every submission, some of this may need building again.</p>
+<p class="govuk-body"><strong>What's changed</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>The submissions list has a row per scheme, not a row per submission. It shows the latest date and status. With only 4 schemes, sorting and the status order are a bit much, but we've kept both so the table stays the same as before, and because the pattern should help in waste, where there'll be more rows. We may look at this again</li><li>The dummy data has changed so the list shows each case. Recycling Lives, at the top of the list, and ERP UK, which is accepted, have resubmissions. Valpak is an original, so its Resubmissions tab says nothing has been resubmitted</li><li>The Resubmissions tab no longer has the Submissions for this quarter table, or links to older submissions. It still lists the members whose figures changed, with the date they changed and a link to their figures. If no member has changed, it says nothing has been resubmitted</li><li>Submission details no longer has the line saying there's a newer submission, and there's no older submission to open. It still shows whether this is an original or a resubmission, when it was first and last submitted, and a link to the resubmissions. That link is now under the Last submitted date, rather than beside it, so it stays on one line</li></ul>
+<p class="govuk-body"><strong>Still to decide, in January</strong></p>
+<ul class="govuk-list govuk-list--bullet"><li>Is a quarter one submission that gets updated, or a new submission every time a scheme sends a file? The team will talk this through, and it shouldn't go to the regulator working group until we're clear what we're asking</li><li>What do regulators need from an older submission? Research showed they expect to see one, but not why. It could be an audit trail: what changed, when, and who sent it, or the file itself. User research will follow this up</li><li>Regulators make a decision on a whole submission. If they accept, query or reject it, what record of that do they need?</li></ul>
+<p class="govuk-body"><strong>For developers: what's changed on each ticket</strong></p>
+<p class="govuk-body">This page is the one place to look for version 7 as it is now. Each page links to itself in the prototype, its ticket in Jira and its code on GitHub.</p>
+<ul class="govuk-list govuk-list--bullet"><li><a href="/regulator/pom-submissions/v7" class="govuk-link">Submissions list</a>. Ticket <a href="https://eaflood.atlassian.net/browse/EB-433" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-433 (opens in new tab)</a>. Page <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/pom-submissions.html" class="govuk-link" rel="noreferrer noopener" target="_blank">pom-submissions.html (opens in new tab)</a>. Changed: a row per scheme, with the date and status of its latest submission, not a row per submission. Still in status order (Awaiting review, Rejected, Accepted), oldest first within each status, and sortable</li><li><a href="/regulator/pom-submissions/v7/recycling-lives/2026/3" class="govuk-link">Submission details</a>. Tickets <a href="https://eaflood.atlassian.net/browse/EB-589" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-589 (opens in new tab)</a> and <a href="https://eaflood.atlassian.net/browse/EB-588" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-588 (opens in new tab)</a> (the CSV download). Page <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/details.html" class="govuk-link" rel="noreferrer noopener" target="_blank">details.html (opens in new tab)</a>. Changed: no &quot;There's a newer submission&quot; line and no older submission to open. View resubmissions is under the Last submitted date. The CSV download hasn't changed</li><li><a href="/regulator/pom-submissions/v7/recycling-lives/2026/3/resubmissions" class="govuk-link">Resubmissions</a>. Ticket <a href="https://eaflood.atlassian.net/browse/EB-439" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-439 (opens in new tab)</a>. Page <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/resubmissions.html" class="govuk-link" rel="noreferrer noopener" target="_blank">resubmissions.html (opens in new tab)</a>. Changed: no Submissions for this quarter table. It lists the members whose figures changed, with the date and View figures. With no changes, it says &quot;Nothing has been resubmitted.&quot; (<a href="/regulator/pom-submissions/v7/valpak/2026/3/resubmissions" class="govuk-link">see Valpak</a>)</li><li><a href="/regulator/pom-submissions/v7/recycling-lives/2026/3/members" class="govuk-link">Members</a>. Ticket <a href="https://eaflood.atlassian.net/browse/EB-587" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-587 (opens in new tab)</a>. Page <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/members.html" class="govuk-link" rel="noreferrer noopener" target="_blank">members.html (opens in new tab)</a>. Not changed</li><li>[A member's figures](/regulator/pom-submissions/v7/recycling-lives/2026/3/members/BPRN145515?from=resubmissions). Ticket <a href="https://eaflood.atlassian.net/browse/EB-593" class="govuk-link" rel="noreferrer noopener" target="_blank">EB-593 (opens in new tab)</a>. Page <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/views/regulator/v7/member.html" class="govuk-link" rel="noreferrer noopener" target="_blank">member.html (opens in new tab)</a>. Not changed</li><li>Routes for every page: <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/routes/v7.js" class="govuk-link" rel="noreferrer noopener" target="_blank">app/routes/v7.js (opens in new tab)</a>. Words: <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/content/regulator/v7" class="govuk-link" rel="noreferrer noopener" target="_blank">app/content/regulator/v7 (opens in new tab)</a>. Dummy data: <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/app/data/v7.js" class="govuk-link" rel="noreferrer noopener" target="_blank">app/data/v7.js (opens in new tab)</a></li></ul>
+<p class="govuk-body"><strong>Add-ons</strong></p>
+<p class="govuk-body">Version 7 uses the GOV.UK Prototype Kit and GOV.UK Design System, with a few add-ons: the accessible autocomplete (search suggestions on Members), the narrow year select and the scrollable table pane fixes. Why each one is there, and how to remove it, is in the <a href="https://github.com/defra-design/batteries-epr-beta/blob/main/README.md" class="govuk-link" rel="noreferrer noopener" target="_blank">README (opens in new tab)</a>.</p>
+<p class="govuk-body"><strong>Accessibility</strong></p>
+<p class="govuk-body">Every changed page passes the automated checks (axe, WCAG 2.2 AA) at 1020 and 320 pixels wide. Each page has one main heading, only tables scroll at 320 pixels, and everything works with JavaScript turned off. Manual checks are still to do. How each check is done, and the accessibility acceptance criteria to add to each ticket, are on the <a href="https://eaflood.atlassian.net/wiki/spaces/batteriese/pages/6629622034/Accessibility" class="govuk-link" rel="noreferrer noopener" target="_blank">Accessibility page in Confluence (opens in new tab)</a>.</p>
+<p class="govuk-body"><strong>Earlier version 7 record</strong></p>
+<p class="govuk-body">What was in version 7 when the team went through it on 21 December is in <a href="/changes/regulator-pom-version-7" class="govuk-link">the first version 7 record</a>. Where they differ, this page is the one to follow.</p>
+<h2 class="govuk-heading-m">Pages</h2>
+<ul class="govuk-list">
+<li><a class="govuk-link" href="/regulator/pom-submissions/v7">Submissions list</a></li>
+<li><a class="govuk-link" href="/regulator/pom-submissions/v7/batteryback/2026/3">Submission details</a></li>
+<li><a class="govuk-link" href="/regulator/pom-submissions/v7/batteryback/2026/3/resubmissions">Resubmissions</a></li>
+</ul>
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--list-1020-pixels.png" alt="Before: Submissions list, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--list-1020-pixels.png" alt="After: Submissions list, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submissions list, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--list-320-pixels.png" alt="Before: Submissions list, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--list-320-pixels.png" alt="After: Submissions list, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, desktop (1020 pixels wide)</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--resubmissions-1020-pixels.png" alt="Before: Resubmissions, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--resubmissions-1020-pixels.png" alt="After: Resubmissions, desktop (1020 pixels wide)" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Resubmissions, 320 pixels wide</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--resubmissions-320-pixels.png" alt="Before: Resubmissions, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--resubmissions-320-pixels.png" alt="After: Resubmissions, 320 pixels wide" class="app-change-screenshot" width="160">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submission details, desktop (1020 pixels wide). Before: an older submission, which can't be opened now. After: the only submission</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--older-submission-1020-pixels.png" alt="Before: Submission details, desktop (1020 pixels wide). Before: an older submission, which can't be opened now. After: the only submission" class="app-change-screenshot" width="510">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--details-1020-pixels.png" alt="After: Submission details, desktop (1020 pixels wide). Before: an older submission, which can't be opened now. After: the only submission" class="app-change-screenshot" width="510">
+</div>
+</div>
+<h2 class="govuk-heading-m">Submission details, 320 pixels wide. Before: an older submission. After: the only submission</h2>
+<div class="govuk-grid-row">
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">Before</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/before--older-submission-320-pixels.png" alt="Before: Submission details, 320 pixels wide. Before: an older submission. After: the only submission" class="app-change-screenshot" width="160">
+</div>
+<div class="govuk-grid-column-one-half">
+<h3 class="govuk-heading-s">After</h3>
+<img src="/public/images/changes/regulator-pom-version-7-one-submission/after--details-320-pixels.png" alt="After: Submission details, 320 pixels wide. Before: an older submission. After: the only submission" class="app-change-screenshot" width="160">
+</div>
+</div>
+
+{% endblock %}

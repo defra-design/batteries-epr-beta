@@ -14,11 +14,23 @@
 // - A row per submission (agreed 16 December): when a scheme resubmits a
 //   quarter, the new submission is a new row with its own date and status.
 //   No version numbers: the dates show the order (Rich and Mak)
+//   Version 7 no longer does this (22 December): see below
 // - The legacy service's (NPWD) statuses, plus 3 new ones to try (agreed 18
 //   December, to test in January): Started, Queried and Response received
 // - Warnings, not flags (agreed 16 December): Variance, Irregularity and
 //   Estimate. A member can have more than one (Brightcell has 2)
 //
+
+// Version 7, 22 December 2026: one submission per scheme per quarter. The
+// data model the developers have built (Compliance Scheme POM Submission
+// Target Data Model, Confluence) keeps one current submission per member per
+// quarter, with each member's earlier figures behind it. It has no record of
+// a whole submission, so an older submission can't be opened as itself. So the
+// list shows each scheme once, with its latest date and status, and the older
+// submissions below are only used for "First submitted" and "Original" or
+// "Resubmission". Agreed with Phil, Mak and Steve on 22 December, for now:
+// whether a quarter is one submission or many goes to the team in January.
+// Version 6 still shows every submission
 
 const pom = require('./pom-submissions')
 const details = require('./pom-submission-details')
@@ -48,17 +60,25 @@ const LATEST = {
     { submitted: '2026-11-06', status: 'Rejected', by: 'Hannah Lee' },
     { submitted: '2026-10-16', status: 'Rejected', by: 'Tom Fielding' }
   ],
-  // Rejected once, then sent again and queried
+  // Version 7 (22 December, Marie): Valpak is an original, so there's one
+  // with nothing resubmitted. Recycling Lives, at the top of the list, and
+  // ERP UK, which is accepted, have resubmissions, so the first one a
+  // regulator opens shows them
   valpak: [
-    { submitted: '2026-11-12', status: 'Queried', by: 'Chris Doyle' },
-    { submitted: '2026-10-16', status: 'Rejected', by: 'Megan Hall' }
+    { submitted: '2026-11-12', status: 'Queried', by: 'Chris Doyle' }
   ],
-  // Queried on 28 October, and the scheme has replied (Notes and questions)
+  // Rejected twice, then sent again. Queried on 28 October, and the scheme
+  // has replied (Notes and questions, version 6 only)
   'recycling-lives': [
-    { submitted: '2026-10-23', status: 'Response received', by: 'Michael Osei' }
+    { submitted: '2026-10-23', status: 'Response received', by: 'Michael Osei' },
+    { submitted: '2026-10-13', status: 'Rejected', by: 'Michael Osei' },
+    { submitted: '2026-10-05', status: 'Rejected', by: 'Priya Shah' }
   ],
+  // Rejected twice, then sent again and accepted
   'erp-uk': [
-    { submitted: '2026-10-03', status: 'Accepted', by: 'James Patel' }
+    { submitted: '2026-10-03', status: 'Accepted', by: 'James Patel' },
+    { submitted: '2026-10-02', status: 'Rejected', by: 'James Patel' },
+    { submitted: '2026-10-01', status: 'Rejected', by: 'Laura Byrne' }
   ]
 }
 
@@ -99,26 +119,22 @@ function submissionsFor (slug, year, quarter) {
   return [{ submitted: row.submittedSort, status: 'Accepted', by: org && org.superUser ? org.superUser.name : '' }]
 }
 
-// Every row on the list for one quarter: a row per submission, newest first
-// (Mak, 16 December: "default ordered by most recent submission"), then
-// schemes that have started but not sent anything
+// Every row on the list for one quarter: a row per scheme, with its latest
+// submission's date and status (22 December: one submission per quarter),
+// then schemes that have started but not sent anything
 function list (year, quarter) {
   const rows = []
   pom.SCHEMES.forEach(scheme => {
-    const sent = submissionsFor(scheme.slug, year, quarter)
-    sent.forEach((s, i) => {
-      rows.push({
-        scheme: scheme.name,
-        schemeSlug: scheme.slug,
-        year: String(year),
-        quarter: String(quarter),
-        submittedText: shortDate(s.submitted),
-        submittedSort: s.submitted,
-        // The newest one opens at the submission's own address; an older one
-        // adds its date, so it opens as itself
-        latest: i === 0,
-        ...tag(s.status)
-      })
+    const latest = submissionsFor(scheme.slug, year, quarter)[0]
+    if (!latest) return
+    rows.push({
+      scheme: scheme.name,
+      schemeSlug: scheme.slug,
+      year: String(year),
+      quarter: String(quarter),
+      submittedText: shortDate(latest.submitted),
+      submittedSort: latest.submitted,
+      ...tag(latest.status)
     })
   })
   rows.sort((a, b) => b.submittedSort.localeCompare(a.submittedSort) || a.scheme.localeCompare(b.scheme))
@@ -144,15 +160,14 @@ function warnings () {
   return list
 }
 
-// One submission, as version 6 shows it. submitted: the date of an older
-// submission (from the list); none, the newest
-function submission (slug, year, quarter, submitted) {
+// One submission: the scheme's latest for the quarter (22 December: there's
+// only ever one to open). Its earlier ones give "First submitted", and
+// whether it's an original or a resubmission
+function submission (slug, year, quarter) {
   const base = details.submission(slug, year, quarter)
   const sent = submissionsFor(slug, year, quarter)
   if (!base || !sent.length) return null
-  const index = submitted ? sent.findIndex(s => s.submitted === submitted) : 0
-  if (index < 0) return null
-  const s = sent[index]
+  const s = sent[0]
   const first = sent[sent.length - 1]
   const open = !['Accepted', 'Rejected'].includes(s.status)
   return {
@@ -164,21 +179,15 @@ function submission (slug, year, quarter, submitted) {
     firstSubmittedLong: longDate(first.submitted),
     // "Original" or "Resubmission" (agreed 18 December: plain text in the
     // details, not a tag: the status is the only tag)
-    resubmission: index < sent.length - 1,
-    // An older submission: the page says there's a newer one
-    newer: index > 0 ? { submittedLong: longDate(sent[0].submitted) } : null,
-    olderDate: index > 0 ? s.submitted : '',
+    resubmission: sent.length > 1,
     submittedByName: s.by,
     // Who's reviewing it (agreed 18 December, case management): Sam Patel
     // picked up the open ones. Nobody yet on BatteryBack's newest
     reviewer: s.status === 'Awaiting review' ? '' : 'Sam Patel',
     open,
-    warnings: open || s.status === 'Rejected' ? warnings() : [],
-    // Every submission for this quarter, newest first (Resubmissions tab)
-    sent: sent.map((x, i) => ({ ...x, ...tag(x.status), submittedText: shortDate(x.submitted), latest: i === 0, current: i === index }))
+    warnings: open || s.status === 'Rejected' ? warnings() : []
   }
 }
-
 
 // What changed in each resubmission, by member (Resubmissions tab, agreed 18
 // December: "Members whose figures changed"). by: who sent it. Members are
@@ -191,8 +200,16 @@ const CHANGED = {
     { date: '2026-11-06', by: 'Hannah Lee', member: 'Acorn Hill Electrical Ltd', chemistries: ['Lead-acid', 'Other'] },
     { date: '2026-11-06', by: 'Hannah Lee', member: 'Acorn Gate Batteries Ltd', chemistries: ['Nickel-cadmium'] }
   ],
-  'valpak/2026/3': [
-    { date: '2026-11-12', by: 'Chris Doyle', member: 'Cellwise Trading Ltd', chemistries: ['Other'] }
+  'recycling-lives/2026/3': [
+    { date: '2026-10-23', by: 'Michael Osei', member: 'Cedar Park Trading Ltd', chemistries: ['Lead-acid'] },
+    { date: '2026-10-23', by: 'Michael Osei', member: 'Harbour Field Retail Ltd', chemistries: ['Other'] },
+    { date: '2026-10-13', by: 'Michael Osei', member: 'Maple Field Cells Ltd', chemistries: ['Nickel-cadmium'] },
+    { date: '2026-10-13', by: 'Michael Osei', member: 'Orchard Works Trading Ltd', chemistries: ['Lead-acid', 'Other'] }
+  ],
+  'erp-uk/2026/3': [
+    { date: '2026-10-03', by: 'James Patel', member: 'Falcon Cross Electrical Ltd', chemistries: ['Other'] },
+    { date: '2026-10-02', by: 'James Patel', member: 'Thistle Field Energy Ltd', chemistries: ['Lead-acid'] },
+    { date: '2026-10-02', by: 'James Patel', member: 'Zenith Cross Supplies Ltd', chemistries: ['Other'] }
   ]
 }
 

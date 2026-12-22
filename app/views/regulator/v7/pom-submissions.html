@@ -7,14 +7,19 @@
 
   Version 6's list, stripped back to the ticket: nothing added.
   - Filter by quarter and year: this year and the 2 before
-  - A row per submission (a resubmission is a new row), and sortable, as
-    version 6. In status order (Awaiting review, Rejected, Accepted), then
+  - A row per scheme, with its latest date and status (22 December: one
+    submission per quarter, as the developers' data model has it, for now.
+    Version 6 has a row per resubmission). Sortable, as version 6. In status order (Awaiting review, Rejected, Accepted), then
     oldest first within each status (agreed for EB-433 on 21 December), so
     what needs a regulator is at the top. No days since submitted
   - The legacy service's statuses only (Awaiting review, Accepted,
     Rejected). The new ones version 6 tries are case management, and a
     scheme that has started but not sent anything isn't listed
   - One link per row, View submission
+  - Sortable with only 4 schemes is a bit much (Marie, 22 December), but once
+    a table is sortable it stays sortable, so we've kept it, and the order,
+    to stay consistent. It's also a pattern that should help in waste, where
+    there'll be more rows. We may look at it again
 
   The rows come from app/routes/v7.js and app/data/v7.js (dummy data).
   The words: app/content/regulator/v7/pom-submissions.md

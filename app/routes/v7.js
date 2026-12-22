@@ -32,6 +32,14 @@
 // The CSV download is only on Submission details (it was on Members too, until
 // 21 December).
 //
+// One submission per scheme per quarter (22 December, Phil, Mak and Steve, for
+// now): the data model the developers have built keeps each member's figures,
+// not a record of each whole submission, so an older submission can't be
+// opened. Taken out: a row per resubmission on the list, the Submissions for
+// this quarter table on Resubmissions, and the "There's a newer submission"
+// line on Submission details. Version 6 keeps them. What's changed:
+// /changes/regulator-pom-version-7-one-submission
+//
 // Called from app/routes.js.
 //
 
@@ -57,11 +65,6 @@ function pick (value, allowed, fallback) {
   return allowed.includes(value) ? value : fallback
 }
 
-function olderDate (req) {
-  const date = String(req.query.submitted || '')
-  return /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : ''
-}
-
 // The statuses agreed for version 6 come from the legacy service (NPWD):
 // Awaiting review, Accepted and Rejected. The 3 new ones version 6 tries
 // (Started, Queried, Response received) are case management, so not in the
@@ -71,28 +74,21 @@ function happyStatus (year, quarter, status) {
 }
 
 function loadSubmission (req, scheme, year, quarter) {
-  const submission = v7.submission(scheme, year, quarter, olderDate(req))
+  const submission = v7.submission(scheme, year, quarter)
   if (!submission) return null
   const status = happyStatus(year, quarter, submission.status)
-  Object.assign(submission, { status, statusClasses: v7.STATUS_CLASSES[status] })
-  submission.sent = submission.sent.map(s => {
-    const st = happyStatus(year, quarter, s.status)
-    return { ...s, status: st, statusClasses: v7.STATUS_CLASSES[st] }
-  })
-  return submission
+  return Object.assign(submission, { status, statusClasses: v7.STATUS_CLASSES[status] })
 }
 
 // The top of every page of a submission: the tabs, and where Back goes
 function submissionTabs (req, scheme, year, quarter, current) {
   const here = submissionUrl(scheme, year, quarter)
-  const date = olderDate(req)
-  const q = date ? '?submitted=' + date : ''
   return {
     tabs: {
       current,
-      details: here + q,
-      members: here + '/members' + q,
-      resubmissions: here + '/resubmissions' + q
+      details: here,
+      members: here + '/members',
+      resubmissions: here + '/resubmissions'
     },
     downloadHref: here + '/download',
     backHref: (req.session && req.session.v7ListBack) || V7 + '?year=' + year + '&quarter=' + quarter
@@ -118,8 +114,9 @@ function paginationFor (page, pages, baseUrl) {
 }
 
 module.exports = (router) => {
-  // EB-433: the submissions for one quarter. A row per submission (a
-  // resubmission is a new row) and no days waiting (taken out after research).
+  // EB-433: the submissions for one quarter. A row per scheme, with its latest
+  // date and status (22 December: one submission per quarter), and no days
+  // waiting (taken out after research).
   // In status order, so what needs a regulator is at the top, and oldest first
   // within each status (agreed with Mak for EB-433 on 21 December, the same as
   // version 6). Schemes that have started but not sent anything are case
@@ -137,7 +134,7 @@ module.exports = (router) => {
           status,
           statusClasses: v7.STATUS_CLASSES[status],
           statusSort: String(STATUS_ORDER.indexOf(status)),
-          submissionHref: submissionUrl(row.schemeSlug, row.year, row.quarter) + (row.latest ? '' : '?submitted=' + row.submittedSort)
+          submissionHref: submissionUrl(row.schemeSlug, row.year, row.quarter)
         }
       })
       .sort((a, b) => a.statusSort - b.statusSort || a.submittedSort.localeCompare(b.submittedSort) || a.scheme.localeCompare(b.scheme))
@@ -157,7 +154,6 @@ module.exports = (router) => {
     if (!submission) return next()
     res.render('regulator/v7/details', {
       submission,
-      latestHref: submissionUrl(scheme, year, quarter),
       ...submissionTabs(req, scheme, year, quarter, 'details')
     })
   })
@@ -241,8 +237,8 @@ module.exports = (router) => {
     })
   })
 
-  // EB-439: Resubmissions: every submission for this
-  // quarter, and the members whose figures changed
+  // EB-439: Resubmissions: the members whose figures changed, and when. Not
+  // every submission for the quarter (22 December: one submission per quarter)
   router.get(V7 + '/:scheme/:year/:quarter/resubmissions', (req, res, next) => {
     const { scheme, year, quarter } = req.params
     const submission = loadSubmission(req, scheme, year, quarter)
@@ -250,7 +246,6 @@ module.exports = (router) => {
     const here = submissionUrl(scheme, year, quarter)
     res.render('regulator/v7/resubmissions', {
       submission,
-      sent: submission.sent.map(s => ({ ...s, href: here + (s.latest ? '' : '?submitted=' + s.submitted) })),
       changed: v7.changed(scheme, year, quarter).map(c => ({ ...c, href: here + '/members/' + c.bprn + '?from=resubmissions' })),
       ...submissionTabs(req, scheme, year, quarter, 'resubmissions')
     })
