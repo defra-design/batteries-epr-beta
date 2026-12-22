@@ -146,6 +146,14 @@ $govuk-font-family-print: var(--app-font-family-print, sans-serif);
     .app-filters__grow {
       flex: 1 1 10em;
     }
+
+    // A field with an error is only as wide as its dropdown, so a long error
+    // message wraps under its label instead of widening the field and
+    // pushing the next fields and Show onto a new line (Marie, 22 December:
+    // "Choose a different quarter to compare with" on a member's figures)
+    .govuk-form-group--error {
+      width: min-content;
+    }
   }
 }
 
